@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://fi5t.xyz/</loc>
-    <lastmod>2024-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2024-07-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -15,8 +15,21 @@
                 href="https://fi5t.xyz/"
                 />
   </url><url>
+    <loc>https://fi5t.xyz/tags/android/</loc>
+    <lastmod>2024-07-01T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/android/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://fi5t.xyz/tags/android/"
+                />
+  </url><url>
     <loc>https://fi5t.xyz/posts/</loc>
-    <lastmod>2024-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2024-07-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -28,18 +41,34 @@
                 href="https://fi5t.xyz/posts/"
                 />
   </url><url>
-    <loc>https://fi5t.xyz/tags/android/</loc>
-    <lastmod>2024-03-13T00:00:00+00:00</lastmod>
+    <loc>https://fi5t.xyz/tags/security/</loc>
+    <lastmod>2024-07-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://fi5t.xyz/en/tags/android/"
+                href="https://fi5t.xyz/en/tags/security/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="ru"
-                href="https://fi5t.xyz/tags/android/"
+                href="https://fi5t.xyz/tags/security/"
                 />
+  </url><url>
+    <loc>https://fi5t.xyz/tags/</loc>
+    <lastmod>2024-07-01T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://fi5t.xyz/tags/"
+                />
+  </url><url>
+    <loc>https://fi5t.xyz/posts/three-random-bugs/</loc>
+    <lastmod>2024-07-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://fi5t.xyz/tags/cve/</loc>
     <lastmod>2024-03-13T00:00:00+00:00</lastmod>
@@ -58,19 +87,6 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://fi5t.xyz/tags/mobile/"
-                />
-  </url><url>
-    <loc>https://fi5t.xyz/tags/</loc>
-    <lastmod>2024-03-13T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/tags/%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/</loc>
@@ -105,19 +121,6 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://fi5t.xyz/tags/research/"
-                />
-  </url><url>
-    <loc>https://fi5t.xyz/tags/security/</loc>
-    <lastmod>2023-05-24T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/security/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/security/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/evolution-of-vulnerabilities-in-android-apps/</loc>

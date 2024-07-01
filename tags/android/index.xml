@@ -6,8 +6,15 @@
     <description>Recent content in Android on (не)Уникальный опыт</description>
     <generator>Hugo</generator>
     <language>ru</language>
-    <lastBuildDate>Wed, 13 Mar 2024 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 01 Jul 2024 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/tags/android/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Три случайных уязвимости</title>
+      <link>https://fi5t.xyz/posts/three-random-bugs/</link>
+      <pubDate>Mon, 01 Jul 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/posts/three-random-bugs/</guid>
+      <description>&lt;p&gt;В рамках стажировки &lt;a href=&#34;https://pt-start.ptsecurity.com/&#34;&gt;PT Start&lt;/a&gt; от компании Positive Technologies поучаствовал в роли спикера на интенсиве по безопасности мобильных приложений. Всего, что там происходило в паблик не раскрою, но разбор трех уязвимостей, про которые рассказывал студентам, покажу. Две из них нашел я сам, а третья просто показалась мне очень интересной по ряду причин, которые станут понятны далее.&lt;/p&gt;&#xA;&#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;https://fi5t.xyz/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box&#34; &gt;&#xA;  &lt;figure  itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;https://fi5t.xyz/img/three-random-bugs/kdpv.png&#34; alt=&#34;/img/three-random-bugs/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;https://fi5t.xyz/img/three-random-bugs/kdpv.png&#34; itemprop=&#34;contentUrl&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+    </item>
     <item>
       <title>CVE-2023-40121</title>
       <link>https://fi5t.xyz/posts/cve-2023-40121/</link>
