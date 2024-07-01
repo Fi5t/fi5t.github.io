@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Software Architect&#39;s Handbook on (не)Уникальный опыт</title>
+    <link>http://localhost:1313/tags/software-architects-handbook/</link>
+    <description>Recent content in Software Architect&#39;s Handbook on (не)Уникальный опыт</description>
+    <generator>Hugo</generator>
+    <language>ru</language>
+    <lastBuildDate>Wed, 19 Aug 2020 12:57:55 +0300</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/software-architects-handbook/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Software Architect&#39;s Handbook (перевод)</title>
+      <link>http://localhost:1313/posts/software-architects-handbook-introduction/</link>
+      <pubDate>Wed, 19 Aug 2020 12:57:55 +0300</pubDate>
+      <guid>http://localhost:1313/posts/software-architects-handbook-introduction/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;От переводчика&lt;/strong&gt;: Я решил перевести эту книгу по двум причинам:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;поработать над практикой &amp;ldquo;художественного&amp;rdquo; перевода технической литературы&lt;/li&gt;&#xA;&lt;li&gt;она показалась мне довольно интересной в плана изложения материала. В ней мало воды и много полезного.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Я буду выкладывать эту книгу по частям по мере готовности перевода. Замечания и комментарии приветствуются. Поехали!&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

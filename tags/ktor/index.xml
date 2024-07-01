@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>ktor on (не)Уникальный опыт</title>
+    <title>Ktor on (не)Уникальный опыт</title>
     <link>https://fi5t.xyz/tags/ktor/</link>
-    <description>Recent content in ktor on (не)Уникальный опыт</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <description>Recent content in Ktor on (не)Уникальный опыт</description>
+    <generator>Hugo</generator>
     <language>ru</language>
     <lastBuildDate>Sun, 01 Aug 2021 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/tags/ktor/index.xml" rel="self" type="application/rss+xml" />

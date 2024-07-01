@@ -28,14 +28,14 @@
     "@type": "WebSite",
     "name": "(не)Уникальный опыт",
     
-    "url": "https:\/\/fi5t.xyz"
+    "url": "https:\/\/fi5t.xyz\/"
 }
 </script><script type="application/ld+json">
 {
   "@context": "http://schema.org",
   "@type": "Organization",
   "name": "",
-  "url": "https:\/\/fi5t.xyz"
+  "url": "https:\/\/fi5t.xyz\/"
   
   
   
@@ -50,7 +50,7 @@
         "@type": "ListItem",
         "position": 1,
         "item": {
-          "@id": "https:\/\/fi5t.xyz",
+          "@id": "https:\/\/fi5t.xyz\/",
           "name": "home"
         }
     },{
@@ -73,14 +73,14 @@
   "description" : "Начиная с версии 6.0, Google выпустил документ в котором предъявил требования к устройствам на базе Android оборудованных датчиком отпечатков пальцев:\n",
   "inLanguage" : "ru",
   "wordCount":  1276 ,
-  "datePublished" : "2021-12-12T00:00:02",
-  "dateModified" : "2021-12-12T00:00:02",
+  "datePublished" : "2021-12-12T00:00:02\u002b03:00",
+  "dateModified" : "2021-12-12T00:00:02\u002b03:00",
   "image" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
   "keywords" : [ "biometrics, rtfm, mobile" ],
   "mainEntityOfPage" : "https:\/\/fi5t.xyz\/posts\/biometrics-in-android\/",
   "publisher" : {
     "@type": "Organization",
-    "name" : "https:\/\/fi5t.xyz",
+    "name" : "https:\/\/fi5t.xyz\/",
     "logo" : {
         "@type" : "ImageObject",
         "url" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
@@ -90,6 +90,7 @@
   }
 }
 </script>
+
 
 <meta property="og:title" content="Часть 2: Как устроена биометрия в Android" />
 <meta property="og:description" content="Начиная с версии 6.0, Google выпустил документ в котором предъявил требования к устройствам на базе Android оборудованных датчиком отпечатков пальцев:">
@@ -103,12 +104,16 @@
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.121.2">
+  <meta name="generator" content="Hugo 0.128.0">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
+  <link rel="stylesheet" href="https://fi5t.xyz/css/custom.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" /><link rel="stylesheet" href="https://fi5t.xyz/css/syntax.css" /><link rel="stylesheet" href="https://fi5t.xyz/css/codeblock.css" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.css" integrity="sha384-h/L2W9KefUClHWaty3SLE5F/qvc4djlyR4qY3NUV5HGQBBW7stbcfff1+I/vmsHh" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/default-skin/default-skin.min.css" integrity="sha384-iD0dNku6PYSIQLyfTOpB06F2KCZJAKLOThS5HRe8b3ibhdEQ6eKsFf/EeFxdOt5R" crossorigin="anonymous">
+
+
+  
 
 
 
@@ -123,7 +128,7 @@
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a class="navbar-brand" href="https://fi5t.xyz">(не)Уникальный опыт</a>
+      <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
@@ -151,7 +156,7 @@
     
       <div class="avatar-container">
         <div class="avatar-img-border">
-          <a title="(не)Уникальный опыт" href="https://fi5t.xyz">
+          <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
             <img class="avatar-img" src="https://fi5t.xyz/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
           </a>
         </div>
@@ -270,7 +275,7 @@
 </ul>
 <h2 id="общая-архитектура">Общая архитектура</h2>
 <p>Основным компонентом отвечающим за биометрические сценарии является <a href="https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/master/src/com/android/settings/biometrics/BiometricEnrollActivity.java">BiometricEnrollActivity</a>, которую производителям рекомендуется адаптировать под свои нужды.
-<img src="/img/biometrics/common-architecture.png" alt=""></p>
+<img src="/img/biometrics/common-architecture.png"></p>
 <p>На текущий момент Android фреймворк поддерживает аутентификацию по отпечатку пальца и по лицу. Производитель конечного устройства может добавить поддержку других методов биометрической аутентификации (например по сетчатке глаза). Однако такая интеграция все равно будет зависеть от параметров биометрической безопасности, а не от типа аутентификации.</p>
 <h3 id="аппаратная-реализация">Аппаратная реализация</h3>
 <p>Аппаратная реализация должна гарантировать, что биометрические данные недоступны основной операционной системе и удаляются вместе с удалением пользователя.</p>
@@ -290,10 +295,10 @@
 <li><code>FingerprintService</code> - работает в системном процессе и обеспечивает связь с аппаратной абстракцией над сенсором (Fingerprint HAL)</li>
 <li><code>Fingerprint HAL</code> - реализация интерфейса <code>IBiometricsFingerprint</code> на языках C/C++. Содержит библиотеку от производителя устройства, которая общается с сенсором отпечатков пальцев</li>
 <li><code>Keystore API</code> и <code>Keymaster</code> - компоненты, которые обеспечивают безопасное хранение криптографических ключей в защищенной среде, такой как Trusted Execution Environment (TEE).
-<img src="/img/biometrics/fingerprint-architecture.png" alt=""></li>
+<img src="/img/biometrics/fingerprint-architecture.png"></li>
 </ul>
 <p><code>FingerprintService</code> и <code>fingerprintd</code> должны выполнять все операции c отпечатками через <code>Fingerprint HAL</code>
-<img src="/img/biometrics/fingerprint-hal-communication.png" alt=""></p>
+<img src="/img/biometrics/fingerprint-hal-communication.png"></p>
 <h2 id="архитектура-системы-аутентификации-по-лицу">Архитектура системы аутентификации по лицу</h2>
 <blockquote>
 <p>Поддержка безопасной обработки кадров с камеры устройства <a href="https://source.android.com/security/enhancements/enhancements10#face-authentication">появилась</a> только в Android 10. Все реализации до этой версии нельзя считать безопасными.</p>
@@ -311,7 +316,7 @@
 <li><code>faced</code> - linux демон, который реализует интерфейс <a href="https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/biometrics/face/1.0/IBiometricsFace.hal">Face 1.0 HIDL</a> и используется сервисом <code>FaceService</code>. Он регистрирует сам себя как <code>IBiometricsFace@1.0</code> чтобы <code>FaceService</code> мог его обнаружить.</li>
 </ul>
 <p>Ожидается, что <code>faced</code> работает в соответствии с этой диаграммой состояний:
-<img src="/img/biometrics/common-architecture.png" alt=""></p>
+<img src="/img/biometrics/common-architecture.png"></p>
 <h2 id="оценка-биометрической-безопасности">Оценка биометрической безопасности</h2>
 <p>Для оценки безопасности биометрических систем, Google вводит такие понятия:</p>
 <ul>
@@ -433,10 +438,13 @@
         
           <div class="blog-tags">
             
+              
               <a href="https://fi5t.xyz/tags/biometrics/">biometrics</a>&nbsp;
             
+              
               <a href="https://fi5t.xyz/tags/rtfm/">rtfm</a>&nbsp;
             
+              
               <a href="https://fi5t.xyz/tags/mobile/">mobile</a>&nbsp;
             
           </div>
@@ -628,12 +636,12 @@
 
           
             &nbsp;&bull;&nbsp;
-            <a href="https://fi5t.xyz">(не)Уникальный опыт</a>
+            <a href="https://fi5t.xyz/">(не)Уникальный опыт</a>
           
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.121.2</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.128.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>

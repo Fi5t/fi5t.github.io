@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>drozer on (not)Unique experience</title>
+    <title>Drozer on (not)Unique experience</title>
     <link>https://fi5t.xyz/en/tags/drozer/</link>
-    <description>Recent content in drozer on (not)Unique experience</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <description>Recent content in Drozer on (not)Unique experience</description>
+    <generator>Hugo</generator>
     <language>en</language>
     <lastBuildDate>Wed, 05 Aug 2020 12:17:39 +0300</lastBuildDate>
     <atom:link href="https://fi5t.xyz/en/tags/drozer/index.xml" rel="self" type="application/rss+xml" />
