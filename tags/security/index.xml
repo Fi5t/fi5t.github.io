@@ -6,8 +6,15 @@
     <description>Recent content in Security on (не)Уникальный опыт</description>
     <generator>Hugo</generator>
     <language>ru</language>
-    <lastBuildDate>Mon, 01 Jul 2024 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 14 Aug 2024 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/tags/security/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Android Jetpack Navigation: Go Even Deeper</title>
+      <link>https://fi5t.xyz/posts/jetpack-compose-navigation-bugs/</link>
+      <pubDate>Wed, 14 Aug 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/posts/jetpack-compose-navigation-bugs/</guid>
+      <description>&lt;h1 id=&#34;предыдущее-исследование&#34;&gt;Предыдущее исследование&lt;/h1&gt;&#xA;&lt;p&gt;Некоторое время назад мой коллега &lt;a href=&#34;https://swarm.ptsecurity.com/android-jetpack-navigation-deep-links-handling-exploitation/&#34;&gt;нашел интересную уязвимость&lt;/a&gt; в библиотеке Jetpack Navigation, которая позволяет открывать любой экран приложения в обход существующих ограничений для компонентов не являющихся экспортированными, а следовательно недоступными для других приложений. Суть проблемы в наличии неявного механизма обработки depplink-ов, с которым может взаимодействовать любое приложение на устройстве.  Это исследование завершилось тем, что компания Google добавила в документацию к библиотеке следующее предупреждение:&#xA;&#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;https://fi5t.xyz/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box&#34; &gt;&#xA;  &lt;figure  itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;https://fi5t.xyz/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png&#34; alt=&#34;/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;https://fi5t.xyz/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png&#34; itemprop=&#34;contentUrl&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&lt;/p&gt;&#xA;&lt;p&gt;Проблема этого предупреждения в том, что оно, исходя из контекста документации, касается только &lt;a href=&#34;https://developer.android.com/guide/navigation/design/deep-link#explicit&#34;&gt;API для создания явных deeplink-ов&lt;/a&gt;. Хотя на самом деле проблема гораздо глубже. Но давайте обо всем по порядку.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Три случайных уязвимости</title>
       <link>https://fi5t.xyz/posts/three-random-bugs/</link>
