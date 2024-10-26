@@ -15,6 +15,9 @@
                 href="https://fi5t.xyz/"
                 />
   </url><url>
+    <loc>https://fi5t.xyz/tags/ifixit/</loc>
+    <lastmod>2024-10-26T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://fi5t.xyz/posts/</loc>
     <lastmod>2024-10-26T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -27,6 +30,22 @@
                 hreflang="ru"
                 href="https://fi5t.xyz/posts/"
                 />
+  </url><url>
+    <loc>https://fi5t.xyz/tags/</loc>
+    <lastmod>2024-10-26T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://fi5t.xyz/tags/"
+                />
+  </url><url>
+    <loc>https://fi5t.xyz/posts/zkissfashion-headphones-fix/</loc>
+    <lastmod>2024-10-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://fi5t.xyz/tags/android/</loc>
     <lastmod>2024-08-14T00:00:00+00:00</lastmod>
@@ -55,19 +74,6 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://fi5t.xyz/tags/security/"
-                />
-  </url><url>
-    <loc>https://fi5t.xyz/tags/</loc>
-    <lastmod>2024-08-14T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/three-random-bugs/</loc>
@@ -331,9 +337,6 @@
   </url><url>
     <loc>https://fi5t.xyz/posts/ktor-on-backend/</loc>
     <lastmod>2021-04-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://fi5t.xyz/tags/ifixit/</loc>
-    <lastmod>2020-12-26T13:32:56+03:00</lastmod>
   </url><url>
     <loc>https://fi5t.xyz/posts/airvisual-pro-acc/</loc>
     <lastmod>2020-12-26T13:32:56+03:00</lastmod>
