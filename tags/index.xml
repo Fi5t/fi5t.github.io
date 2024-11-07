@@ -6,20 +6,41 @@
     <description>Recent content in Tags on (не)Уникальный опыт</description>
     <generator>Hugo</generator>
     <language>ru</language>
-    <lastBuildDate>Sat, 26 Oct 2024 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 07 Nov 2024 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Android</title>
+      <link>https://fi5t.xyz/tags/android/</link>
+      <pubDate>Thu, 07 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/android/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mobile</title>
+      <link>https://fi5t.xyz/tags/mobile/</link>
+      <pubDate>Thu, 07 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/mobile/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Архитектура</title>
+      <link>https://fi5t.xyz/tags/%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0/</link>
+      <pubDate>Thu, 07 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Безопасность</title>
+      <link>https://fi5t.xyz/tags/%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/</link>
+      <pubDate>Thu, 07 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Ifixit</title>
       <link>https://fi5t.xyz/tags/ifixit/</link>
       <pubDate>Sat, 26 Oct 2024 00:00:00 +0000</pubDate>
       <guid>https://fi5t.xyz/tags/ifixit/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Android</title>
-      <link>https://fi5t.xyz/tags/android/</link>
-      <pubDate>Wed, 14 Aug 2024 00:00:00 +0000</pubDate>
-      <guid>https://fi5t.xyz/tags/android/</guid>
       <description></description>
     </item>
     <item>
@@ -34,20 +55,6 @@
       <link>https://fi5t.xyz/tags/cve/</link>
       <pubDate>Wed, 13 Mar 2024 00:00:00 +0000</pubDate>
       <guid>https://fi5t.xyz/tags/cve/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Mobile</title>
-      <link>https://fi5t.xyz/tags/mobile/</link>
-      <pubDate>Wed, 13 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>https://fi5t.xyz/tags/mobile/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Безопасность</title>
-      <link>https://fi5t.xyz/tags/%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/</link>
-      <pubDate>Wed, 13 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>https://fi5t.xyz/tags/%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/</guid>
       <description></description>
     </item>
     <item>
@@ -244,13 +251,6 @@
       <link>https://fi5t.xyz/tags/openapi/</link>
       <pubDate>Thu, 21 May 2020 20:44:03 +0300</pubDate>
       <guid>https://fi5t.xyz/tags/openapi/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Архитектура</title>
-      <link>https://fi5t.xyz/tags/%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0/</link>
-      <pubDate>Thu, 21 May 2020 20:44:03 +0300</pubDate>
-      <guid>https://fi5t.xyz/tags/%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0/</guid>
       <description></description>
     </item>
   </channel>

@@ -6,8 +6,15 @@
     <description>Recent content in Безопасность on (не)Уникальный опыт</description>
     <generator>Hugo</generator>
     <language>ru</language>
-    <lastBuildDate>Wed, 13 Mar 2024 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 07 Nov 2024 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/tags/%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</title>
+      <link>https://fi5t.xyz/posts/pin-code-authentication-rfc/</link>
+      <pubDate>Thu, 07 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/posts/pin-code-authentication-rfc/</guid>
+      <description>&lt;p&gt;Году эдак в 2021-м, мне по служебной необходимости понадобилось переосмыслить подход к аутентификации по пин-коду и сделать эту процедуру максимально безопасной настолько, насколько это вообще возможно для мобильных устройств. Получилось нечто вроде RFC. Я уже упоминал этот документ в видео &lt;a href=&#34;https://www.youtube.com/watch?v=Tpsau_jQK1U&#34;&gt;&amp;ldquo;Как взломать PIN-код | Теория, практика и векторы атаки&amp;rdquo;&lt;/a&gt;, но тогда его публиковать было нельзя. Теперь можно.&lt;/p&gt;&#xA;&lt;p&gt;Приятного чтения!&#xA;&#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;https://fi5t.xyz/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box&#34; &gt;&#xA;  &lt;figure  itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;https://fi5t.xyz/img/pin-code-authentication/kdpv.png&#34; alt=&#34;/img/pin-code-authentication/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;https://fi5t.xyz/img/pin-code-authentication/kdpv.png&#34; itemprop=&#34;contentUrl&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>CVE-2023-40121</title>
       <link>https://fi5t.xyz/posts/cve-2023-40121/</link>
