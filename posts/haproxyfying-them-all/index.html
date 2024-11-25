@@ -84,7 +84,7 @@
   "headline": "Отлучаем сервисы от 443-го порта",
   "description" : "Все любят 443-й порт. А некоторые еще и 80-й. Короче таких любителей много, а порт один и повесить все сервисы на один порт невозможно. Ну вообще возможно все. Если захотеть. И использовать правильные инструменты.\nЕсть у меня Raspberry Pi на котором крутились разные сервисы и до поры не мешали друг-другу. 80-й и 443-й порты занимал zwift-offline. Я понимаю по какой причине они захардкодили эти порты, но не понимаю почему они не оставили возможности их изменения для работы через прокси. Но мы это починим и довольно скоро. Так вот, жил у меня весь этот зоопарк пока не появилась необходимость поднять еще один подобный сервис, который тоже хочет 443-й порт, да еще и со своим сертификатом. Ну в общем требования такие же как у zwift-offline. Осталось придумать как все это засунуть в бедную Raspberry Pi и заставить работать.\n",
   "inLanguage" : "ru",
-  "wordCount":  585 ,
+  "wordCount":  586 ,
   "datePublished" : "2024-11-24T00:00:00\u002b00:00",
   "dateModified" : "2024-11-24T00:00:00\u002b00:00",
   "image" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
@@ -358,9 +358,9 @@
 </span></span><span class="line"><span class="cl"> #    app.run(ssl_context=(&#39;%s/cert-zwift-com.pem&#39; % SSL_DIR, &#39;%s/key-zwift-com.pem&#39; % SSL_DIR), port=443, threaded=True, host=&#39;0.0.0.0&#39;) # debug=True, use_reload=False)
 </span></span></code></pre></div><p>Проверено на версии кода <a href="https://github.com/zoffline/zwift-offline/commit/184d07534a7e9740873b8d35c9455419ba0ef456">184d075</a></p>
 <h2 id="настройка-проксирования">Настройка проксирования</h2>
-<p>Для начала установим HAProxy на RPi:</p>
+<p>В качестве прокси я взял <a href="https://www.haproxy.com/">HAProxy</a>, поэтому для начала установим его на RPi:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sudo apt install haproxy
-</span></span></code></pre></div><p>Теперь нужно поднять проксю, которая будет разводить трафик по разным сервисам. В качестве прокси я взял <a href="https://www.haproxy.com/">HAProxy</a>.</p>
+</span></span></code></pre></div><p>Теперь нужно поднять проксю, которая будет разводить трафик по разным сервисам.</p>
 <p>Главным требованием к проксику у меня было наличие <code>SSL passthrough</code> чтобы не жонглировать сертификатами. Да и в целом терминирование TLS мне не требовалось, потому что сервисы и так ожидают TLS. В результате некоторого количества проб и ошибок получился вот такой конфиг:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-nginx" data-lang="nginx"><span class="line"><span class="cl"><span class="k">global</span>
 </span></span><span class="line"><span class="cl">  <span class="s">ssl-default-bind-options</span> <span class="s">no-sslv3</span> <span class="s">no-tlsv10</span> <span class="s">no-tlsv11</span>
