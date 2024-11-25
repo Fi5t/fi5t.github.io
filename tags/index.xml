@@ -6,8 +6,29 @@
     <description>Recent content in Tags on (не)Уникальный опыт</description>
     <generator>Hugo</generator>
     <language>ru</language>
-    <lastBuildDate>Thu, 07 Nov 2024 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 24 Nov 2024 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Backend</title>
+      <link>https://fi5t.xyz/tags/backend/</link>
+      <pubDate>Sun, 24 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/backend/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Python</title>
+      <link>https://fi5t.xyz/tags/python/</link>
+      <pubDate>Sun, 24 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/python/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Tutorial</title>
+      <link>https://fi5t.xyz/tags/tutorial/</link>
+      <pubDate>Sun, 24 Nov 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/tutorial/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Android</title>
       <link>https://fi5t.xyz/tags/android/</link>
@@ -83,13 +104,6 @@
       <link>https://fi5t.xyz/tags/sdr/</link>
       <pubDate>Tue, 18 Apr 2023 00:00:00 +0000</pubDate>
       <guid>https://fi5t.xyz/tags/sdr/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Tutorial</title>
-      <link>https://fi5t.xyz/tags/tutorial/</link>
-      <pubDate>Tue, 18 Apr 2023 00:00:00 +0000</pubDate>
-      <guid>https://fi5t.xyz/tags/tutorial/</guid>
       <description></description>
     </item>
     <item>
@@ -170,13 +184,6 @@
       <description></description>
     </item>
     <item>
-      <title>Python</title>
-      <link>https://fi5t.xyz/tags/python/</link>
-      <pubDate>Sat, 12 Mar 2022 00:00:00 +0000</pubDate>
-      <guid>https://fi5t.xyz/tags/python/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Rtfm</title>
       <link>https://fi5t.xyz/tags/rtfm/</link>
       <pubDate>Sun, 12 Dec 2021 00:00:03 +0300</pubDate>
@@ -195,13 +202,6 @@
       <link>https://fi5t.xyz/tags/books/</link>
       <pubDate>Mon, 16 Aug 2021 00:00:00 +0000</pubDate>
       <guid>https://fi5t.xyz/tags/books/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Backend</title>
-      <link>https://fi5t.xyz/tags/backend/</link>
-      <pubDate>Sun, 01 Aug 2021 00:00:00 +0000</pubDate>
-      <guid>https://fi5t.xyz/tags/backend/</guid>
       <description></description>
     </item>
     <item>
