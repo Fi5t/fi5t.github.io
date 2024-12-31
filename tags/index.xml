@@ -6,8 +6,15 @@
     <description>Recent content in Tags on (не)Уникальный опыт</description>
     <generator>Hugo</generator>
     <language>ru</language>
-    <lastBuildDate>Sun, 24 Nov 2024 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 31 Dec 2024 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Lifestyle</title>
+      <link>https://fi5t.xyz/tags/lifestyle/</link>
+      <pubDate>Tue, 31 Dec 2024 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/tags/lifestyle/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Backend</title>
       <link>https://fi5t.xyz/tags/backend/</link>
@@ -216,13 +223,6 @@
       <link>https://fi5t.xyz/tags/ktor/</link>
       <pubDate>Sun, 01 Aug 2021 00:00:00 +0000</pubDate>
       <guid>https://fi5t.xyz/tags/ktor/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Lifestyle</title>
-      <link>https://fi5t.xyz/tags/lifestyle/</link>
-      <pubDate>Tue, 22 Dec 2020 00:00:00 +0000</pubDate>
-      <guid>https://fi5t.xyz/tags/lifestyle/</guid>
       <description></description>
     </item>
     <item>
