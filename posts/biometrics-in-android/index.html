@@ -105,7 +105,7 @@
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.139.3">
+  <meta name="generator" content="Hugo 0.150.0">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
@@ -273,15 +273,15 @@
 <li>использовать иконку Android Fingerprint из Android Open Source Project</li>
 </ul>
 <h2 id="общая-архитектура">Общая архитектура</h2>
-<p>Основным компонентом отвечающим за биометрические сценарии является <a href="https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/master/src/com/android/settings/biometrics/BiometricEnrollActivity.java">BiometricEnrollActivity</a>, которую производителям рекомендуется адаптировать под свои нужды.
-<img src="/img/biometrics/common-architecture.png"></p>
+<p>Основным компонентом отвечающим за биометрические сценарии является <a href="https://android.googlesource.com/platform/packages/apps/Settings/&#43;/refs/heads/master/src/com/android/settings/biometrics/BiometricEnrollActivity.java">BiometricEnrollActivity</a>, которую производителям рекомендуется адаптировать под свои нужды.
+<img src="/img/biometrics/common-architecture.png" alt=""></p>
 <p>На текущий момент Android фреймворк поддерживает аутентификацию по отпечатку пальца и по лицу. Производитель конечного устройства может добавить поддержку других методов биометрической аутентификации (например по сетчатке глаза). Однако такая интеграция все равно будет зависеть от параметров биометрической безопасности, а не от типа аутентификации.</p>
 <h3 id="аппаратная-реализация">Аппаратная реализация</h3>
 <p>Аппаратная реализация должна гарантировать, что биометрические данные недоступны основной операционной системе и удаляются вместе с удалением пользователя.</p>
 <p>Для изоляции необходимо применять <a href="https://source.android.com/security/trusty/">TEE</a> или SecureElement<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. Все данные должны сохраняться в зашифрованном и подписанном виде с ключами привязанными к конкретному устройству и известными только TEE, коммуникация с которым должны осуществляться по выделенному физическому каналу (SPI, I2C) доступному только в изолированной с помощью правил SELinux среде.</p>
 <p>Эти требования относятся только к сенсорам класса 2 и 3.</p>
 <h2 id="архитектура-системы-аутентификации-по-отпечатку-пальца">Архитектура системы аутентификации по отпечатку пальца</h2>
-<p>Сенсор отпечатков пальцев в основном находится в неактивном состоянии и активируется когда пользователь прикасается к нему. Для работы со сканерами отпечатков пальцев - Android использует специальный язык определения аппаратных интерфейсов (Hardware Interface Definition Language - HIDL). Производителям устройств необходимо реализовать <a href="https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/biometrics/fingerprint/2.1/IBiometricsFingerprint.hal"><code>IBiometricsFingerprint.hal</code></a> в своей библиотеке отвечающей за сопоставление отпечатков.</p>
+<p>Сенсор отпечатков пальцев в основном находится в неактивном состоянии и активируется когда пользователь прикасается к нему. Для работы со сканерами отпечатков пальцев - Android использует специальный язык определения аппаратных интерфейсов (Hardware Interface Definition Language - HIDL). Производителям устройств необходимо реализовать <a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/fingerprint/2.1/IBiometricsFingerprint.hal"><code>IBiometricsFingerprint.hal</code></a> в своей библиотеке отвечающей за сопоставление отпечатков.</p>
 <p>Типичный сценарий аутентификации выглядит так:</p>
 <ol>
 <li>Пользователь помещает палец на сенсор</li>
@@ -294,28 +294,27 @@
 <li><code>FingerprintService</code> - работает в системном процессе и обеспечивает связь с аппаратной абстракцией над сенсором (Fingerprint HAL)</li>
 <li><code>Fingerprint HAL</code> - реализация интерфейса <code>IBiometricsFingerprint</code> на языках C/C++. Содержит библиотеку от производителя устройства, которая общается с сенсором отпечатков пальцев</li>
 <li><code>Keystore API</code> и <code>Keymaster</code> - компоненты, которые обеспечивают безопасное хранение криптографических ключей в защищенной среде, такой как Trusted Execution Environment (TEE).
-<img src="/img/biometrics/fingerprint-architecture.png"></li>
+<img src="/img/biometrics/fingerprint-architecture.png" alt=""></li>
 </ul>
 <p><code>FingerprintService</code> и <code>fingerprintd</code> должны выполнять все операции c отпечатками через <code>Fingerprint HAL</code>
-<img src="/img/biometrics/fingerprint-hal-communication.png"></p>
+<img src="/img/biometrics/fingerprint-hal-communication.png" alt=""></p>
 <h2 id="архитектура-системы-аутентификации-по-лицу">Архитектура системы аутентификации по лицу</h2>
 <blockquote>
-<p>Поддержка безопасной обработки кадров с камеры устройства <a href="https://source.android.com/security/enhancements/enhancements10#face-authentication">появилась</a> только в Android 10. Все реализации до этой версии нельзя считать безопасными.</p>
-</blockquote>
+<p>Поддержка безопасной обработки кадров с камеры устройства <a href="https://source.android.com/security/enhancements/enhancements10#face-authentication">появилась</a> только в Android 10. Все реализации до этой версии нельзя считать безопасными.</p></blockquote>
 <p>Как и в случае с аутентификацией по отпечатку пальцев, производителям устройств нужно реализовать следующие интерфейсы в своей библиотеке:</p>
 <ul>
-<li><a href="https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/biometrics/face/1.0/IBiometricsFace.hal"><code>IBiometricsFace.hal</code></a></li>
-<li><a href="https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/biometrics/face/1.0/IBiometricsFaceClientCallback.hal"><code>IBiometricsFaceClientCallback.hal</code></a></li>
-<li><a href="https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/biometrics/face/1.0/types.hal"><code>types.hal</code></a></li>
+<li><a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/IBiometricsFace.hal"><code>IBiometricsFace.hal</code></a></li>
+<li><a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/IBiometricsFaceClientCallback.hal"><code>IBiometricsFaceClientCallback.hal</code></a></li>
+<li><a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/types.hal"><code>types.hal</code></a></li>
 </ul>
 <p>Система аутентификации по лицу включает следующие компоненты:</p>
 <ul>
 <li><code>FaceManager</code> - приватный интерфейс, который поддерживает соединение с <code>FaceService</code>. Он используется <strong>Keyguard</strong>-ом для доступа к аутентификации по лицу с нестандартным UI. Обычные приложения не имеют доступа к этому интерфейсу и должны использовать <code>BiometricPrompt</code> вместо него.</li>
 <li><code>FaceService</code> - управляет доступом к аппаратным средствам аутентификации по лицу. Содержит базовые сценарии регистрации и аутентификации, а также дополнительные вспомогательные утилиты. Из соображений стабильности и безопасности - никакой код конечных производителей устройств не должен запускаться в этом процессе.</li>
-<li><code>faced</code> - linux демон, который реализует интерфейс <a href="https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/biometrics/face/1.0/IBiometricsFace.hal">Face 1.0 HIDL</a> и используется сервисом <code>FaceService</code>. Он регистрирует сам себя как <code>IBiometricsFace@1.0</code> чтобы <code>FaceService</code> мог его обнаружить.</li>
+<li><code>faced</code> - linux демон, который реализует интерфейс <a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/IBiometricsFace.hal">Face 1.0 HIDL</a> и используется сервисом <code>FaceService</code>. Он регистрирует сам себя как <code>IBiometricsFace@1.0</code> чтобы <code>FaceService</code> мог его обнаружить.</li>
 </ul>
 <p>Ожидается, что <code>faced</code> работает в соответствии с этой диаграммой состояний:
-<img src="/img/biometrics/common-architecture.png"></p>
+<img src="/img/biometrics/common-architecture.png" alt=""></p>
 <h2 id="оценка-биометрической-безопасности">Оценка биометрической безопасности</h2>
 <p>Для оценки безопасности биометрических систем, Google вводит такие понятия:</p>
 <ul>
@@ -387,8 +386,7 @@
 <p>Качество распознавания отпечатков принадлежащих людям разного пола, возраста и этнической принадлежности порой может быть хуже и это нужно учитывать.</p>
 <h2 id="аутентификация-по-лицу-и-радужной-оболочке-глаза">Аутентификация по лицу и радужной оболочке глаза</h2>
 <blockquote>
-<p>Процесс аутентификации по лицу и радужной оболочке использует одни и те же подходы. Разница заключается лишь в инструментах атаки (presentation attack instrument - PAI) используемых для тестов. При аутентификации по лицу используются фотографии и маски, а при аутентификации по радужной оболочке - фотографии или глазные протезы.</p>
-</blockquote>
+<p>Процесс аутентификации по лицу и радужной оболочке использует одни и те же подходы. Разница заключается лишь в инструментах атаки (presentation attack instrument - PAI) используемых для тестов. При аутентификации по лицу используются фотографии и маски, а при аутентификации по радужной оболочке - фотографии или глазные протезы.</p></blockquote>
 <h3 id="инструменты-и-сценарии-атаки-на-распознавание-лиц">Инструменты и сценарии атаки на распознавание лиц</h3>
 <p><strong>Применяемые PAI</strong>:</p>
 <ul>
@@ -594,7 +592,7 @@
 
           &nbsp;&bull;&nbsp;&copy;
           
-            2024
+            2025
           
 
           
@@ -604,7 +602,7 @@
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.139.3</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>

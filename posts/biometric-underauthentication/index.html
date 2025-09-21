@@ -127,7 +127,7 @@
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.139.3">
+  <meta name="generator" content="Hugo 0.150.0">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
@@ -337,11 +337,10 @@
 </span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">return</span><span class="w"> </span><span class="n">key</span><span class="p">;</span><span class="w"> 
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p>Здесь тоже все прекрасно, ключ создается в <strong>AndroidKeyStore</strong> и не смотря на отсутствие <a href="https://developer.android.com/about/versions/pie/android-9.0#hardware-security-module">StrongBox</a>-a, реализация все еще достойная. Но флаг <a href="https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserAuthenticationRequired(boolean)">setUserAuthenticationRequired</a> все портит.</p>
+</div><p>Здесь тоже все прекрасно, ключ создается в <strong>AndroidKeyStore</strong> и не смотря на отсутствие <a href="https://developer.android.com/about/versions/pie/android-9.0#hardware-security-module">StrongBox</a>-a, реализация все еще достойная. Но флаг <a href="https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserAuthenticationRequired%28boolean%29">setUserAuthenticationRequired</a> все портит.</p>
 <blockquote>
 <p>When generating or importing a key into the AndroidKeyStore you can specify that the key is only authorized to be used if the user has been authenticated. The user is authenticated using a subset of their secure lock screen credentials (pattern/PIN/password, biometric credentials).<br>
-This is an advanced security feature which is generally useful only if your requirements are that a compromise of your application process after key generation/import (but not before or during) cannot bypass the requirement for the user to be authenticated to use the key. <a href="https://developer.android.com/training/articles/keystore#UserAuthentication">Подробнее</a></p>
-</blockquote>
+This is an advanced security feature which is generally useful only if your requirements are that a compromise of your application process after key generation/import (but not before or during) cannot bypass the requirement for the user to be authenticated to use the key. <a href="https://developer.android.com/training/articles/keystore#UserAuthentication">Подробнее</a></p></blockquote>
 <p>Далее по коду приложения были найдены операции шифрования с использованием этого ключа, а значит разработчик исходил из того, что эти операции станут возможны только после прохождения биометрической аутентификации. Но в данном случае эта система не работает из-за неправильно созданного ключа, что дает возможность обойти биометрическую аутентификацию и попасть в приложение. Также это дает возможность осуществлять операции дешифровки данных находясь уже в контексте приложения.</p>
 <h2 id="эксплуатация">Эксплуатация</h2>
 <p>Для обхода биометрической аутентификации я буду использовать Frida и такой скрипт:</p>
@@ -415,7 +414,7 @@ This is an advanced security feature which is generally useful only if your requ
 </span></span><span class="line"><span class="cl"><span class="p">});</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>Все, что он делает - перехватывает вызов метода <a href="https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt#authenticate(android.hardware.biometrics.BiometricPrompt.CryptoObject,%20android.os.CancellationSignal,%20java.util.concurrent.Executor,%20android.hardware.biometrics.BiometricPrompt.AuthenticationCallback)">authenticate()</a> и говорит приложению, что аутентификация прошла успешно. Магия заключается в том, что в момент запуска приложения, ключ, который должен стать доступен <strong>после</strong> успешного предъявления биометрии - <strong>уже находится в памяти</strong>. А значит все, что нужно сделать - убрать надоедливый диалог. После чего приложение само расшифрует все данные и будет работать по обычному сценарию.</p>
+</div><p>Все, что он делает - перехватывает вызов метода <a href="https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt#authenticate%28android.hardware.biometrics.BiometricPrompt.CryptoObject,%20android.os.CancellationSignal,%20java.util.concurrent.Executor,%20android.hardware.biometrics.BiometricPrompt.AuthenticationCallback%29">authenticate()</a> и говорит приложению, что аутентификация прошла успешно. Магия заключается в том, что в момент запуска приложения, ключ, который должен стать доступен <strong>после</strong> успешного предъявления биометрии - <strong>уже находится в памяти</strong>. А значит все, что нужно сделать - убрать надоедливый диалог. После чего приложение само расшифрует все данные и будет работать по обычному сценарию.</p>
 
 
 <div class="box" >
@@ -527,6 +526,8 @@ This is an advanced security feature which is generally useful only if your requ
                   <ul>
                 
                 
+                    <li><a href="/posts/frida17-migration/">Миграция на Frida 17</a></li>
+                
                     <li><a href="/posts/pin-code-authentication-rfc/">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a></li>
                 
                     <li><a href="/posts/jetpack-compose-navigation-bugs/">Android Jetpack Navigation: Go Even Deeper</a></li>
@@ -534,8 +535,6 @@ This is an advanced security feature which is generally useful only if your requ
                     <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
                 
                     <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
-                
-                    <li><a href="/posts/sslpinning-holy-cow/">Святая корова SSL Pinning-а</a></li>
                 
               </ul>
 
@@ -605,7 +604,7 @@ This is an advanced security feature which is generally useful only if your requ
 
           &nbsp;&bull;&nbsp;&copy;
           
-            2024
+            2025
           
 
           
@@ -615,7 +614,7 @@ This is an advanced security feature which is generally useful only if your requ
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.139.3</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>

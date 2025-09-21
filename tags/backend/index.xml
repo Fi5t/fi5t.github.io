@@ -34,7 +34,7 @@
       <link>https://fi5t.xyz/posts/choose-hardware-configuration/</link>
       <pubDate>Sat, 09 May 2020 00:00:00 +0000</pubDate>
       <guid>https://fi5t.xyz/posts/choose-hardware-configuration/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Привет. Можешь помочь с требованиям к прод серверу ? Какой мощности нам хватит?&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Вот такое сообщение я получил от менеджера в конце рабочего дня. Стоит ли говорить, что приложение для которого нужно было подобрать сервер еще не существовало даже в виде требований. Следовательно, посчитать хоть какой-то примерный &lt;a href=&#34;https://en.wikipedia.org/wiki/Web_server#requests_per_second&#34;&gt;RPS&lt;/a&gt; не представлялось возможным.&lt;/p&gt;</description>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Привет. Можешь помочь с требованиям к прод серверу ? Какой мощности нам хватит?&lt;/p&gt;&lt;/blockquote&gt;&#xA;&lt;p&gt;Вот такое сообщение я получил от менеджера в конце рабочего дня. Стоит ли говорить, что приложение для которого нужно было подобрать сервер еще не существовало даже в виде требований. Следовательно, посчитать хоть какой-то примерный &lt;a href=&#34;https://en.wikipedia.org/wiki/Web_server#requests_per_second&#34;&gt;RPS&lt;/a&gt; не представлялось возможным.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

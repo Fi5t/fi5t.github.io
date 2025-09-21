@@ -1,0 +1,738 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    
+<script type="text/javascript" >
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ 
+    ym(64685116, "init", {
+         clickmap:true,
+         trackLinks:true,
+         accurateTrackBounce:true
+    });
+ </script>
+ <noscript><div><img src="https://mc.yandex.ru/watch/64685116" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+ 
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <title>Миграция на Frida 17 - (не)Уникальный опыт</title>
+  <meta name="description" content="Жили мы все спокойно, вяло сражались с мелкими проблемами, которые подкидывала нам тетя Frida и даже почти научились с ними быстро справляться. Когда в один прекрасный день, 17 мая 2025 года, мир изменился и никогда больше не будет прежним&hellip;.
+
+
+
+  
+    
+      
+    
+    
+  
+"><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "(не)Уникальный опыт",
+    
+    "url": "https:\/\/fi5t.xyz\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "https:\/\/fi5t.xyz\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "https:\/\/fi5t.xyz\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "https:\/\/fi5t.xyz\/posts\/frida17-migration\/",
+          "name": "Миграция на frida 17"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "Fi5t"
+  },
+  "headline": "Миграция на Frida 17",
+  "description" : "Жили мы все спокойно, вяло сражались с мелкими проблемами, которые подкидывала нам тетя Frida и даже почти научились с ними быстро справляться. Когда в один прекрасный день, 17 мая 2025 года, мир изменился и никогда больше не будет прежним\u0026hellip;.\n",
+  "inLanguage" : "ru",
+  "wordCount":  985 ,
+  "datePublished" : "2025-09-21T00:00:00\u002b00:00",
+  "dateModified" : "2025-09-21T00:00:00\u002b00:00",
+  "image" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
+  "keywords" : [ "tutorial, android, python" ],
+  "mainEntityOfPage" : "https:\/\/fi5t.xyz\/posts\/frida17-migration\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "https:\/\/fi5t.xyz\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+
+<meta property="og:title" content="Миграция на Frida 17" />
+<meta property="og:description" content="Жили мы все спокойно, вяло сражались с мелкими проблемами, которые подкидывала нам тетя Frida и даже почти научились с ними быстро справляться. Когда в один прекрасный день, 17 мая 2025 года, мир изменился и никогда больше не будет прежним&hellip;.
+
+
+
+  
+    
+      
+    
+    
+  
+">
+<meta property="og:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
+<meta property="og:url" content="https://fi5t.xyz/posts/frida17-migration/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="(не)Уникальный опыт" />
+
+  <meta name="twitter:title" content="Миграция на Frida 17" />
+  <meta name="twitter:description" content="Жили мы все спокойно, вяло сражались с мелкими проблемами, которые подкидывала нам тетя Frida и даже почти научились с ними быстро справляться. Когда в один прекрасный день, 17 мая 2025 года, мир …">
+  <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta name="generator" content="Hugo 0.150.0">
+  <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
+  <link rel="stylesheet" href="https://fi5t.xyz/css/custom.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" /><link rel="stylesheet" href="https://fi5t.xyz/css/syntax.css" /><link rel="stylesheet" href="https://fi5t.xyz/css/codeblock.css" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.css" integrity="sha384-h/L2W9KefUClHWaty3SLE5F/qvc4djlyR4qY3NUV5HGQBBW7stbcfff1+I/vmsHh" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/default-skin/default-skin.min.css" integrity="sha384-iD0dNku6PYSIQLyfTOpB06F2KCZJAKLOThS5HRe8b3ibhdEQ6eKsFf/EeFxdOt5R" crossorigin="anonymous">
+
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-default navbar-fixed-top navbar-custom">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-navbar">
+        <span class="sr-only">Навигация</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="nav navbar-nav navbar-right">
+        
+          
+            <li>
+              <a title="Tags" href="/tags">Tags</a>
+            </li>
+          
+        
+
+        
+          
+            <li>
+              
+            </li>
+          
+        
+
+        
+      </ul>
+    </div>
+
+    
+      <div class="avatar-container">
+        <div class="avatar-img-border">
+          <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
+            <img class="avatar-img" src="https://fi5t.xyz/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+           
+          </a>
+        </div>
+      </div>
+    
+
+  </div>
+</nav>
+
+
+
+
+    
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+<div class="pswp__bg"></div>
+
+<div class="pswp__scroll-wrap">
+    
+    <div class="pswp__container">
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+    </div>
+    
+    <div class="pswp__ui pswp__ui--hidden">
+    <div class="pswp__top-bar">
+      
+      <div class="pswp__counter"></div>
+      <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+      <button class="pswp__button pswp__button--share" title="Share"></button>
+      <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+      <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+      
+      
+      <div class="pswp__preloader">
+        <div class="pswp__preloader__icn">
+          <div class="pswp__preloader__cut">
+            <div class="pswp__preloader__donut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+      <div class="pswp__share-tooltip"></div>
+    </div>
+    <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+    </button>
+    <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+    </button>
+    <div class="pswp__caption">
+      <div class="pswp__caption__center"></div>
+    </div>
+    </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+  
+  <div class="intro-header no-img">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+          <div class="posts-heading">
+            
+            <h1>Миграция на Frida 17</h1>
+            
+            
+            <hr class="small">
+            
+            
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    
+<div class="container" role="main">
+  <div class="row">
+    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+      <article role="main" class="blog-post">
+        <p>Жили мы все спокойно, вяло сражались с мелкими проблемами, которые подкидывала нам тетя Frida и даже почти научились с ними быстро справляться. Когда в один прекрасный день, 17 мая 2025 года, мир изменился и никогда больше не будет прежним&hellip;.</p>
+
+<link rel="stylesheet" href="https://fi5t.xyz/css/hugo-easy-gallery.css" />
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/frida17-migration/kdpv.png" alt="/img/frida17-migration/kdpv.png"/>
+    </div>
+    <a href="/img/frida17-migration/kdpv.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>DBI фреймворк Frida обновился до следующей мажорной версии <code>17.0.0</code> и началось планомерное разрушение всего того доброго, разумного и вечного, что было наработано непосильным трудом =) Поломались хуки и инструменты на базе Frida, а из-за отсутствия нормального гайда по миграции пришлось (о ужас) следить за релизноутами и читать issue на гитхабе, чтобы понять что изменилось и продолжает изменяться в течении новых минорных итераций релиза #17. Я не претендую на роль человека, который сейчас расскажет как все починить, но какие-то свои наработки и соображения покажу. Возможно они будут полезны будущим желателям поправить развалившиеся инструменты.</p>
+<p>Важные замечания:</p>
+<ol>
+<li>Все тесты проводились на Frida <code>17.3.1</code>, Python <code>3.13.2</code> и nodejs <code>v22.14.0</code></li>
+<li>Приводимые примеры кода являются самодостаточными, их можно полностью копировать и они <strong>должны</strong> работать</li>
+</ol>
+<h1 id="чиним-python">Чиним python</h1>
+<p>Начну с того, что вызвало у меня больше всего проблем - с биндингов питона. Наверное, если бы я регулярно читал релизноуты, то не столкнулся бы с этими проблемами, но много ли среди вас тех, кто регулярно читает релизноуты всех тулзов которыми пользуется?</p>
+<p>Начну с базового примера обвязки на питоне для хуков:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">argparse</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">frida</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hook</span> <span class="o">=</span> <span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">console.log(&#34;[~] Start script&#34;)
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">if (Java.available) {
+</span></span></span><span class="line"><span class="cl"><span class="s2">  Java.perform(function() {
+</span></span></span><span class="line"><span class="cl"><span class="s2">    console.log(`Android version: $</span><span class="si">{Java.androidVersion}</span><span class="s2">`)
+</span></span></span><span class="line"><span class="cl"><span class="s2">  })
+</span></span></span><span class="line"><span class="cl"><span class="s2">}
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;package&#39;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Spawn a new process and attach&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">pid</span> <span class="o">=</span> <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">package</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">session</span> <span class="o">=</span> <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">script</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">create_script</span><span class="p">(</span><span class="n">hook</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">script</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">resume</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</span></span></code></pre></div><p>Этот код прекрасно работает на 16-й версии, но если его запустить на 17, то будет выведен только текст <code>[~] Start script</code>. И самое плохое, что не появится никаких ошибок. Вообще никаких. Если скрипт не сильно зависит от общения с питоном, то можно попытаться понять хоть что-то запустив его напрямую через консоль. Для этого сохраним содержимое скрипта в файл <code>hook.js</code> и запустим:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ frida -Uf com.android.chrome -l hook.js
+</span></span></code></pre></div>
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/frida17-migration/frida-cli-run.png" alt="/img/frida17-migration/frida-cli-run.png"/>
+    </div>
+    <a href="/img/frida17-migration/frida-cli-run.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>Пу-пу-пу-пу&hellip;.. Работает. А через биндинги питона нет. Почему так? А ответ как раз в <a href="https://frida.re/news/2025/05/17/frida-17-0-0-released/">релизноутах</a>. Если коротко: бриджи (bridge) к языкам Objective-C, Swift и Java больше не являются частью рантайма GumJS. Теперь это самостоятельные компоненты, которые нужно подключать если есть намерение их использовать. При этом, они все еще вкючены во Frida REPL и <code>frida-trace</code>, что и было продемонстрировано выше когда скрипт заработал при запуске через REPL.</p>
+<p>Теперь, для использования хуков из питона есть пара опций:</p>
+<ol>
+<li>Использовать транспилированные js-хуки с добавлением всех нужных бриджей</li>
+<li>Транспилировать такие хуки на лету из скрипта на python</li>
+</ol>
+<p>Для тех кто ничего не понял, дам краткое пояснение: уже довольно давно существует <a href="https://github.com/oleavr/frida-agent-example">возможность писать хуки на TypeScript</a> и транспилировать их в JavaScript. Мне кажется этим мало кто пользуется в обычной жизни, потому что это во-первых требует всяких дополнительных телодвижений в виде настройки рабочего окружения, а во-вторых, гораздо проще набросать пару хуков в файлике и запустить чем заниматься какой-то там разработкой. Но теперь, по всей видимости, пользователей этой штуки станет больше.</p>
+<p>Для того чтобы заставить наши хуки работать из питона, прямо в директории с проектом (или скриптом, если у вас один файл) создадим и настроим проект агента:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ frida-create -t agent -n android-printer -o android-printer
+</span></span><span class="line"><span class="cl">$ <span class="nb">cd</span> android-printer <span class="o">&amp;&amp;</span> npm install <span class="o">&amp;&amp;</span> npm install frida-java-bridge
+</span></span></code></pre></div>
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/frida17-migration/install-agent.png" alt="/img/frida17-migration/install-agent.png"/>
+    </div>
+    <a href="/img/frida17-migration/install-agent.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>Далее просто переносим скрипт из переменной <code>hook</code> в файл <code>index.ts</code> и добавляем импорт для получения доступа к классу <code>Java</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="kr">import</span> <span class="nx">Java</span> <span class="kr">from</span> <span class="s2">&#34;frida-java-bridge&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;[~] Start script&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">Java</span><span class="p">.</span><span class="nx">available</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">Java</span><span class="p">.</span><span class="nx">perform</span><span class="p">(</span><span class="kd">function</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Android version: </span><span class="si">${</span><span class="nx">Java</span><span class="p">.</span><span class="nx">androidVersion</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="p">})</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Теперь в директории с агентом выполняем команду <code>npm run build</code>, успешным результатом выполнения которой должно стать появление файла <code>_agent.js</code>. Это и есть наш траспилированный хук со всеми необходимыми зависимостями. Осталось немного модифицировать скрипт на питоне чтобы подключить этот хук:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="hl"><span class="lnt">14
+</span></span><span class="hl"><span class="lnt">15
+</span></span><span class="hl"><span class="lnt">16
+</span></span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">argparse</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">frida</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;package&#39;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Spawn a new process and attach&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">pid</span> <span class="o">=</span> <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">package</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">session</span> <span class="o">=</span> <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line hl"><span class="cl">    <span class="n">hook</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&#34;android-printer/_agent.js&#34;</span><span class="p">)</span>
+</span></span><span class="line hl"><span class="cl">    <span class="n">script</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">create_script</span><span class="p">(</span><span class="n">hook</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</span></span><span class="line hl"><span class="cl">    <span class="n">script</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">resume</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
+
+<div class="box" >
+  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/frida17-migration/agentjs-run.png" alt="/img/frida17-migration/agentjs-run.png"/>
+    </div>
+    <a href="/img/frida17-migration/agentjs-run.png" itemprop="contentUrl"></a>
+  </figure>
+</div>
+
+<p>Запуск ожидаемо приводит к успеху. Таким образом мы рассмотрели первую опцию - запуск предварительно транспилированных скриптов.</p>
+<p>Альтернативный способ, который может быть более удобен в некоторых случаях - транспиляция на лету. Суть его в создании объекта компилятора с передачей в него &ldquo;главного&rdquo; скрипта на языке TypeScript. В нашем примере это будет выглядеть так:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="hl"><span class="lnt">14
+</span></span><span class="hl"><span class="lnt">15
+</span></span><span class="hl"><span class="lnt">16
+</span></span><span class="hl"><span class="lnt">17
+</span></span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">argparse</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">frida</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;package&#39;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Spawn a new process and attach&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">pid</span> <span class="o">=</span> <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">package</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">session</span> <span class="o">=</span> <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line hl"><span class="cl">    <span class="n">compiler</span> <span class="o">=</span> <span class="n">frida</span><span class="o">.</span><span class="n">Compiler</span><span class="p">()</span>
+</span></span><span class="line hl"><span class="cl">    <span class="n">bundle</span> <span class="o">=</span> <span class="n">compiler</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="s2">&#34;android-printer/agent/index.ts&#34;</span><span class="p">)</span>
+</span></span><span class="line hl"><span class="cl">    <span class="n">script</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">create_script</span><span class="p">(</span><span class="n">bundle</span><span class="p">)</span>
+</span></span><span class="line hl"><span class="cl">    <span class="n">script</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">frida</span><span class="o">.</span><span class="n">get_usb_device</span><span class="p">()</span><span class="o">.</span><span class="n">resume</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Про бриджи теперь есть <a href="https://frida.re/docs/bridges/">отдельный раздел</a> в документации, который тоже можно почитать. Но не стоит ждать от него каких-то откровений, там все еще типичная документация фриды. Если вы понимаете о чем я =)</p>
+<h1 id="чиним-js">Чиним JS</h1>
+<p>Из-за изменения имен некоторых функций, обычные хуки тоже сломались. Описание в релизноутах лично мне показалось несколько мутным, хотя там написано, что оно &ldquo;straight-forward&rdquo; =) В целом, рефакторинг хуков сводится к замене одних функций на другие и изменению самих вызовов в некоторых случаях. Приведу базовую таблицу от которой можно отталкиваться при рефакторинге:</p>
+<table>
+  <thead>
+      <tr>
+          <th>&lt;17</th>
+          <th>&gt;= 17</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Module.getGlobalExportByName(null, &ldquo;open&rdquo;);</td>
+          <td>Module.getGlobalExportByName(&ldquo;open&rdquo;);</td>
+      </tr>
+      <tr>
+          <td>Module.findExportByName(null, &ldquo;open&rdquo;);</td>
+          <td>Module.getGlobalExportByName(&ldquo;open&rdquo;);</td>
+      </tr>
+      <tr>
+          <td>Module.getSymbolByName(null, &lsquo;open&rsquo;)</td>
+          <td>Module.getGlobalExportByName(&lsquo;open&rsquo;)</td>
+      </tr>
+      <tr>
+          <td>Module.getExportByName(&rsquo;libc.so&rsquo;, &lsquo;open&rsquo;)</td>
+          <td>Process.getModuleByName(&rsquo;libc.so&rsquo;).getExportByName(&lsquo;open&rsquo;)</td>
+      </tr>
+      <tr>
+          <td>Module.getBaseAddress(&ldquo;libc.so&rdquo;)</td>
+          <td>Process.getModuleByName(&rsquo;libc.so&rsquo;).base</td>
+      </tr>
+      <tr>
+          <td>Memory.readCString(somePtr)</td>
+          <td>somePtr.readCString()</td>
+      </tr>
+      <tr>
+          <td>Memory.readUtf8String(somePtr)</td>
+          <td>somePtr.readUtf8String()</td>
+      </tr>
+      <tr>
+          <td>Memory.readUtf16String(somePtr)</td>
+          <td>somePtr.readUtf16String()</td>
+      </tr>
+      <tr>
+          <td>Memory.readAnsiString(somePtr)</td>
+          <td>somePtr.readAnsiString()</td>
+      </tr>
+      <tr>
+          <td>Memory.readInt(somePtr)</td>
+          <td>somePtr.readInt()</td>
+      </tr>
+      <tr>
+          <td>Memory.writeUInt(somePtr)</td>
+          <td>somePtr.writeUInt()</td>
+      </tr>
+  </tbody>
+</table>
+<p><a href="https://stackoverflow.com/questions/79700740/frida-17-module-getexportbyname-typeerror-not-a-function/79700741#79700741">Источник</a></p>
+<p>Здесь приведены не все функции для работы с указателями, но рефачить все остальные нужно схожим образом. Например:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">var</span> <span class="nx">ptr</span> <span class="o">=</span> <span class="nx">Memory</span><span class="p">.</span><span class="nx">alloc</span><span class="p">(</span><span class="nx">Process</span><span class="p">.</span><span class="nx">pointerSize</span><span class="p">);</span> 
+</span></span><span class="line"><span class="cl"><span class="nx">Memory</span><span class="p">.</span><span class="nx">writePointer</span><span class="p">(</span><span class="nx">ptr</span><span class="p">,</span> <span class="nx">NULL</span><span class="p">);</span>
+</span></span></code></pre></div><p>После рефакторинга станет:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">var</span> <span class="nx">ptr</span> <span class="o">=</span> <span class="nx">Memory</span><span class="p">.</span><span class="nx">alloc</span><span class="p">(</span><span class="nx">Process</span><span class="p">.</span><span class="nx">pointerSize</span><span class="p">);</span> 
+</span></span><span class="line"><span class="cl"><span class="nx">ptr</span><span class="p">.</span><span class="nx">writePointer</span><span class="p">(</span><span class="nx">NULL</span><span class="p">);</span>
+</span></span></code></pre></div><h1 id="выводы">Выводы</h1>
+<p>Вооружившись этими знаниями, сделать миграцию вполне реально за довольно короткий срок. Рефакторинг JS-а можно вообще заскриптовать (скриньте мне если напишете такой скрипт плиз 🌚). Но судя по динамике выхода новых минорных релизов 17-й фриды - нас ждет еще много сюрпризов и нестабильной работы. Впрочем, мы к этому уже давно привыкли 💪</p>
+
+        
+          <div class="blog-tags">
+            
+              
+              <a href="https://fi5t.xyz/tags/tutorial/">tutorial</a>&nbsp;
+            
+              
+              <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;
+            
+              
+              <a href="https://fi5t.xyz/tags/python/">python</a>&nbsp;
+            
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="list-inline footer-links">
+                
+
+<div class="share-box" aria-hidden="true">
+    <ul class="share">
+      
+      <li>
+        <a href="//twitter.com/share?url=https%3a%2f%2ffi5t.xyz%2fposts%2ffrida17-migration%2f&amp;text=%d0%9c%d0%b8%d0%b3%d1%80%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bd%d0%b0%20Frida%2017&amp;via=" target="_blank" title="Share on Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffi5t.xyz%2fposts%2ffrida17-migration%2f" target="_blank" title="Share on Facebook">
+          <i class="fab fa-facebook"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//reddit.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2ffrida17-migration%2f&amp;title=%d0%9c%d0%b8%d0%b3%d1%80%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bd%d0%b0%20Frida%2017" target="_blank" title="Share on Reddit">
+          <i class="fab fa-reddit"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2ffi5t.xyz%2fposts%2ffrida17-migration%2f&amp;title=%d0%9c%d0%b8%d0%b3%d1%80%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bd%d0%b0%20Frida%2017" target="_blank" title="Share on LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.stumbleupon.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2ffrida17-migration%2f&amp;title=%d0%9c%d0%b8%d0%b3%d1%80%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bd%d0%b0%20Frida%2017" target="_blank" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon"></i>
+        </a>
+      </li>
+  
+      
+      <li>
+        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2ffi5t.xyz%2fposts%2ffrida17-migration%2f&amp;description=%d0%9c%d0%b8%d0%b3%d1%80%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bd%d0%b0%20Frida%2017" target="_blank" title="Share on Pinterest">
+          <i class="fab fa-pinterest"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+          
+            
+          
+
+          
+                  <h4 class="see-also">Смотрите также</h4>
+                  <ul>
+                
+                
+                    <li><a href="/posts/haproxyfying-them-all/">Отлучаем сервисы от 443-го порта</a></li>
+                
+                    <li><a href="/posts/pin-code-authentication-rfc/">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a></li>
+                
+                    <li><a href="/posts/jetpack-compose-navigation-bugs/">Android Jetpack Navigation: Go Even Deeper</a></li>
+                
+                    <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
+                
+                    <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
+                
+              </ul>
+
+          
+        
+      </article>
+
+      
+        <ul class="pager blog-pager">
+          
+            <li class="previous">
+              <a href="https://fi5t.xyz/posts/2024-year-in-review/" data-toggle="tooltip" data-placement="top" title="Этот все, несите следующего">&larr; Предыдущий</a>
+            </li>
+          
+          
+        </ul>
+      
+
+
+      
+
+    </div>
+  </div>
+</div>
+
+      <footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <ul class="list-inline text-center footer-links">
+          
+              <li>
+		
+		  <a href="https://github.com/Fi5t" title="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                  </span>
+                </a>
+              </li>
+              <li>
+		
+		  <a href="https://www.youtube.com/c/AndroidGuards" title="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+            <a href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js" integrity="sha384-G0zcxDFp5LWZtDuRMnBkk3EphCK1lhEf4UEyEM693ka574TZGwo4IWwS6QLzM/2t" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha384-w5y/xIeYixWvfM+A1cEbmHPURnvyqmVg5eVENruEdDjcyRLUSNej7512JQGspFUr" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+
+<script src="https://fi5t.xyz/js/main.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.js" integrity="sha384-QELNnmcmU8IR9ZAykt67vGr9/rZJdHbiWi64V88fCPaOohUlHCqUD/unNN0BXSqy" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe-ui-default.min.js" integrity="sha384-m67o7SkQ1ALzKZIFh4CiTA8tmadaujiTa9Vu+nqPSwDOqHrDmxLezTdFln8077+q" crossorigin="anonymous"></script><script src="https://fi5t.xyz/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>
+

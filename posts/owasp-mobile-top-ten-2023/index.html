@@ -107,7 +107,7 @@
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.139.3">
+  <meta name="generator" content="Hugo 0.150.0">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
@@ -257,27 +257,27 @@
     <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
       <article role="main" class="blog-post">
         <p>Как-то тихо и незаметно для меня релизнулась новая редакция OWASP для мобилок. После ознакомления с новой редакцией появилось несколько мыслей, которыми хотел поделиться. Ну и в целом попытался простыми словами передать суть пунктов чтобы инфобез-неофитам и разработчикам было проще понять суть происходящего.</p>
-<p><img alt="Comparison between 2016 and 2023" src="https://owasp.org/www-project-mobile-top-10/2023-risks/assets/images/comparison-owasp-10.png"></p>
-<h1 id="m1-improper-credential-usagehttpsowasporgwww-project-mobile-top-102023-risksm1-improper-credential-usagehtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m1-improper-credential-usage.html">M1: Improper Credential Usage</a></h1>
+<p><img src="https://owasp.org/www-project-mobile-top-10/2023-risks/assets/images/comparison-owasp-10.png" alt="Comparison between 2016 and 2023"></p>
+<h1 id="m1-improper-credential-usage"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m1-improper-credential-usage.html">M1: Improper Credential Usage</a></h1>
 <p>Хардкод ключей и прочих кредов для доступа к серверной инфраструктуре (более вероятно) или внутренностям приложения (менее вероятно). Сюда же относится неправильное использование этих данных и их передача небезопасным способом.
 Довольно странно, что эта штука вылезла на первое место. Видимо в индустрии мобильной разработки наблюдается кризис, и туда понабрали кого попало. А может сама индустрия слишком сильно усложнилась и разработчики уже не вывозят читать доки чтобы понимать какие ключи можно хардкодить, а какие не стоит.</p>
-<h1 id="m2-inadequate-supply-chain-securityhttpsowasporgwww-project-mobile-top-102023-risksm2-inadequate-supply-chain-securityhtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m2-inadequate-supply-chain-security.html">M2: Inadequate Supply Chain Security</a></h1>
+<h1 id="m2-inadequate-supply-chain-security"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m2-inadequate-supply-chain-security.html">M2: Inadequate Supply Chain Security</a></h1>
 <p>Популярная нынче история про внедрение вредоносного кода во всякие опенсорсы и прочие атаки на цепочку поставок. В целом, это довольно валидная история, и чем больше у приложения различных зависимостей (в том числе транзитивных), тем более оно подвержено этой проблеме. При этом вред может быть нанесен не всегда мобильному приложению напрямую. Достаточно вставить магическую строчку в <code>build.gradle</code>, которая будет вызвана при сборке на машине разработчика. И вот злоумышленники уже в инфраструктуре компании.</p>
-<h1 id="m3-insecure-authenticationauthorizationhttpsowasporgwww-project-mobile-top-102023-risksm3-insecure-authentication-authorizationhtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m3-insecure-authentication-authorization.html">M3: Insecure Authentication/Authorization</a></h1>
+<h1 id="m3-insecure-authenticationauthorization"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m3-insecure-authentication-authorization.html">M3: Insecure Authentication/Authorization</a></h1>
 <p>В отличие от двух предыдущих — это уже довольно известный пункт, и в основном он относится к клиент-серверным приложениям. Хотя его также можно натянуть на локальную аутентификацию по пин-коду например. Суть его в том, что либо самое мобильное приложение, либо API предназначенное для приложения дает пользователю/злоумышленнику больше возможностей чем API для web-версии. А это чревато IDOR-ами, злоупотреблением правами ролей и прочими приятными вещами вроде RCE через &ldquo;секретный&rdquo; метод загрузки файлов.</p>
-<h1 id="m4-insufficient-inputoutput-validationhttpsowasporgwww-project-mobile-top-102023-risksm4-insufficient-input-output-validationhtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m4-insufficient-input-output-validation.html">M4: Insufficient Input/Output Validation</a></h1>
+<h1 id="m4-insufficient-inputoutput-validation"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m4-insufficient-input-output-validation.html">M4: Insufficient Input/Output Validation</a></h1>
 <p>Тоже новый пункт, которого кажется давно не хватало, из-за чего приходилось натягивать сову на глобус, а иногда и ужа на ежа. Суть его простая: отсутствие адекватных фильтров входных данных, что приводит сразу к вороху различных уязвимостей от XSS до RCE. При этом не всегда это проблема в логике приложения. В библиотеках, и даже самом android фреймворке хватает интересных мест, которые можно использовать для атак. Также сюда относится санитизация выходных данных и проверка целостности данных. Казалось бы, зачем валидировать выходные данные? Ну например вы не контролируете входной поток данных, а этим занимается внешняя библиотека. Что если найдется уязвимость, которая позволит подсунуть вам на вывод тот самый заветный <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>? Если такие вещи для вас критичны, то стоит контролировать данные уходящие на отрисовку. Хотя если цепляться к понятиям, то это все равно сводится к &ldquo;контроль входных данных&rdquo;. Потому что для вашего кода это input =) А вот целостность данных это уже из области бинарщины. Если часто десериализовать что попало и от кого попало, то можно обнаружить что-нибудь необычное в необычном для себя месте. Думойте ;)</p>
-<h1 id="m5-insecure-communicationhttpsowasporgwww-project-mobile-top-102023-risksm5-insecure-communicationhtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m5-insecure-communication.html">M5: Insecure Communication</a></h1>
+<h1 id="m5-insecure-communication"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m5-insecure-communication.html">M5: Insecure Communication</a></h1>
 <p>Наш любимый SSL пиннинг и все что связано с хождением в сеть по HTTP вместо HTTPS. 5-я позиция этого пункта как бы намекает что половина разработчиков все еще занимается этим. И я бы не поверил. Но буквально на днях, в одном популярном приложении нашел общение с сервером по HTTP. А там летали очень конфиденциальные данные. Скажем так, подмена этих данных могла бы навредить пользователю в физическом мире.</p>
-<h1 id="m6-inadequate-privacy-controlshttpsowasporgwww-project-mobile-top-102023-risksm6-inadequate-privacy-controlshtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m6-inadequate-privacy-controls.html">M6: Inadequate Privacy Controls</a></h1>
+<h1 id="m6-inadequate-privacy-controls"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m6-inadequate-privacy-controls.html">M6: Inadequate Privacy Controls</a></h1>
 <p>Еще один свежий пункт, который вполне себе в духе эпохи утечек и всеобщей истерии вокруг персданных. Постулирует, что нельзя писать ПД в логи, передавать в URL и бэкапить. Звучит довольно разумно. Жаль только что вендоры так неохотно принимают подобные уязвимости, особенно если они не носят массовый характер. Ведь это просто угнали какие-то ПД какого-то пользователя в мобильном приложении, а не слили базу с сервера. Импакт низкий. Можно не обращать внимания. А на чувства одинокого Васи, чьи данные утекли, конечно же вендору накласть.</p>
-<h1 id="m7-insufficient-binary-protectionshttpsowasporgwww-project-mobile-top-102023-risksm7-insufficient-binary-protectionhtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m7-insufficient-binary-protection.html">M7: Insufficient Binary Protections</a></h1>
+<h1 id="m7-insufficient-binary-protections"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m7-insufficient-binary-protection.html">M7: Insufficient Binary Protections</a></h1>
 <p>Более адекватный взгляд на проблему, которая раньше была в двух разных пунктах: Code Tampering и Reverse Engineering. Суть этих пунктов всегда вызывала вопросы, и мне кажется никто до конца не понимал что они значат и зачем нужны. Это порождало кучу прочтений и фантазий. А фантазии в вопросах инфобеза скорее вредны чем полезны. Тут все должно быть квадратным. И кровати и сугробы =) Теперь есть вот этот пункт, который говорит, что если приходится поставлять вместе с приложением какие-то секреты или, например, AI-модели, то все это неплохо бы как-то защищать. А вот как защищать это уже отдельный вопрос. И каждая компания отвечает на него самостоятельно исходя из своих ресурсов.</p>
-<h1 id="m8-security-misconfigurationhttpsowasporgwww-project-mobile-top-102023-risksm8-security-misconfigurationhtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m8-security-misconfiguration.html">M8: Security Misconfiguration</a></h1>
+<h1 id="m8-security-misconfiguration"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m8-security-misconfiguration.html">M8: Security Misconfiguration</a></h1>
 <p>Долгожданное переосознание очень мутного пункта про Extraneous Functionality. Теперь должно быть меньше фантазий и разночтений на тему что же это черт возьми такое. Теперь сюда вполне себе ложатся вызовы разных методов с небезопасными параметрами по умолчанию, торчащие наружу content provider-ы и другие компоненты приложения, а также ненужные разрешения, которые могут быть использованы кем-то в цепочке атаки.</p>
-<h1 id="m9-insecure-data-storagehttpsowasporgwww-project-mobile-top-102023-risksm9-insecure-data-storagehtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m9-insecure-data-storage.html">M9: Insecure Data Storage</a></h1>
+<h1 id="m9-insecure-data-storage"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m9-insecure-data-storage.html">M9: Insecure Data Storage</a></h1>
 <p>Старое-доброе небезопасное хранение данных, которое уехало со второй позиции на девятую. Интересно, как они это посчитали? Я регулярно встречаю небезопасное хранение данных. И это при том, что сделать его безопасным можно вообще бесплатно 5-ю строчками кода. Ну да ладно. Напомню, что относится к этому пункту: хранение любой конфиденциальной инфы без шифрования, кэширование и логирование всего подряд без разделения на конфиденциальные и обычные данные, <del>самопальное</del> крафтовое создание временных файлов, которые не удаляются автоматически.</p>
-<h1 id="m10-insufficient-cryptographyhttpsowasporgwww-project-mobile-top-102023-risksm10-insufficient-cryptographyhtml"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m10-insufficient-cryptography.html">M10: Insufficient Cryptography</a></h1>
+<h1 id="m10-insufficient-cryptography"><a href="https://owasp.org/www-project-mobile-top-10/2023-risks/m10-insufficient-cryptography.html">M10: Insufficient Cryptography</a></h1>
 <p>А вот это прямо сюрприз-сюрприз. Небезопасная криптография переехала с пятого пункта на десятый. При том, что этот пункт по сути является базисом для предыдущего. Т.е. получается, что неправильного использования криптографии почти нет, но данные все же почему-то хранят небезопасно. Загадка века! Тут все осталось как и было: старые алгоритмы, слабые ключи и мамкины изобретатели криптоалгоритмов.</p>
 
         
@@ -362,6 +362,8 @@
                   <ul>
                 
                 
+                    <li><a href="/posts/frida17-migration/">Миграция на Frida 17</a></li>
+                
                     <li><a href="/posts/pin-code-authentication-rfc/">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a></li>
                 
                     <li><a href="/posts/jetpack-compose-navigation-bugs/">Android Jetpack Navigation: Go Even Deeper</a></li>
@@ -369,8 +371,6 @@
                     <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
                 
                     <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
-                
-                    <li><a href="/posts/sslpinning-holy-cow/">Святая корова SSL Pinning-а</a></li>
                 
               </ul>
 
@@ -440,7 +440,7 @@
 
           &nbsp;&bull;&nbsp;&copy;
           
-            2024
+            2025
           
 
           
@@ -450,7 +450,7 @@
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.139.3</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>

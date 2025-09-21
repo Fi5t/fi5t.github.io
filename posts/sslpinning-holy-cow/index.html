@@ -105,7 +105,7 @@
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.139.3">
+  <meta name="generator" content="Hugo 0.150.0">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
@@ -260,8 +260,7 @@
       <article role="main" class="blog-post">
         <p>Долгое время я советовал всем разработчикам включать <a href="https://owasp.org/www-community/controls/Certificate_and_Public_Key_Pinning">SSL Pinning</a> в своих приложениях, чтобы защитить пользователей от MITM атак. И многие до сих пор делают это по инерции, даже не задумываясь о том так ли это необходимо, и от чего это вообще защищает. Пришло время разобраться и расставить все точки в вопросе про необходимость реализации этого подхода в ваших приложениях.</p>
 <blockquote>
-<p>– Стой и не шевелись! Я тебя породил, я тебя и убью!</p>
-</blockquote>
+<p>– Стой и не шевелись! Я тебя породил, я тебя и убью!</p></blockquote>
 
 <link rel="stylesheet" href="https://fi5t.xyz/css/hugo-easy-gallery.css" />
 <div class="box" >
@@ -275,8 +274,7 @@
 
 <p>&ldquo;Что, пиннинг больше не нужен? Что случилось то?!&rdquo;. Случился Android 7, в котором <a href="https://developer.android.com/about/versions/nougat/android-7.0#default_trusted_ca">поменялась</a> политика установки сертификатов.</p>
 <blockquote>
-<p>By default, apps that target Android 7.0 only trust system-provided certificates and no longer trust user-added Certificate Authorities (CA). Apps targeting Android 7.0 (API level 24) that wish to trust user-added CAs should use the Network security configuration to specify how user CAs should be trusted.</p>
-</blockquote>
+<p>By default, apps that target Android 7.0 only trust system-provided certificates and no longer trust user-added Certificate Authorities (CA). Apps targeting Android 7.0 (API level 24) that wish to trust user-added CAs should use the Network security configuration to specify how user CAs should be trusted.</p></blockquote>
 <p>Т.е. теперь, если приложение имеет <code>targetSdk</code> равным  <code>24</code> или выше, то оно по умолчанию не будет доверять никаким сертификатам кроме системных. Что в общем-то умножает на ноль всю дивную схему с обманом пользователя и попыткой подкинуть ему свой серт в публичном Wi-Fi чтобы перехватить трафик. Казалось бы, на этом можно и закончить. Ставь <code>targetSdk=24</code> и живи в безопасности. Но мне, как исследователю безопасности, было интересно убедиться, что все работает именно так как заявлено. А еще поискать сценарии в которых все идет не так как ожидалось. <strong>Спойлер:</strong> такие сценарии конечно же есть.</p>
 <h1 id="подготовка-лаборатории">Подготовка лаборатории</h1>
 <p>Чтобы тесты были честными, я взял самый всратый девайс, который нашел у себя: <strong>INOI 2 Lite 2021</strong>. Поскольку он никогда не рутовался (а значит имеет заблокированный загрузчик), не обновлялся, и даже не вводился в режим разработчика (!), то оказался идеальным кандидатом для тестов. А еще я сбросил его к заводским настройкам. Уж если на этой гадости удаться защитить пользователя, то на всем остальном и подавно. На самом аппарате установлен <strong>Android 10 Go (INOI_2_Lite_2021_v5.0_03052021)</strong>, а значит он должен успешно сопротивляться MITM-у, если Google нам не наврал.</p>
@@ -393,8 +391,7 @@
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/network-security-config&gt;</span>
 </span></span></code></pre></div><p>Студия при этом ругнется на небезопасность такой конфигурации:</p>
 <blockquote>
-<p>The Network Security Configuration allows the use of user certificates in the release version of your app</p>
-</blockquote>
+<p>The Network Security Configuration allows the use of user certificates in the release version of your app</p></blockquote>
 <p>А значит надо быть очень невнимательным разработчиком, чтобы это проигнорировать. И я буду моделировать именно такого разработчика. Собираю, устанавливаю, запускаю:</p>
 
 
@@ -609,6 +606,8 @@
                   <ul>
                 
                 
+                    <li><a href="/posts/frida17-migration/">Миграция на Frida 17</a></li>
+                
                     <li><a href="/posts/pin-code-authentication-rfc/">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a></li>
                 
                     <li><a href="/posts/jetpack-compose-navigation-bugs/">Android Jetpack Navigation: Go Even Deeper</a></li>
@@ -616,8 +615,6 @@
                     <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
                 
                     <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
-                
-                    <li><a href="/posts/how-to-join-mobilesec-2024/">Как вкатиться в безопасность android приложений в 2024</a></li>
                 
               </ul>
 
@@ -687,7 +684,7 @@
 
           &nbsp;&bull;&nbsp;&copy;
           
-            2024
+            2025
           
 
           
@@ -697,7 +694,7 @@
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.139.3</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>

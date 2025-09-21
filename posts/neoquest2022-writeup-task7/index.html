@@ -25,7 +25,6 @@
   <title>NeoQUEST 2022: Задание 7 - (не)Уникальный опыт</title>
   <meta name="description" content="
 Выкрасть телефон – было малым делом, а вот взломать его сложнее. Но тут в дело вступает Том, который умеет взламывать такие приложения, словно это орешки!
-
 Тома под рукой у меня не оказалось, поэтому как всегда пришлось делать все самому.
 tl;dr
 
@@ -106,7 +105,6 @@ tl;dr
 <meta property="og:title" content="NeoQUEST 2022: Задание 7" />
 <meta property="og:description" content="
 Выкрасть телефон – было малым делом, а вот взломать его сложнее. Но тут в дело вступает Том, который умеет взламывать такие приложения, словно это орешки!
-
 Тома под рукой у меня не оказалось, поэтому как всегда пришлось делать все самому.
 tl;dr
 
@@ -123,12 +121,11 @@ tl;dr
   <meta name="twitter:title" content="NeoQUEST 2022: Задание 7" />
   <meta name="twitter:description" content="
 Выкрасть телефон – было малым делом, а вот взломать его сложнее. Но тут в дело вступает Том, который умеет взламывать такие приложения, словно это орешки!
-
 Тома под рукой у меня не оказалось, поэтому …">
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.139.3">
+  <meta name="generator" content="Hugo 0.150.0">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
@@ -278,8 +275,7 @@ tl;dr
     <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
       <article role="main" class="blog-post">
         <blockquote>
-<p>Выкрасть телефон – было малым делом, а вот взломать его сложнее. Но тут в дело вступает Том, который умеет взламывать такие приложения, словно это орешки!</p>
-</blockquote>
+<p>Выкрасть телефон – было малым делом, а вот взломать его сложнее. Но тут в дело вступает Том, который умеет взламывать такие приложения, словно это орешки!</p></blockquote>
 <p>Тома под рукой у меня не оказалось, поэтому как всегда пришлось делать все самому.</p>
 <h1 id="tldr">tl;dr</h1>
 <ul>
@@ -424,8 +420,7 @@ tl;dr
 </div><p>Говорят, что однажды автор таски для android CTF не сделал нативную либу и у него отвалилась Android Studio&hellip; Ладно, с библиотекой разберемся потом. Судя по говорящему названию класса - где-то здесь должна быть реализация AIDL интерфейса.</p>
 <blockquote>
 <p>The Android Interface Definition Language (AIDL) is similar to other IDLs you might have worked with. It allows you to define the programming interface that both the client and service agree upon in order to communicate with each other using interprocess communication (IPC). On Android, one process cannot normally access the memory of another process. So to talk, they need to decompose their objects into primitives that the operating system can understand, and marshall the objects across that boundary for you. The code to do that marshalling is tedious to write, so Android handles it for you with AIDL.
-<a href="https://developer.android.com/guide/components/aidl">https://developer.android.com/guide/components/aidl</a></p>
-</blockquote>
+<a href="https://developer.android.com/guide/components/aidl">https://developer.android.com/guide/components/aidl</a></p></blockquote>
 <p>Лежит она в абстрактном классе <code>AbstractBinderC0641a</code>, от которого наследуется <code>BinderC0595a</code>.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1130,8 +1125,7 @@ tl;dr
 <p>Стоит сказать, что изначальная формулировка задания была довольно неоднозначной и догадаться о том, что от текста на этой картинке нужно было взять хэш, да еще и в определенном формате написания - было решительно невозможно. После добавления уточнения от организаторов, все встало на свои места:</p>
 <blockquote>
 <p>ПРИМЕЧАНИЕ: некая компания NewBrainIndustrial-E выпустила приложение, представляющее собой галерею цифровых произведений искусства, которые сгенерировал разработанный в этой компании искусственный интеллект. Приложение используется для рекламы компании и содержит также коммерческие предложения по приобретению подписки на ИИ для решения собственных задач. Есть подозрение, что у NewBrainIndustrial-E нет никакой ИИ-разработки, а картины принадлежат настоящему художнику. Необходимо найти доказательства и сообщить имя художника.
-<strong>Ключ – это NQ2022+SHA256(ИмяФамилия)</strong></p>
-</blockquote>
+<strong>Ключ – это NQ2022+SHA256(ИмяФамилия)</strong></p></blockquote>
 <p>Спасибо ребята =) Без этого примечания вы меня заставили вспомнить еще и стеганографию. Но обовсем по порядку.</p>
 <p>Получив картинку на экране я предположил, что вся самая ценная информация зашита в самой картинке. Нужно было как-то ее извлечь и препарировать. Собственно в этот момент и возникла необходимость сделать обход фриды, о котором я писал выше. Для того чтобы достать картинку нам нужно перехватить вызов функции <code>Java_com_newbrainindustrial_galery_LogoDecoderAIDL_getData</code> и сохранить полученный массив как картинку. Для этого напишем немного замороченный скрипт на python:</p>
 <div class="highlight"><div class="chroma">
@@ -1417,6 +1411,8 @@ tl;dr
                   <ul>
                 
                 
+                    <li><a href="/posts/frida17-migration/">Миграция на Frida 17</a></li>
+                
                     <li><a href="/posts/pin-code-authentication-rfc/">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a></li>
                 
                     <li><a href="/posts/jetpack-compose-navigation-bugs/">Android Jetpack Navigation: Go Even Deeper</a></li>
@@ -1424,8 +1420,6 @@ tl;dr
                     <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
                 
                     <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
-                
-                    <li><a href="/posts/sslpinning-holy-cow/">Святая корова SSL Pinning-а</a></li>
                 
               </ul>
 
@@ -1495,7 +1489,7 @@ tl;dr
 
           &nbsp;&bull;&nbsp;&copy;
           
-            2024
+            2025
           
 
           
@@ -1505,7 +1499,7 @@ tl;dr
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.139.3</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>
