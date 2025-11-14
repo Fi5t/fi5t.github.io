@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://fi5t.xyz/en/</loc>
-    <lastmod>2023-05-24T00:00:00+00:00</lastmod>
+    <lastmod>2025-11-14T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="ru"
@@ -13,6 +13,32 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://fi5t.xyz/en/"
+                />
+  </url><url>
+    <loc>https://fi5t.xyz/en/posts/</loc>
+    <lastmod>2025-11-14T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://fi5t.xyz/posts/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://fi5t.xyz/en/posts/"
+                />
+  </url><url>
+    <loc>https://fi5t.xyz/en/posts/injection-for-an-athlete/</loc>
+    <lastmod>2025-11-14T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://fi5t.xyz/posts/injection-for-an-athlete/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://fi5t.xyz/en/posts/injection-for-an-athlete/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/en/tags/android/</loc>
@@ -52,19 +78,6 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://fi5t.xyz/en/tags/mobile/"
-                />
-  </url><url>
-    <loc>https://fi5t.xyz/en/posts/</loc>
-    <lastmod>2023-05-24T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/posts/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/posts/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/en/tags/research/</loc>

@@ -6,8 +6,15 @@
     <description>Recent content in Posts on (not)Unique experience</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 24 May 2023 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 14 Nov 2025 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://fi5t.xyz/en/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Инъекция для атлета</title>
+      <link>https://fi5t.xyz/en/posts/injection-for-an-athlete/</link>
+      <pubDate>Fri, 14 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://fi5t.xyz/en/posts/injection-for-an-athlete/</guid>
+      <description>&lt;p&gt;After yet another workout where my sports watch completely lost GPS, I’d had enough. I decided to dig into its firmware and pinpoint the problem. I couldn’t find it published anywhere. No download section, no public archive, nothing. So, I changed tactics and went in through the Android app instead, hoping I could pull the firmware out from there. That’s where this story really begins.&lt;/p&gt;&#xA;&#xA;&#xA;&lt;div class=&#34;box&#34; &gt;&#xA;  &lt;figure  itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;https://fi5t.xyz/img/injection-for-an-athlete/kdpv.png&#34; alt=&#34;/img/injection-for-an-athlete/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;https://fi5t.xyz/img/injection-for-an-athlete/kdpv.png&#34; itemprop=&#34;contentUrl&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+    </item>
     <item>
       <title>Evolution of vulnerabilities in Android apps</title>
       <link>https://fi5t.xyz/en/posts/evolution-of-vulnerabilities-in-android-apps/</link>

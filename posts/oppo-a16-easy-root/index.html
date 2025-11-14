@@ -25,7 +25,8 @@
   <title>Как получить root права на OPPO A16 - (не)Уникальный опыт</title>
   <meta name="description" content="Подозреваю, что есть больше одного способа получить root права на этом устройстве. В сети есть даже туториалы разной степени работоспособности. Часть из них требует каких-то сумрачных виндовых программ (в т.ч. платных), другая часть просто не работает или демонстрирует полное непонимание вопроса автором туториала. Поковырявшись с этим всем великолепием, я решил написать тот самый, правильный туториал©, который хотел бы прочитать сам в начале пути.
 
-Любое количество кирпичей, образовавшихся в результате описываемых ниже действий - на вашей совести."><script type="application/ld+json">
+Любое количество кирпичей, образовавшихся в результате описываемых ниже действий - на вашей совести.
+"><script type="application/ld+json">
 {
     "@context": "http://schema.org",
     "@type": "WebSite",
@@ -98,7 +99,8 @@
 <meta property="og:title" content="Как получить root права на OPPO A16" />
 <meta property="og:description" content="Подозреваю, что есть больше одного способа получить root права на этом устройстве. В сети есть даже туториалы разной степени работоспособности. Часть из них требует каких-то сумрачных виндовых программ (в т.ч. платных), другая часть просто не работает или демонстрирует полное непонимание вопроса автором туториала. Поковырявшись с этим всем великолепием, я решил написать тот самый, правильный туториал©, который хотел бы прочитать сам в начале пути.
 
-Любое количество кирпичей, образовавшихся в результате описываемых ниже действий - на вашей совести.">
+Любое количество кирпичей, образовавшихся в результате описываемых ниже действий - на вашей совести.
+">
 <meta property="og:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
 <meta property="og:url" content="https://fi5t.xyz/posts/oppo-a16-easy-root/" />
 <meta property="og:type" content="website" />
@@ -109,7 +111,7 @@
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.150.0">
+  <meta name="generator" content="Hugo 0.152.2">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
@@ -260,7 +262,8 @@
       <article role="main" class="blog-post">
         <p>Подозреваю, что есть больше одного способа получить root права на этом устройстве. В сети есть даже туториалы разной степени работоспособности. Часть из них требует каких-то сумрачных виндовых программ (в т.ч. платных), другая часть просто не работает или демонстрирует полное непонимание вопроса автором туториала. Поковырявшись с этим всем великолепием, я решил написать тот самый, <strong>правильный туториал©</strong>, который хотел бы прочитать сам в начале пути.</p>
 <blockquote>
-<p>Любое количество кирпичей, образовавшихся в результате описываемых ниже действий - на вашей совести.</p></blockquote>
+<p>Любое количество кирпичей, образовавшихся в результате описываемых ниже действий - на вашей совести.</p>
+</blockquote>
 <p>Я привык к хорошему, и поэтому процесс получения root прав для меня обычно должен выглядеть так: разблокировать загрузчик, прошить патченный magisk-ом <code>boot.img</code> и работать дальше. Это хорошо работает на референсных устройствах от Google. Но реальность Android мира такова, что обычно получение root-а это какая-то боль, унижение, мутные форумы, странные программы и кирпич на выходе. Конечно же все это ждет вас ниже, но я попробую сделать процесс более простым.</p>
 <p>Предусловия:</p>
 <ul>
@@ -277,14 +280,16 @@
 </ul>
 <p>Девайс сделан на процессоре <code>MediaTek Helio G35</code>, поэтому берем <a href="https://github.com/bkerler/mtkclient">mtkclient</a>, который и сделает всю нужную магию.</p>
 <blockquote>
-<p>Just some mtk tool for exploitation, reading/writing flash and doing crazy stuff. For windows, you need to install the stock mtk port and the usbdk driver (see instructions below). For linux, a patched kernel is only needed when using old kamakiri (see Setup folder) (except for read/write flash).</p></blockquote>
+<p>Just some mtk tool for exploitation, reading/writing flash and doing crazy stuff. For windows, you need to install the stock mtk port and the usbdk driver (see instructions below). For linux, a patched kernel is only needed when using old kamakiri (see Setup folder) (except for read/write flash).</p>
+</blockquote>
 <p>У меня все завелось без установки дополнительных зависимостей вроде <code>libusb</code>, но если у вас не так, то в README репозитория есть все нужные инструкции.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ git clone https://github.com/bkerler/mtkclient
 </span></span><span class="line"><span class="cl">$ <span class="nb">cd</span> mtkclient
 </span></span><span class="line"><span class="cl">$ pip3 install -r requirements.txt
 </span></span></code></pre></div><h1 id="превращаем-смартфон-в-кирпич">Превращаем смартфон в кирпич</h1>
 <blockquote>
-<p>У этой модели есть странный глюк - настройка USB debugging отключается после каждой перезагрузки и нужно не забывать ее включать</p></blockquote>
+<p>У этой модели есть странный глюк - настройка USB debugging отключается после каждой перезагрузки и нужно не забывать ее включать</p>
+</blockquote>
 <p>Для выполнения дальнейших действий, нужно полностью отключить смартфон и отсоединить кабель. Теперь можно дампить <code>boot</code> и <code>vbmeta</code> разделы. Запускаем команду для дампа:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">$ python mtk r boot,vbmeta boot.img,vbmeta.img
 </span></span></code></pre></div><p>И ждем пока появится приглашение к дальнейшим активным действиям:</p>
@@ -556,7 +561,7 @@
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.152.2</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>

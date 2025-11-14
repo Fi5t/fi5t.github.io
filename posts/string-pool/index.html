@@ -131,7 +131,7 @@
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.150.0">
+  <meta name="generator" content="Hugo 0.152.2">
   <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
@@ -426,7 +426,8 @@
 </ol>
 <p>Как это все будет задейстовано я покажу далее, а пока начнем с очень простого и надуманного примера.</p>
 <blockquote>
-<p>Тому, кто захочет это повторить - придется делать <strong>очень</strong> много дампов. Более ленивых людей призываю просто наслаждаться происходящим ;)</p></blockquote>
+<p>Тому, кто захочет это повторить - придется делать <strong>очень</strong> много дампов. Более ленивых людей призываю просто наслаждаться происходящим ;)</p>
+</blockquote>
 <h3 id="простой-надуманный-пример">Простой, надуманный пример</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">var</span> <span class="py">token</span> <span class="p">=</span> <span class="s2">&#34;super_secret_token1337&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nc">Log</span><span class="p">.</span><span class="n">d</span><span class="p">(</span><span class="s2">&#34;Debug&#34;</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
@@ -731,7 +732,8 @@
 </span></span><span class="line"><span class="cl">               11: long array
 </span></span><span class="line"><span class="cl">    [u1]*      elements
 </span></span></code></pre></div><blockquote>
-<p>Записи (records) это элементы из которых состоит hprof файл. Они делятся на records и sub-records, и имеют разную структуру в зависимости от типа, который определяется тегом (первый байт записи).</p></blockquote>
+<p>Записи (records) это элементы из которых состоит hprof файл. Они делятся на records и sub-records, и имеют разную структуру в зависимости от типа, который определяется тегом (первый байт записи).</p>
+</blockquote>
 <p>Начнем с извлечения всех записей содержащих массивы символов:</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -904,7 +906,8 @@
 <p>Порассуждаем. Токен, попал в несколько мест в куче в виде массивов двух типов, <code>char[]</code> и <code>byte[]</code>, но это прозошло неявно, т.к. никаких массивов мы в коде не создавали. Что если попробовать получить больше контроля над этими всеми процессами и вместо строк начать использовать массивы байтов? А еще, байтовые массивы не являются иммутабельными и их можно затирать. Звучит как план!</p>
 <p>На самом деле, можно пойти еще дальше и вместо байтового массива использовать байтовый буфер (<code>ByteBuffer</code>) с <strong>прямой аллокацией</strong> памяти.</p>
 <blockquote>
-<p>A direct buffer refers to a buffer&rsquo;s underlying data allocated on a memory area where OS functions can directly access it.</p></blockquote>
+<p>A direct buffer refers to a buffer&rsquo;s underlying data allocated on a memory area where OS functions can directly access it.</p>
+</blockquote>
 <p>Начать использовать такой буфер нужно как можно раньше (ниже?) в архитектурном смысле. Самая первая точка, где мы получаем контроль над происходящим, находится в процедуре десериализации. Все, что происходит до этого является для нас черным ящиком. Поэтому начнем с написания адаптера, который будет сериализовать токен в <code>ByteBuffer</code>.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1214,7 +1217,7 @@
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.150.0</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.152.2</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>
