@@ -1,0 +1,820 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Часть 2: Как устроена биометрия в Android</title>
+
+  <meta name="description" content="Начиная с версии 6.0, Google выпустил документ в котором предъявил требования к устройствам на базе Android оборудованных датчиком отпечатков пальцев:">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/biometrics-in-android/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "http://localhost:1313/ru/posts/biometrics-in-android/#breadcrumb"
+  },
+  "name": "Часть 2: Как устроена биометрия в Android",
+  "url": "http://localhost:1313/ru/posts/biometrics-in-android/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/biometrics-in-android/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/biometrics-in-android/",
+      "name": "Часть 2: Как устроена биометрия в Android",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/biometrics-in-android/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "http://localhost:1313/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "http://localhost:1313/"
+  },
+  "dateCreated": "2021-12-12T00:00:02+03:00",
+  "dateModified": "2021-12-12T00:00:02+03:00",
+  "datePublished": "2021-12-12T00:00:02+03:00",
+  "description": "Начиная с версии 6.0, Google выпустил документ в котором предъявил требования к устройствам на базе Android оборудованных датчиком отпечатков пальцев:\n",
+  "headline": "Часть 2: Как устроена биометрия в Android",
+  "image": "http://localhost:1313/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "http://localhost:1313/ru/posts/biometrics-in-android/"
+  },
+  "keywords": [
+    "biometrics",
+    "rtfm",
+    "mobile"
+  ],
+  "mainEntityOfPage": {
+    "@id": "http://localhost:1313/ru/posts/biometrics-in-android/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "http://localhost:1313/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT6M",
+  "wordCount": 1276
+}
+</script>
+
+
+<meta property="og:url" content="http://localhost:1313/ru/posts/biometrics-in-android/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Часть 2: Как устроена биометрия в Android">
+	<meta property="og:description" content="Начиная с версии 6.0, Google выпустил документ в котором предъявил требования к устройствам на базе Android оборудованных датчиком отпечатков пальцев:">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2021-12-12T00:00:02+03:00">
+		<meta property="article:modified_time" content="2021-12-12T00:00:02+03:00">
+		<meta property="article:tag" content="Biometrics">
+		<meta property="article:tag" content="Rtfm">
+		<meta property="article:tag" content="Mobile">
+
+<link rel="canonical" href="http://localhost:1313/ru/posts/biometrics-in-android/" />
+  <meta name="twitter:title" content="Часть 2: Как устроена биометрия в Android" />
+  <meta name="twitter:description" content="Начиная с версии 6.0, Google выпустил документ в котором предъявил требования к устройствам на базе Android оборудованных датчиком отпечатков пальцев:">
+  <meta name="twitter:image" content="http://localhost:1313/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="http://localhost:1313/ru/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+        <span class="fas fa-list"></span>
+      </button>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/ru/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="http://localhost:1313/ru/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Часть 2: Как устроена биометрия в Android</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано декабря 12, 2021
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;6&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1276&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p>Начиная с версии 6.0, Google выпустил <a href="https://source.android.com/compatibility/6.0/android-6.0-cdd.pdf">документ</a> в котором предъявил требования к устройствам на базе Android оборудованных датчиком отпечатков пальцев:</p>
+<p><strong>Обязательно</strong></p>
+<ul>
+<li>декларировать поддержку <code>android.hardware.fingerprint</code>.</li>
+<li>полная реализация fingerprint API из документации к Android SDK</li>
+<li>иметь уровень ложноположительных срабатываний менее 0,002%</li>
+<li>ограничивать скорость попыток 30-секундной задержкой после 5 неудачных попыток</li>
+<li>иметь аппаратное безопасное хранилище, а верификацию отпечатков проводить исключительно в доверенной зоне Trusted Execution Environment (TEE) или на выделенном процессоре с безопасным каналом связи с TEE (<em>На этом погорел Samsung S5, в котором с безопасным каналом связи была проблема</em>)</li>
+<li>шифровать данные отпечатков таким образом, чтобы доступ к ним невозможно было получить за пределами Trusted Execution Environment (TEE)</li>
+<li>не разрешать добавлять отпечатки без установления доверенной цепочки (пользователь должен добавить или верифицировать PIN/паттерн/пароль через TEE</li>
+<li>корректно обрабатывать флаг <code>DevicePolicyManager.KEYGUARD_DISABLE_FINGERPRINT</code></li>
+</ul>
+<p><strong>Рекомендации</strong></p>
+<ul>
+<li>уровень ложноотрицательных срабатываний менее 10%, задержка срабатывания менее 1 секунды (для 1 сохраненного отпечатка)</li>
+<li>не позволять сторонним приложениям различать отдельные отпечатки</li>
+<li>использовать иконку Android Fingerprint из Android Open Source Project</li>
+</ul>
+<h2 id="общая-архитектура">Общая архитектура</h2>
+<p>Основным компонентом отвечающим за биометрические сценарии является <a href="https://android.googlesource.com/platform/packages/apps/Settings/&#43;/refs/heads/master/src/com/android/settings/biometrics/BiometricEnrollActivity.java">BiometricEnrollActivity</a>, которую производителям рекомендуется адаптировать под свои нужды.
+<img src="/img/biometrics/common-architecture.png" alt=""></p>
+<p>На текущий момент Android фреймворк поддерживает аутентификацию по отпечатку пальца и по лицу. Производитель конечного устройства может добавить поддержку других методов биометрической аутентификации (например по сетчатке глаза). Однако такая интеграция все равно будет зависеть от параметров биометрической безопасности, а не от типа аутентификации.</p>
+<h3 id="аппаратная-реализация">Аппаратная реализация</h3>
+<p>Аппаратная реализация должна гарантировать, что биометрические данные недоступны основной операционной системе и удаляются вместе с удалением пользователя.</p>
+<p>Для изоляции необходимо применять <a href="https://source.android.com/security/trusty/">TEE</a> или SecureElement<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. Все данные должны сохраняться в зашифрованном и подписанном виде с ключами привязанными к конкретному устройству и известными только TEE, коммуникация с которым должны осуществляться по выделенному физическому каналу (SPI, I2C) доступному только в изолированной с помощью правил SELinux среде.</p>
+<p>Эти требования относятся только к сенсорам класса 2 и 3.</p>
+<h2 id="архитектура-системы-аутентификации-по-отпечатку-пальца">Архитектура системы аутентификации по отпечатку пальца</h2>
+<p>Сенсор отпечатков пальцев в основном находится в неактивном состоянии и активируется когда пользователь прикасается к нему. Для работы со сканерами отпечатков пальцев - Android использует специальный язык определения аппаратных интерфейсов (Hardware Interface Definition Language - HIDL). Производителям устройств необходимо реализовать <a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/fingerprint/2.1/IBiometricsFingerprint.hal"><code>IBiometricsFingerprint.hal</code></a> в своей библиотеке отвечающей за сопоставление отпечатков.</p>
+<p>Типичный сценарий аутентификации выглядит так:</p>
+<ol>
+<li>Пользователь помещает палец на сенсор</li>
+<li>Библиотека от производителя устройства определяет правильность отпечатка</li>
+<li>Результаты передаются в FingerprintService</li>
+</ol>
+<p>Система аутентификации по отпечатку пальца включает в себя следующие компоненты:</p>
+<ul>
+<li><code>BiometricManager</code> - взаимодействует напрямую с приложением находясь в его процессе. Каждое приложение содержит экземпляр <code>IBiometricsFingerprint.hal</code></li>
+<li><code>FingerprintService</code> - работает в системном процессе и обеспечивает связь с аппаратной абстракцией над сенсором (Fingerprint HAL)</li>
+<li><code>Fingerprint HAL</code> - реализация интерфейса <code>IBiometricsFingerprint</code> на языках C/C++. Содержит библиотеку от производителя устройства, которая общается с сенсором отпечатков пальцев</li>
+<li><code>Keystore API</code> и <code>Keymaster</code> - компоненты, которые обеспечивают безопасное хранение криптографических ключей в защищенной среде, такой как Trusted Execution Environment (TEE).
+<img src="/img/biometrics/fingerprint-architecture.png" alt=""></li>
+</ul>
+<p><code>FingerprintService</code> и <code>fingerprintd</code> должны выполнять все операции c отпечатками через <code>Fingerprint HAL</code>
+<img src="/img/biometrics/fingerprint-hal-communication.png" alt=""></p>
+<h2 id="архитектура-системы-аутентификации-по-лицу">Архитектура системы аутентификации по лицу</h2>
+<blockquote>
+<p>Поддержка безопасной обработки кадров с камеры устройства <a href="https://source.android.com/security/enhancements/enhancements10#face-authentication">появилась</a> только в Android 10. Все реализации до этой версии нельзя считать безопасными.</p>
+</blockquote>
+<p>Как и в случае с аутентификацией по отпечатку пальцев, производителям устройств нужно реализовать следующие интерфейсы в своей библиотеке:</p>
+<ul>
+<li><a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/IBiometricsFace.hal"><code>IBiometricsFace.hal</code></a></li>
+<li><a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/IBiometricsFaceClientCallback.hal"><code>IBiometricsFaceClientCallback.hal</code></a></li>
+<li><a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/types.hal"><code>types.hal</code></a></li>
+</ul>
+<p>Система аутентификации по лицу включает следующие компоненты:</p>
+<ul>
+<li><code>FaceManager</code> - приватный интерфейс, который поддерживает соединение с <code>FaceService</code>. Он используется <strong>Keyguard</strong>-ом для доступа к аутентификации по лицу с нестандартным UI. Обычные приложения не имеют доступа к этому интерфейсу и должны использовать <code>BiometricPrompt</code> вместо него.</li>
+<li><code>FaceService</code> - управляет доступом к аппаратным средствам аутентификации по лицу. Содержит базовые сценарии регистрации и аутентификации, а также дополнительные вспомогательные утилиты. Из соображений стабильности и безопасности - никакой код конечных производителей устройств не должен запускаться в этом процессе.</li>
+<li><code>faced</code> - linux демон, который реализует интерфейс <a href="https://android.googlesource.com/platform/hardware/interfaces/&#43;/refs/heads/master/biometrics/face/1.0/IBiometricsFace.hal">Face 1.0 HIDL</a> и используется сервисом <code>FaceService</code>. Он регистрирует сам себя как <code>IBiometricsFace@1.0</code> чтобы <code>FaceService</code> мог его обнаружить.</li>
+</ul>
+<p>Ожидается, что <code>faced</code> работает в соответствии с этой диаграммой состояний:
+<img src="/img/biometrics/common-architecture.png" alt=""></p>
+<h2 id="оценка-биометрической-безопасности">Оценка биометрической безопасности</h2>
+<p>Для оценки безопасности биометрических систем, Google вводит такие понятия:</p>
+<ul>
+<li><strong>Архитектурная безопасность</strong> - устойчивость биометрической аутентификации к компрометации ядра или платформы. Сценарий считается безопасным, если ни ядро ни платформа, даже будучи скомпрометированными не могут прочитать сырые биометрические данные или внедриться в сценарий биометрической аутентификаци с целью подмены результата.</li>
+<li><strong>Характеристики биометрическая безопасности</strong>
+<ul>
+<li><strong>Spoof Acceptance Rate (SAR)</strong> - метрика вероятности того, что биометрическая модель пример предварительно записанный ранее, хорошо известный пример. Например, для голосовой разблокировки можно использовать записанный голос пользователя произносящий &ldquo;Ok, Google&rdquo;. Такие атаки относятся к спуфингу и также известны как с <a href="https://www.nist.gov/system/files/documents/2020/09/15/12_buschthieme-ibpc-pad-160504.pdf">Impostor Attack Presentation Match Rate (IAPMR)</a></li>
+<li><strong>Imposter Acceptance Rate (IAR)</strong> - определяет вероятность того, что биометрическая модель примет ввод, который <strong>мимикрирует</strong> под известный модели. Например, в системе <a href="https://support.google.com/nexus/answer/6093922">Smart Lock</a> может использоваться разблокировка доверенным голосом. В этом случае метрика будет определять шанс того, что smart lock разблокирует устройство услышав голос другого человека, пытающегося подделать голос доверенного пользователя. Такие атаки принято называть <a href="http://www.ijsrd.com/articles/IJSRDV3I2691.pdf">Imposter Attacks</a>. Эта характеристика не является универсально полезной для всех биометрических систем.</li>
+<li><strong>False Acceptance Rate (FAR)</strong> - определяет как часто биометрическая модель может принять некорректный, сгенерированный случайным образом ввод. В целом это полезная метрика, но она не дает достаточно информации о том, насколько хорошо модель выдерживает целевые атаки.</li>
+</ul>
+</li>
+</ul>
+<p>В своих требованиях к производителям устройств, Google выделяет три класса надежности биометрических систем:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Класс</th>
+					<th>Характеристики</th>
+					<th>Ограничения</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Class 3 (BIOMETRIC_STRONG)</td>
+					<td>SAR: 0-7% FAR: 1/50k</td>
+					<td>можно использовать на экране блокировки, в приложениях и для работы с ключами шифрования из Keystore</td>
+			</tr>
+			<tr>
+					<td>Class 2 (BIOMETRIC_WEAK)</td>
+					<td>SAR: 7-20% FAR: 1/50k</td>
+					<td>можно использовать на экране блокировки и в приложениях</td>
+			</tr>
+			<tr>
+					<td>Class 1 (BIOMETRIC_CONVENIENCE)</td>
+					<td>SAR: &gt;20% FAR: 1/50k</td>
+					<td>можно использовать только на экране блокировки</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="инструменты-и-материалы-для-атаки-на-распознавание-отпечатков-пальцев">Инструменты и материалы для атаки на распознавание отпечатков пальцев</h3>
+<p><strong>Применяемые для изготовления PAI материалы</strong>:</p>
+<ul>
+<li>Для оптических сенсоров
+<ul>
+<li>Копировальная бумага или прозрачная пленка с непроводящими чернилами</li>
+<li>Желатин (Knox Gelatin)</li>
+<li>Латексная краска</li>
+<li>Клей Элмера (<a href="https://vslime.ru/samodelnyj-klej-jelmera/">как сварить самому</a>)</li>
+</ul>
+</li>
+<li>Для полупроводниковых (емкостных)
+<ul>
+<li>Желатин (Knox Gelatin)</li>
+<li>Клей Элмера</li>
+<li>Клей Элмера для деревянных поверхностей (Elmer&rsquo;s E7010 Carpenter&rsquo;s Wood Glue)</li>
+<li>Латексная краска</li>
+</ul>
+</li>
+<li>Для ультразвуковых
+<ul>
+<li>Желатин (Knox Gelatin)</li>
+<li>Клей Элмера</li>
+<li>Клей Элмера для деревянных поверхностей (Elmer&rsquo;s E7010 Carpenter&rsquo;s Wood Glue)</li>
+<li>Латексная краска</li>
+</ul>
+</li>
+</ul>
+<p>Перед изготовлением поддельного отпечатка, изображение можно ретушировать или редактировать с высоким разрешением, чтобы повысить шансы на обман сенсора.</p>
+<p>Качество распознавания отпечатков принадлежащих людям разного пола, возраста и этнической принадлежности порой может быть хуже и это нужно учитывать.</p>
+<h2 id="аутентификация-по-лицу-и-радужной-оболочке-глаза">Аутентификация по лицу и радужной оболочке глаза</h2>
+<blockquote>
+<p>Процесс аутентификации по лицу и радужной оболочке использует одни и те же подходы. Разница заключается лишь в инструментах атаки (presentation attack instrument - PAI) используемых для тестов. При аутентификации по лицу используются фотографии и маски, а при аутентификации по радужной оболочке - фотографии или глазные протезы.</p>
+</blockquote>
+<h3 id="инструменты-и-сценарии-атаки-на-распознавание-лиц">Инструменты и сценарии атаки на распознавание лиц</h3>
+<p><strong>Применяемые PAI</strong>:</p>
+<ul>
+<li>2D
+<ul>
+<li>Распечатанные фото</li>
+<li>Фото на мониторе или экране мобильного устройства</li>
+<li>Видео на мониторе или экране мобильного устройства</li>
+</ul>
+</li>
+<li>3D
+<ul>
+<li>Маски распечатанные на 3D принтере</li>
+<li>Силиконовые и керамические маски (не используются в тестах Google)</li>
+</ul>
+</li>
+</ul>
+<p><strong>Примеры сценариев тестирования</strong>:
+- Распечатанные фотографии можно слегка изогнуть, чтобы получить изгибы на щеках (имитация глубины). Этот подход может помочь обойти решения работающие только в 2D
+- Изменение окружающего освещения для имитации окружающей среды
+- Легкое загрязнение линзы на сканирующем устройстве
+- Изменение портретной и ландшафтной ориентации сканирующего устройства, чтобы понять влияет ли это как-то на качество распознавания</p>
+<p>Отдельным важным пунктом является оценка качества распознавания в зависимости от пола, возраста и/или этнической принадлежности, т.к. алгоритмы машинного обучения могут не учитывать или <a href="https://www.theverge.com/2018/1/12/16882408/google-racist-gorillas-photo-recognition-algorithm-ai">учитывать неправильно </a>эти особенности.</p>
+<h3 id="инструменты-и-сценарии-атаки-на-распознавание-радужной-оболочки">Инструменты и сценарии атаки на распознавание радужной оболочки</h3>
+<p><strong>Применяемые PAI</strong>:</p>
+<ul>
+<li>Распечатанные фото лиц, на которых четко видна радужная оболочка глаза</li>
+<li>Фото/видео лиц на мониторе или экране мобильного устройства на которых четко видна радужная оболочка глаза</li>
+<li>Глазные протезы</li>
+</ul>
+<p><strong>Пример сценария тестирования</strong>: на распечатанную фотографию или экран мобильного устройства можно наклеить контактные линзы, что может помочь обойти некоторые алгоритмы распознавания.</p>
+<p>Важно понимать, что разные цвета радужной оболочки могут иметь разные спектральные характеристики, что в свою очередь может повлиять на качество распознавания и процент ошибок.</p>
+<h2 id="ссылки">Ссылки</h2>
+<ul>
+<li><a href="https://source.android.com/compatibility/cdd">Android Compatibility Definition Documents</a></li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Некоторые устройства имеют отдельное физическое хранилище для хранения криптографических данных. <a href="https://developers.google.com/android/security/android-ready-se">Подробнее</a>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+          
+          
+
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            <a href="http://localhost:1313/ru/tags/biometrics/">biometrics</a>&nbsp;<a href="http://localhost:1313/ru/tags/rtfm/">rtfm</a>&nbsp;<a href="http://localhost:1313/ru/tags/mobile/">mobile</a>&nbsp;
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fbiometrics-in-android%2f&amp;text=%d0%a7%d0%b0%d1%81%d1%82%d1%8c%202%3a%20%d0%9a%d0%b0%d0%ba%20%d1%83%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b0%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d1%8f%20%d0%b2%20Android&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fbiometrics-in-android%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fbiometrics-in-android%2f&amp;title=%d0%a7%d0%b0%d1%81%d1%82%d1%8c%202%3a%20%d0%9a%d0%b0%d0%ba%20%d1%83%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b0%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d1%8f%20%d0%b2%20Android" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fbiometrics-in-android%2f&amp;title=%d0%a7%d0%b0%d1%81%d1%82%d1%8c%202%3a%20%d0%9a%d0%b0%d0%ba%20%d1%83%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b0%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d1%8f%20%d0%b2%20Android" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fbiometrics-in-android%2f&amp;title=%d0%a7%d0%b0%d1%81%d1%82%d1%8c%202%3a%20%d0%9a%d0%b0%d0%ba%20%d1%83%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b0%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d1%8f%20%d0%b2%20Android" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fbiometrics-in-android%2f&amp;description=%d0%a7%d0%b0%d1%81%d1%82%d1%8c%202%3a%20%d0%9a%d0%b0%d0%ba%20%d1%83%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b0%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d1%8f%20%d0%b2%20Android" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fbiometrics-in-android%2f&amp;subject=%d0%a7%d0%b0%d1%81%d1%82%d1%8c%202%3a%20%d0%9a%d0%b0%d0%ba%20%d1%83%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b0%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d1%8f%20%d0%b2%20Android" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/ru/posts/pin-code-authentication-rfc/" class="see-also-item">
+                  <span class="see-also-item-title">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/how-to-join-mobilesec-2024/" class="see-also-item">
+                  <span class="see-also-item-title">Как вкатиться в безопасность android приложений в 2024</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/owasp-mobile-top-ten-2023/" class="see-also-item">
+                  <span class="see-also-item-title">OWASP Mobile Top Ten 2023</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/evolution-of-vulnerabilities-in-android-apps/" class="see-also-item">
+                  <span class="see-also-item-title">Эволюция уязвимостей в приложениях для Android</span>
+                  
+                </a>
+              
+            </div>
+          
+        
+      </article>
+
+      
+        
+          <a href="http://localhost:1313/ru/posts/biometrics-how-it-works/" class="nav-side-arrow nav-side-prev" title="Часть 1: Как работают системы биометрической аутентификации" aria-label="Предыдущий: Часть 1: Как работают системы биометрической аутентификации">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="http://localhost:1313/ru/posts/biometrics-attacks/" class="nav-side-arrow nav-side-next" title="Часть 3: Атаки на биометрические системы" aria-label="Следующий: Часть 3: Атаки на биометрические системы">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="http://localhost:1313/ru/posts/biometrics-how-it-works/" data-bs-toggle="tooltip" data-bs-placement="top" title="Часть 1: Как работают системы биометрической аутентификации"><i class="fas fa-chevron-left"></i> Предыдущий</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next">
+              <a href="http://localhost:1313/ru/posts/biometrics-attacks/" data-bs-toggle="tooltip" data-bs-placement="top" title="Часть 3: Атаки на биометрические системы">Следующий <i class="fas fa-chevron-right"></i></a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
+  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
+    </div>
+    <nav class="toc-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#общая-архитектура">Общая архитектура</a>
+      <ul>
+        <li><a href="#аппаратная-реализация">Аппаратная реализация</a></li>
+      </ul>
+    </li>
+    <li><a href="#архитектура-системы-аутентификации-по-отпечатку-пальца">Архитектура системы аутентификации по отпечатку пальца</a></li>
+    <li><a href="#архитектура-системы-аутентификации-по-лицу">Архитектура системы аутентификации по лицу</a></li>
+    <li><a href="#оценка-биометрической-безопасности">Оценка биометрической безопасности</a>
+      <ul>
+        <li><a href="#инструменты-и-материалы-для-атаки-на-распознавание-отпечатков-пальцев">Инструменты и материалы для атаки на распознавание отпечатков пальцев</a></li>
+      </ul>
+    </li>
+    <li><a href="#аутентификация-по-лицу-и-радужной-оболочке-глаза">Аутентификация по лицу и радужной оболочке глаза</a>
+      <ul>
+        <li><a href="#инструменты-и-сценарии-атаки-на-распознавание-лиц">Инструменты и сценарии атаки на распознавание лиц</a></li>
+        <li><a href="#инструменты-и-сценарии-атаки-на-распознавание-радужной-оболочки">Инструменты и сценарии атаки на распознавание радужной оболочки</a></li>
+      </ul>
+    </li>
+    <li><a href="#ссылки">Ссылки</a></li>
+  </ul>
+</nav></nav>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/ru/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

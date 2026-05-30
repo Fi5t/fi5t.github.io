@@ -1,0 +1,765 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Как вкатиться в безопасность android приложений в 2024</title>
+
+  <meta name="description" content="С завидным постоянством получаю подобные вопросы лично или вижу их в нашем уютном чате Android Guards. Поэтому решил систематизировать информацию чтобы упростить процедуру входа как для тех, кто только начинает свой путь в инфобезе, так и для тех, кто уже что-то умеет в соседних областях.
+
+  
+
+
+  
+    
+      
+    
+    
+  
+">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/#breadcrumb"
+  },
+  "name": "Как вкатиться в безопасность android приложений в 2024",
+  "url": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/",
+      "name": "Как вкатиться в безопасность android приложений в 2024",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "http://localhost:1313/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "http://localhost:1313/"
+  },
+  "dateCreated": "2024-01-06T00:00:00+00:00",
+  "dateModified": "2024-01-06T00:00:00+00:00",
+  "datePublished": "2024-01-06T00:00:00+00:00",
+  "description": "С завидным постоянством получаю подобные вопросы лично или вижу их в нашем уютном чате Android Guards. Поэтому решил систематизировать информацию чтобы упростить процедуру входа как для тех, кто только начинает свой путь в инфобезе, так и для тех, кто уже что-то умеет в соседних областях.\n",
+  "headline": "Как вкатиться в безопасность android приложений в 2024",
+  "image": "http://localhost:1313/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/"
+  },
+  "keywords": [
+    "mobile",
+    "android",
+    "безопасность"
+  ],
+  "mainEntityOfPage": {
+    "@id": "http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "http://localhost:1313/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT7M",
+  "wordCount": 1474
+}
+</script>
+
+
+<meta property="og:url" content="http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Как вкатиться в безопасность android приложений в 2024">
+	<meta property="og:description" content="С завидным постоянством получаю подобные вопросы лично или вижу их в нашем уютном чате Android Guards. Поэтому решил систематизировать информацию чтобы упростить процедуру входа как для тех, кто только начинает свой путь в инфобезе, так и для тех, кто уже что-то умеет в соседних областях.">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-01-06T00:00:00+00:00">
+		<meta property="article:modified_time" content="2024-01-06T00:00:00+00:00">
+		<meta property="article:tag" content="Mobile">
+		<meta property="article:tag" content="Android">
+		<meta property="article:tag" content="Безопасность">
+
+<link rel="canonical" href="http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/" />
+  <meta name="twitter:title" content="Как вкатиться в безопасность android приложений в 2024" />
+  <meta name="twitter:description" content="С завидным постоянством получаю подобные вопросы лично или вижу их в нашем уютном чате Android Guards. Поэтому решил систематизировать информацию чтобы упростить процедуру входа как для тех, кто …">
+  <meta name="twitter:image" content="http://localhost:1313/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="http://localhost:1313/ru/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+        <span class="fas fa-list"></span>
+      </button>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/ru/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="http://localhost:1313/ru/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Как вкатиться в безопасность android приложений в 2024</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано января 6, 2024
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;7&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1474&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p>С завидным постоянством получаю подобные вопросы лично или вижу их в <a href="https://t.me/android_guards">нашем уютном чате Android Guards</a>. Поэтому решил систематизировать информацию чтобы упростить процедуру входа как для тех, кто только начинает свой путь в инфобезе, так и для тех, кто уже что-то умеет в соседних областях.</p>
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/how-to-join-mobilesec-2024/kdpv.png" alt="/img/how-to-join-mobilesec-2024/kdpv.png"/>
+    </div>
+    <a href="/img/how-to-join-mobilesec-2024/kdpv.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<h1 id="особенности-предметной-области">Особенности предметной области</h1>
+<p>По своей природе, поиск уязвимостей в мобильных приложениях гораздо ближе к работе бинарного реверсера, чем к работе специалиста по web приложениям. Обычно нет никакого смысла исследовать приложения black-box-ом и поэтому первое, что делается это декомпиляция файла приложения с последующим поиском точек входа и прочих интересных вещей. Поэтому любой <em>хороший</em> исследователь android приложений должен понимать как работает виртуальная машина и ОС в целом, какие бывают форматы файлов, не бояться байт-кода (местный ассемблер) и т.п. Все это требует определенного времени на освоение, и ожидать быстрых результатов не стоит. Разве что на CTF. Реальные же приложения, как правило, на порядок сложнее стандартных crackme типа <a href="https://github.com/dineshshetty/Android-InsecureBankv2">InsecureBank</a>, на примере которых обычно демонстрируют уязвимости. Короче, базовый набор навыков должен выглядеть как-то так:</p>
+<ul>
+<li>Программирование: Java, Kotlin</li>
+<li>Архитектурные топики: MVP/MVVM, Dependecy Injection, шаблоны проектирования</li>
+<li>Android: основные компоненты приложений, библиотеки JetPack, Dalvik/ART, Android Debug Bridge</li>
+<li>Инструменты: декомпилятор (jadx, jeb, procyon, etc&hellip;), дизассемблер (ghidra, idapro), Frida (+frida based утилиты вроде <code>objection</code>), Magisk, Android Studio, apktool</li>
+</ul>
+<p>Это минимальный набор. Отсутствие какого-либо знания из этого набора будет немного усложнять жизнь исследователя. Например: можно ли обойтись без знания DI? Да. Но тогда есть риск потратить лишнее время на изучения кода, который не нужно изучать, потому что он сгенерирован автоматически и к логике приложения отношения не имеет. Разве что без декомпилятора может быть совсем грустно, т.к. придется изучать не java-like псевдокод, а smali, который чуть более низкоуровневый и многословный. Но прелесть в том, что это все можно изучать параллельно с практикой. Главное не забывать это делать.</p>
+<h1 id="литература">Литература</h1>
+<p>Хорошей литературы по анализу приложений не так много как хотелось бы и многие книги уже устарели частично или полностью. Да и не особо любит народ читать книги. Все любят статьи где быстро и доходчиво расскажут как чего-нибудь захекать и заработать свою первую штуку баксов. Но такие статьи хороши, когда уже есть некоторые базовые знания. Которые лучше получать из книг и официальной документации, чем из статей. В общем если есть мотивация читать книги, то рекомендую эти:</p>
+<h2 id="android-глазами-хакера-2-е-изд">Android глазами хакера. 2-е изд.</h2>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/how-to-join-mobilesec-2024/android-ez.webp" alt="/img/how-to-join-mobilesec-2024/android-ez.webp"/>
+    </div>
+    <a href="/img/how-to-join-mobilesec-2024/android-ez.webp" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Весьма неплохая книга, которая повествует обо всем по чуть-чуть, но тем и хороша для новичков. Прочитав ее вы получаете общее представление о том как устроен анализ android приложений и понимание куда двигаться дальше. У меня на канале есть <a href="https://www.youtube.com/watch?v=urgbx0QmHxs">обзор</a> на первое издание.</p>
+<h2 id="android-security-internals">Android Security Internals</h2>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/how-to-join-mobilesec-2024/android-sec-internals.jpg" alt="/img/how-to-join-mobilesec-2024/android-sec-internals.jpg"/>
+    </div>
+    <a href="/img/how-to-join-mobilesec-2024/android-sec-internals.jpg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Просто отличная книга, которая, к сожалению, стремительно устаревает. Ее все еще можно читать, т.к. часть фундаментальных принципов не сильно изменилась. Книга была написана во времена выхода Android 6 и поэтому не учитывает очень многих современных механизмов. В общем можно полистать оглавление и почитать какие-то конкретные главы/разделы.</p>
+<h2 id="android-internals-vols-i--ii">Android Internals (Vols I &amp; II)</h2>
+<h2 id="hahahugoshortcode29s3hbhb">
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/how-to-join-mobilesec-2024/levin1.png" alt="/img/how-to-join-mobilesec-2024/levin1.png"/>
+    </div>
+    <a href="/img/how-to-join-mobilesec-2024/levin1.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+</h2>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/how-to-join-mobilesec-2024/levin2.png" alt="/img/how-to-join-mobilesec-2024/levin2.png"/>
+    </div>
+    <a href="/img/how-to-join-mobilesec-2024/levin2.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Очень толковые и довольно актуальные по наполнению книги. Они не совсем про безопасность, скорее про внутрянку ОС android и приложений. Непосредственно про безопасность автор обещает третью часть, которая пока в процессе написания. Но эти книги однозначно стоят прочтения. После, их можно использовать как справочник.</p>
+<p>Пожалуй эта вся литература, которую я бы мог рекомендовать. Все остальное или безнадежно устарело или просто является низкокачественным продуктом не стоящим внимания.</p>
+<h1 id="прочие-обучающие-материалы">Прочие обучающие материалы</h1>
+<p>Помимо книг, есть смысл изучить <a href="https://owasp.org/www-project-mobile-top-10/">OWASP Mobile Top Ten</a>, который как раз обновился в прошлолм году. Я уже <a href="https://fi5t.xyz/posts/owasp-mobile-top-ten-2023/">выкладывал небольшую выжимку</a> этой новой редакции. Можно начать с нее, а потом уже углублять знания в официальном гайде. Ну и конечно нужно хотябы один раз прочитать <a href="https://mobile-security.gitbook.io/mobile-security-testing-guide/">Mobile Security Testing Guide</a> от OWASP. Там есть много полезной информации и всякие не попсовые техники анализа приложений.</p>
+<p>Конечно же есть какое-то нереальное количество всяких курсов, лаб, статей и прочих youtube-менторов, которые обещают вас научить всему <del>за сущие копейки</del> и сразу. Этим тоже можно пользоваться, но с оглядкой. Часто качество материала хромает. Вот список того, что стоит потраченного времени:</p>
+<ul>
+<li><a href="https://www.youtube.com/@user-hs1iy9ci3j/playlists">Слив довольно сносного курса по реверсу android приложений</a></li>
+<li><a href="https://blog.oversecured.com/">Блог Oversecured</a></li>
+<li><a href="https://www.guardsquare.com/hs-search-results?term=android&amp;type=BLOG_POST">Блог Guardsquare</a></li>
+<li><a href="https://blog.quarkslab.com/category/android.html">Блог Quarkslab&rsquo;s</a></li>
+<li><a href="https://8ksec.io/blog/">Блог 8KSEC</a></li>
+<li><a href="https://thebinaryhick.blog/?category=android">Блог The Binary Hick</a></li>
+<li><a href="https://www.nowsecure.com/blog/">Блог NowSecure</a></li>
+<li><a href="https://t.me/androidMalware">Telegram канал Android Security &amp; Malware</a></li>
+</ul>
+<p>При вдумчивом изучении, этих материалов начинающему исследователю мобильных приложений должно хватить надолго. Особенно с учетом того, что постоянно появляются новые.</p>
+<h1 id="пара-слов-о-практике">Пара слов о практике</h1>
+<p>Повторюсь - в реальности, разрыв между лабами/crackme и настоящими приложениями (особенно теми, которые представлены в bug bounty программах) довольно большой. Но есть очень хорошая опция, благодаря которой можно не только совершенствовать навыки анализа android приложений, но и приносить какую-то пользу как себе в виде некоего портфолио, так и разработчикам приложений. Эта опция называется <a href="https://f-droid.org/">F-Droid</a> (да и вообще любые приложения с открытым исходным кодом).</p>
+<p>Прицнип такой: берем любое понравившееся приложение, лучше небольшого размера, и спокойно ищем в нем ошибки. При чем можно устроить себе &ldquo;реальные условия&rdquo; и не смотреть в исходный код сразу, а попробовать декомпилировать бинарь и разбираться уже с ним. А можно сразу смотреть white-box-ом. В любом случае это все будет полезно. У этого варианта практики одни плюсы: это уже не CTF-ка в которой точно есть уязвимости (часто глупые!), а вполне себе нормальное приложение, в которое разработчик не планировал ничего закладывать. При этом, само приложение часто не слишком сильно защищено всякой обфускацией, да и исходники можно всегда посмотреть. А также есть возможность подобрать комфортный размер кодовой базы для тренировки. За найденные таким образом уязвимости можно даже получиь CVE или просто сделать доброе дело, зарепортив разработчику уязвимость.</p>
+<h1 id="как-выглядит-процесс-анализа">Как выглядит процесс анализа</h1>
+<p>Как обычно, все зависит от задачи, но типичный аудит строится примерно следующим образом:</p>
+<ol>
+<li>Каким-то образом получаем apk-файл. Тут вариантов много. Можно стянуть с телефона, можно скачать из F-Droid, AuroraStore или воспользовать утилитой вроде <a href="https://github.com/EFForg/apkeep">apkeep</a>.</li>
+<li>Декомпилируем любым понравившимся декомпилятором. Новичкам рекомендую начать с <a href="https://github.com/skylot/jadx">jadx</a>. Для большего удобства, декомпилированный код можно выгрузить в виде проекта для Android Studio и в ней же открыть.</li>
+<li>Анализируем дерево исходников на предмет всяких интересных конфигов (папка <code>assets</code>), строк (папка <code>res/values/strings.xml</code>) и вообще всего, за что зацепится глаз.</li>
+<li>Ищем в файле <code>AndroidManifest.xml</code> экспортированные компоненты, <a href="https://developer.android.com/training/app-links/deep-linking">диплинки</a> и <a href="https://t.me/android_guards_today/181">пакеты</a> с которыми <a href="https://t.me/android_guards_today/222">работает</a> приложение.</li>
+<li>После локализации всех точек входа на предыдущем шаге, приступаем к анализу реализации экспортированных компонентов на предмет возможности нестандартного взаимодействия с ними.</li>
+<li>??????</li>
+<li>Где-то тут вы находите RCE 🙃</li>
+</ol>
+<p>Так верхнеуровнево выглядит начало процесса полного аудита мобильного приложения. Там есть еще всякие ответвления типа анализа песочницы приложения и поиск там незашифрованной конфиденциальной информации, поиск файлов, которые приложение сохраняет в общедоступных директориях, да и много чего еще. Но задача полного аудита стоит не всегда и поэтому алгоритм будет варьироваться в определенных пределах. Хотя шаг с декомпиляцией существует практически всегда. Если только вы не хотите смотреть исключительно нативные библиотеки. Тогда можно ничего не декомпилировать, а просто распаковать приложение как архив и забирать библиотеки из каталога <code>libs/&lt;arch&gt;</code> на анализ в дизассемблер.</p>
+<p>Вообще, анализ приложения можно разделить на два направления: статический и динамический. И довольно часто они дополняют друг-друга. Нет большого смысла убивать глаза всматриваясь в статику и &ldquo;компилируя в голове&rdquo;, если можно поставить хук на нужные классы/методы и посмотреть как они работают. Динамический анализ в основном выполняется с помощью DBI фреймворка <a href="https://frida.re/">Frida</a>. Есть и другие, но начать я рекомендую именно с него. Вся суть работы с этим фреймворком сводится к написанию хуков на JavaScript чтобы понять как работают те или иные куски приложения. На базе Frida построено множество инструментов. Наиболее удобный на мой взгляд (из публичных): <a href="https://github.com/sensepost/objection">objection</a>. Он сильно упрощает создание базовых хуков и позволяет не погружаться в недра JS и отвратительной документации по Frida 🥲. Кстати помимо документации есть пара книг для изучения Frida:</p>
+<ol>
+<li><a href="https://www.amazon.com/Beginning-Frida-Learning-Android-JavaScript/dp/B094ZQ1HHC">Beginning Frida: Learning Frida use on Linux and (just a bit on) Wintel and Android systems with Python and JavaScript</a> (+ мой небольшой <a href="https://t.me/android_guards_today/129">обзор</a> этой книжки).</li>
+<li><a href="https://learnfrida.info/">Frida HandBook</a> - можно использовать как продолжение предыдущего пункта. Разобрано довольно много интересных тем по бинарной инструментации.</li>
+</ol>
+<p>Также, в большинстве приложений стоит задача анализа сетевого трафика. В основном это нужно для расширения поверхности атаки с целью поиска специфичных для &ldquo;мобильного API&rdquo; серверных уязвимостей. Для анализа, трафик нужно каким-то образом завернуть на прокси, но при этом нужно иметь предварительно настроенный девайс/эмулятор чтобы успешно перехватывать TLS соединения. Начать изучения этой темы рекомендую с <a href="https://fi5t.xyz/posts/intercept-android-traffic/">этого гайда</a>. В качестве прокси можно использовать <a href="https://portswigger.net/burp/documentation/desktop/mobile/config-android-device">BurpSuite</a>, <a href="https://www.charlesproxy.com/documentation/configuration/">Charles</a> или <a href="https://docs.mitmproxy.org/stable/overview-getting-started/">mitmproxy</a>. Если хочется смотреть трафик прямо на устройстве, то можно воспользоваться приложением <a href="https://github.com/emanuele-f/PCAPdroid">PCAPdroid</a>.</p>
+<h1 id="заключение">Заключение</h1>
+<p>Вряд-ли этим материалом я смог ответить на все возможные вопросы новичков, но он и не задумывался для этого. Это скорее конспект того, что я каждый раз пишу в приватные и публичные чаты, когда меня просят рассказать &ldquo;как запрыгнуть в анализ android приложений?&rdquo;. В качестве бонуса, прикреплю еще несколько материалов, которые я готовил в разное время как раз на аудиторию людей, желающих познакомиться с миром анализа android приложений:</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=oZEFUA-unDo">Открытая лекция: Основы информационной безопасности для мобильных разработчиков</a> - лекция была прочитана в рамках стажировки для мобильных разработчиков</li>
+<li><a href="https://www.youtube.com/watch?v=x1d1ZnxHUms">Как взламывают android-приложения и что после этого бывает (Workshop)</a> - воркшоп по поиску уязвимостей в мобильных приложениях в рамках конференции Google devfest</li>
+<li><a href="https://www.youtube.com/watch?v=x_COvmEIyko">Безопасность Android приложений</a> - посиделки в Android Broadcast на тему безопасности приложений.</li>
+<li><a href="https://www.youtube.com/watch?v=zeU2wlcj_Bw">Вопросы новичков</a> - разбор наиболее часто встречающихся мне вопросов от новичков.</li>
+</ul>
+<p>Теперь точно все. Легкой дороги!</p>
+          
+          
+
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            <a href="http://localhost:1313/ru/tags/mobile/">mobile</a>&nbsp;<a href="http://localhost:1313/ru/tags/android/">android</a>&nbsp;
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fhow-to-join-mobilesec-2024%2f&amp;text=%d0%9a%d0%b0%d0%ba%20%d0%b2%d0%ba%d0%b0%d1%82%d0%b8%d1%82%d1%8c%d1%81%d1%8f%20%d0%b2%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d1%8c%20android%20%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d0%b9%20%d0%b2%202024&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fhow-to-join-mobilesec-2024%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fhow-to-join-mobilesec-2024%2f&amp;title=%d0%9a%d0%b0%d0%ba%20%d0%b2%d0%ba%d0%b0%d1%82%d0%b8%d1%82%d1%8c%d1%81%d1%8f%20%d0%b2%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d1%8c%20android%20%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d0%b9%20%d0%b2%202024" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fhow-to-join-mobilesec-2024%2f&amp;title=%d0%9a%d0%b0%d0%ba%20%d0%b2%d0%ba%d0%b0%d1%82%d0%b8%d1%82%d1%8c%d1%81%d1%8f%20%d0%b2%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d1%8c%20android%20%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d0%b9%20%d0%b2%202024" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fhow-to-join-mobilesec-2024%2f&amp;title=%d0%9a%d0%b0%d0%ba%20%d0%b2%d0%ba%d0%b0%d1%82%d0%b8%d1%82%d1%8c%d1%81%d1%8f%20%d0%b2%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d1%8c%20android%20%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d0%b9%20%d0%b2%202024" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fhow-to-join-mobilesec-2024%2f&amp;description=%d0%9a%d0%b0%d0%ba%20%d0%b2%d0%ba%d0%b0%d1%82%d0%b8%d1%82%d1%8c%d1%81%d1%8f%20%d0%b2%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d1%8c%20android%20%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d0%b9%20%d0%b2%202024" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fhow-to-join-mobilesec-2024%2f&amp;subject=%d0%9a%d0%b0%d0%ba%20%d0%b2%d0%ba%d0%b0%d1%82%d0%b8%d1%82%d1%8c%d1%81%d1%8f%20%d0%b2%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d1%8c%20android%20%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d0%b9%20%d0%b2%202024" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/ru/posts/frida17-migration/" class="see-also-item">
+                  <span class="see-also-item-title">Миграция на Frida 17</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/pin-code-authentication-rfc/" class="see-also-item">
+                  <span class="see-also-item-title">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/jetpack-compose-navigation-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Android Jetpack Navigation: Go Even Deeper</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/three-random-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Три случайных уязвимости</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+            </div>
+          
+        
+      </article>
+
+      
+        
+          <a href="http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/" class="nav-side-arrow nav-side-prev" title="OWASP Mobile Top Ten 2023" aria-label="Предыдущий: OWASP Mobile Top Ten 2023">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="http://localhost:1313/ru/posts/sslpinning-holy-cow/" class="nav-side-arrow nav-side-next" title="Святая корова SSL Pinning-а" aria-label="Следующий: Святая корова SSL Pinning-а">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/" data-bs-toggle="tooltip" data-bs-placement="top" title="OWASP Mobile Top Ten 2023"><i class="fas fa-chevron-left"></i> Предыдущий</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next">
+              <a href="http://localhost:1313/ru/posts/sslpinning-holy-cow/" data-bs-toggle="tooltip" data-bs-placement="top" title="Святая корова SSL Pinning-а">Следующий <i class="fas fa-chevron-right"></i></a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
+  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
+    </div>
+    <nav class="toc-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#android-глазами-хакера-2-е-изд">Android глазами хакера. 2-е изд.</a></li>
+    <li><a href="#android-security-internals">Android Security Internals</a></li>
+    <li><a href="#android-internals-vols-i--ii">Android Internals (Vols I &amp; II)</a></li>
+    <li><a href="#hahahugoshortcode29s3hbhb">HAHAHUGOSHORTCODE29s3HBHB</a></li>
+  </ul>
+</nav></nav>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/ru/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

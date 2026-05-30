@@ -1,0 +1,673 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Путь программиста: альтернативный сценарий</title>
+
+  <meta name="description" content="Я уже как-то писал свои соображения на тему того, как может выглядеть путь развития программиста. С тех пор прошло больше трех лет, и несмотря на то, что статья не потеряла актуальности я решил ее немного дополнить описанием альтернативной ветки развития, которая тоже про IT, но немного про другое IT. Не то, к которому привык среднестатистический смузихлеб из коворкинга писатель кода руками. Поговорим про путь разработчика в безопасность, а в частности про offensive security. Заварите себе чего-нибудь ядреного и погнали.
+
+  
+
+
+  
+    
+      
+    
+    
+  
+">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/not-only-programmers-way/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "http://localhost:1313/ru/posts/not-only-programmers-way/#breadcrumb"
+  },
+  "name": "Путь программиста: альтернативный сценарий",
+  "url": "http://localhost:1313/ru/posts/not-only-programmers-way/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/not-only-programmers-way/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/not-only-programmers-way/",
+      "name": "Путь программиста: альтернативный сценарий",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/not-only-programmers-way/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "http://localhost:1313/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "http://localhost:1313/"
+  },
+  "dateCreated": "2023-08-30T00:00:00+00:00",
+  "dateModified": "2023-08-30T00:00:00+00:00",
+  "datePublished": "2023-08-30T00:00:00+00:00",
+  "description": "Я уже как-то писал свои соображения на тему того, как может выглядеть путь развития программиста. С тех пор прошло больше трех лет, и несмотря на то, что статья не потеряла актуальности я решил ее немного дополнить описанием альтернативной ветки развития, которая тоже про IT, но немного про другое IT. Не то, к которому привык среднестатистический смузихлеб из коворкинга писатель кода руками. Поговорим про путь разработчика в безопасность, а в частности про offensive security. Заварите себе чего-нибудь ядреного и погнали.\n",
+  "headline": "Путь программиста: альтернативный сценарий",
+  "image": "http://localhost:1313/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "http://localhost:1313/ru/posts/not-only-programmers-way/"
+  },
+  "keywords": [
+    "философия"
+  ],
+  "mainEntityOfPage": {
+    "@id": "http://localhost:1313/ru/posts/not-only-programmers-way/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "http://localhost:1313/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT11M",
+  "wordCount": 2296
+}
+</script>
+
+
+<meta property="og:url" content="http://localhost:1313/ru/posts/not-only-programmers-way/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Путь программиста: альтернативный сценарий">
+	<meta property="og:description" content="Я уже как-то писал свои соображения на тему того, как может выглядеть путь развития программиста. С тех пор прошло больше трех лет, и несмотря на то, что статья не потеряла актуальности я решил ее немного дополнить описанием альтернативной ветки развития, которая тоже про IT, но немного про другое IT. Не то, к которому привык среднестатистический смузихлеб из коворкинга писатель кода руками. Поговорим про путь разработчика в безопасность, а в частности про offensive security. Заварите себе чего-нибудь ядреного и погнали.">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-08-30T00:00:00+00:00">
+		<meta property="article:modified_time" content="2023-08-30T00:00:00+00:00">
+		<meta property="article:tag" content="Философия">
+
+<link rel="canonical" href="http://localhost:1313/ru/posts/not-only-programmers-way/" />
+  <meta name="twitter:title" content="Путь программиста: альтернативный сценарий" />
+  <meta name="twitter:description" content="Я уже как-то писал свои соображения на тему того, как может выглядеть путь развития программиста. С тех пор прошло больше трех лет, и несмотря на то, что статья не потеряла актуальности я решил ее …">
+  <meta name="twitter:image" content="http://localhost:1313/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="http://localhost:1313/ru/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/ru/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="http://localhost:1313/ru/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Путь программиста: альтернативный сценарий</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано августа 30, 2023
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;11&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;2296&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p>Я уже как-то <a href="https://fi5t.xyz/posts/programmers-way/">писал</a> свои соображения на тему того, как может выглядеть путь развития программиста. С тех пор прошло больше трех лет, и несмотря на то, что статья не потеряла актуальности я решил ее немного дополнить описанием альтернативной ветки развития, которая тоже про IT, но немного про другое IT. Не то, к которому привык среднестатистический <del>смузихлеб из коворкинга</del> писатель кода руками. Поговорим про путь разработчика в безопасность, а в частности про offensive security. Заварите себе чего-нибудь ядреного и погнали.</p>
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/not-only-programmers-way/kdpv.png" alt="/img/not-only-programmers-way/kdpv.png"/>
+    </div>
+    <a href="/img/not-only-programmers-way/kdpv.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<blockquote>
+<p>Как видите, мы за Вами давненько наблюдаем, мистер Андерсон. Оказывается, Вы живёте двойной жизнью. В одной жизни Вы — Томас Андерсон, программист в одной крупной уважаемой компании. У Вас есть медицинская страховка, Вы платите налоги и ещё — помогаете консьержке выносить мусор. Другая Ваша жизнь — в компьютерах, и тут Вы известны как хакер Нео. Вы виновны практически во всех известных компьютерных преступлениях.</p>
+</blockquote>
+<p>Я также решил много заморочиться и позадавать вопросы разработчикам, которые перешли в безопасность, про их мотивацию к этому шагу. Поэтому по ходу статьи буду приводить цитаты из их ответов. Вот такое вот серьезное исследование вышло 🤣</p>
+<h1 id="зачем-это-вообще-все-нужно">Зачем это вообще все нужно?</h1>
+<p>Если у вас нет никаких сомнений в том, чем вы занимаетесь, если писать обработчики для кнопок это то о чем вы мечтали всю жизнь - просто пройдите мимо. Вы не целевая аудитория этой статьи и просто потратите зря ваше ценное время, а могли бы написать очередной <code>onClickListener</code> или обработчик POST запроса ;) Для остальных немного расскажу чем может быть интересна ветка развития в offensive security специалиста, и чем эта область знаний так привлекательна.</p>
+<h1 id="смысл-1-стать-лучше-как-разработчик-">Смысл №1: стать лучше как разработчик 💪</h1>
+<p>Уязвимости в программах появляются не только из-за невнимательности или спешки. Часто это банальная некомпетентность или полное отсутствие фокуса внимания разработчика на аспектах безопасности системы. Строго говоря - его никто не посвящал в эти вопросы. В университете вбивали в мозги алгоритмы, &ldquo;паскаль&rdquo; и программирование &ldquo;на бумажке&rdquo;. На позиции джуна надо было вообще понять что происходит и вникнуть в туеву хучу вещей касающихся разрабатываемой системы и &ldquo;структуру предприятия&rdquo;. Став мидлом он изучал библиотеки, фреймворки и пытался уложиться в дедлайны. Ну а на позиции сеньора уже вроде как и можно бы изучить какие-то аспекты, и что-то вероятно уже изучено, но как-то уже так задолбало это все, что хочется играть в Xbox и пить пиво на конференциях. Конечно это некое усредненное описание ситуации и у всех по-разному, но мой опыт наблюдения за разработчиками приводит меня именно к таким выводам. От этого и будем разматывать данный пункт.</p>
+<p>Основная проблема почти любого разработчика - непонимание, как слабость системы может превратиться в атаку. Да, есть банальные вещи типа SQL injection, про которые большинству все понятно, но вот как несколько аномалий системы можно собрать в полноценную атаку на систему, понимают уже не так много разрабочтиков. А получить это понимание можно только на практике. А для этого нужно нечто большее чем читать раздел &ldquo;security&rdquo; в ваших любимых фреймворках.</p>
+<p>Зато получив такое понимание, вы однозначно становитесь на голову выше тех разрабочтиков, которые об этом не думают. И помимо того, что вы начинаете делать свою работу гораздо более качественно, у вас появляются дополнительные возможности, о которых мы поговорим чуть позже.</p>
+<blockquote>
+<p><strong>Опыт в разработке делает тебя сильнее как ИБшника, опыт ИБшника делает тебя более качественным разработчиком.</strong></p>
+<p>Металл куёт металл. Это взаиморелевантный опыт, который делает тебя более ценным специалистом. На некоторых особенных проектах и/или особенных ролях от тех кто в них вовлечён требуется одинаково высокий уровень скилла как в разработке, так и в ИБ. И таких людей рынок в большом количестве предложить не может.</p>
+</blockquote>
+<h1 id="смысл-2-найти-применение-всем-своим-знаниям-">Смысл №2: найти применение всем(!) своим знаниям 🤔</h1>
+<p>В среде IT-специалистов модно говорить такие слова как &ldquo;T-shape&rdquo;. Все его усиленно качают, расширяют кругозор, ну и вообще стараются чтобы от них побыстрее от2.7бались и начали платить больше денег =) Но реальность такова, что ты приходишь на работу, открываешь свою любимую IDE, а там опять надо писать обработчики POST запросов и красить очередную кнопку в очередном очень нужном всем сервисе&hellip; Да-да, таковы правила игры. &ldquo;Экзамен&rdquo; сдан, ЗП повысили и на приобретенные навыки можно смело забить, потому что применять их негде. И зачем тогда были эти все изучения внутренностей БД и других не связанных с основной работой штук.</p>
+<p>И вот тут внезапно появляется история с безопасностью, которая сама по себе является огромной, а многообразие систем, которые могут встретиться на пути - почти неисчерпаемым. Даже несмотря на унификацию к которой так или иначе тяготеют разработчики - каждая система уникальна и содержит свои &ldquo;скелеты в шкафу&rdquo;. Имя этим скелетам - компромиссы возникающие на разных этапах разработки. Именно они в конечном итоге приводят к появлению уязвимостей. Выше я писал, что часть проблем безопасности появляется из-за некомпетентности команды. Так вот, слабые разработчики это тоже компромисс. Потому что сильные разрабочтики стоят дорого ;)</p>
+<p>Выходит, что offensive security способно неплохо так раскрыть потенциал такого &ldquo;T-shaped&rdquo; разработчика подкидывая ему каждый раз задачи, требующие применения очень многих скилов полученных в ходе прокачки &ldquo;соседних&rdquo; веток навыков. Back-end разработчикам изучающим серверные уязвимости совершенно точно будет полезно залезть в мобильное приложение и посмотреть дополнительные эндпоинты API, которых может не быть в web версии. Мобильным же разрабочтикам придется постичь нюансы работы серверов и баз данных. Ну а писатели Front-end-а наконец-то осознают, что бывает, когда фильтрация значений осуществляется только на их стороне ;)</p>
+<blockquote>
+<p><strong>Информационная безопасность - это очень инженерная и техническая работа, а разработка в последнее время становится такой значительно меньше.</strong></p>
+<p>Последнее десятилетие разработка прошла долгий путь от &ldquo;работы для ботанов&rdquo; до &ldquo;работы для того у кого есть пальцы и глаза&rdquo;. Хаос упорядочивается. Вырабатываются лучшие практики для большинства задач. Сфера не стоит на месте, постоянно двигается вперёд, общий объём накопленных знаний в ней растёт, но вот потребность в применении аналитического мышления в типовой работе среднего разработчика падает. Нужно больше знать, но вот думать теперь можно меньше. Стало значительно меньше челенджа, личного вызова. То что 10 лет назад было сложной технической задачей, для решения которой требовалось незаурядное умение хорошо продумывать архитектуру, многое писать с чистого листа, сейчас решается подключением библиотеки и одной строчки кода.</p>
+</blockquote>
+<h1 id="смысл-3-заработать-немного-денег-">Смысл №3: заработать <del>не</del>много денег 💸</h1>
+<p>Тут недавно придумали такую забаву - ищешь уязвимости в системах крупных компаний, рассказываешь их appsec-ам про них, а тебе платят деньги. Здорово, правда? :D</p>
+<p>Ну а если без шуток, то история под названием bugbounty (далее BB) существует уже какое-то продолжительное время и это отличный способ инвестиции своего свободного времени и знаний. Намерено не буду тут приводить ни одну из имеющихся платформ. Раздел не про них, а про суть явления. BB для разработчика это отличный способ расширить кругозор и посмотреть как делать не надо. Или наоборот увидеть какие-то практики, которые потом захочется применить у себя. Поэтому независимо от результата поиска багов вы остаетесь в плюсе. Или по деньгам или по знаниям. А иногда в двойном плюсе когда удается чему-то научиться, да еще и заработать. Почему это классная точка приложения усилий? Да потому что кому как не разработчикам знать как выглядят программы &ldquo;изнутри&rdquo;. А это понимание очень сильно помогает именно на BB, которое в 99% случаев является анализом по принципу <a href="https://www.redscan.com/news/types-of-pen-testing-white-box-black-box-and-everything-in-between/">&ldquo;черного ящика&rdquo;</a>. Знание технологий, фреймворков, а также умение быстро работать с документацией к ним, дает неплохой прирост в скорости анализа. Вам не нужно изучать отладочные флаги или структуру директорий того фреймворка на котором вы обычно работаете. Встретили на BB такой же? Круто! Вы уже знаете куда смотреть и что тут может быть не так. А пресловутое &ldquo;умение разбираться в чужом коде&rdquo; сразу же ставит вас на одну ступеньку выше типичных <a href="https://en.wikipedia.org/wiki/Script_kiddie">скрипт-кидди</a>, кто сидит и пихает кавычку или <code>&lt;svg/onload=alert(1)&gt;&lt;svg&gt;</code> в надежде на лучшее.</p>
+<p>Выплатами заманивать не стану, они очень разные в российском сегменте. Но если повезло, то за один баг вы можете получить несколько своих месячных зарплат ;)</p>
+<blockquote>
+<p>Чтобы стать багхантером, достаточно уметь запускать пару утилит и тыкать кавычки во все инпуты. Чтобы быть хорошим багхантером, нужно понимать принципы работы приложений, понимать стек технологий, как они взаимодействуют, понимать работу сетей, протоколов, DNS и т.д. Без этих знаний багхантер будет искать только поверхностные  проблемы и не сможет понять критичность некоторых своих находок, а значит не сможет увеличить импакт проблемы и получить более высокое вознаграждение. Ведь большинство уязвимостей - это особенности и недостатки языков программирования, фреймворков и библиотек. Опыт разработки как раз дает такие знания, что несомненно послужит важным подспорьем для работы в Bug bounty. Если идти в обратном направлении, когда человек приходит в BB без этих знаний, я почти уверен, что большинство баг хантеров со временем, так или иначе, изучают все вышеописанное, потому что это знания, без которых не обойтись в их специальности.</p>
+</blockquote>
+<h1 id="смысл-4-побег-от-рутины-">Смысл №4: побег от рутины 🥳</h1>
+<p>Безопасность это настолько отличная от разработки область знаний, что некоторые сумасшедшие вроде меня могут воспринимать ее как неплохое хобби =) Это совершенно другое сообщество и другая атмосфера на коференциях. Если не верите, то посетите как-нибудь Positive Hack Days, Offzone или Zero Nights. А потом сравните это с типичной конференцией для разработчиков (тактично умолчу про названия :D). В большинстве случаев, доклады указанных выше конферецний смотрятся потом в записи. Почему? Да потому что есть огромное количество крутых активностей и потребности сидеть на стуле в зале нет никакой. Открывали когда-нибудь замок отмычкой на конфе для разработчиков? А наручники? Или может паяли дополнительные модули для бейджика, который представляет собой плату на контероллере STM32? То-то же!</p>
+<p>А может вам нравится разрабатывать инструменты для автоматизации своей работы, но вам разрешают писать только CI/CD пайплайны? =) Тогда вам точно сюда. Хороших, качественных инструментов написанных людьми знакомыми с архитектурой и хорошими практиками кодирования, много не бывает.</p>
+<blockquote>
+<p><strong>В информационной безопасности более крутое сообщество.</strong></p>
+<p>Это конечно ИМХО, и многое зависит от обстоятельств, но как будто бы в среднем в ИБ с этим лучше чем в среднем в разработке. Здесь по прежнему всё ещё важно личное мастерство, как в разработке 10 лет назад. Нужны широкие базовые знания, технический кругозор. Случайных людей с улицы сюда не заносит и тут каждый коллега - очень интересный, увлечённый, штучный, специалист, зачастую с уникальными знаниями и опытом, которые он может привнести в свою команду. Людей меньше, все друг друга знают через максимум одно-два рукопожатия. Плюс есть сообщества по интересам, типа чатика андроид гардс у мобильщиков, всякие форумы вроде кодебай для вебщиков. Люди там часто знакомятся и что-то спрашивают, делают вместе, общаются, а потом выясняется что ты собеседуешься у того с кем уже немного заочно знаком. ИБ - это когда ты устраиваешься на работу, и видишь в рабочих чатиках знакомые имена и никнеймы</p>
+</blockquote>
+<h1 id="с-чего-начать-">С чего начать? 🚀</h1>
+<p>Самый простой способ старта в offsec - начать с той же области знаний, в которой вы занимаетесь разработкой. Пишете фронт на JS - ваши первые найденные баги будут XSS, CSRF, CORS misconfig, CSWSH. Перкладываете json-ы из базы и обратно - SQL injection, SSRF, XXE это то, что вам будет очень понятно почти сразу. Ну а мобильным разработчикам придется посмотреть на экспортированные компоненты и понять какую опасность представляют из себя deeplink-ки без должной обработки.</p>
+<p>Короч суть в том, чтобы начать искать уязвимости в привычной для себя среде и не прыгать выше головы. По мере появления опыта можно смотреть соседние области знаний и находить уязвимости уже на границах смежных областей. Например использовать серверные уязвимости, чтобы проэксплуатировать что-то в мобильном приложении.</p>
+<p>Остается главный вопрос: а где тренироваться то? И у меня есть на него хороший ответ в виде пары ресурсов, которые помогут сделать первые шаги:</p>
+<ol>
+<li><a href="https://portswigger.net/web-security/learning-path">PortSwigger Academy</a> - замечательный ресурс для того чтобы быстро и безболезненно въехать в web-безопасность. Есть описания уязвимостей, примеры эксплуатации и лабораторные работы разного уровня сложности.</li>
+<li><a href="https://app.hackthebox.com/">Hack The Box</a> - тут уклон больше в сервера и в целом в то, что принято называть &ldquo;пентест&rdquo;. Задания также разного уровня сложности, и чаще всего направлены на реализацию цепочки эксплуатации от получения начального доступа до выполнения кода на удаленной системе. Очень качественные разборы этих заданий можно найти в журнале &ldquo;Хакер&rdquo; у <a href="https://xakep.ru/author/ralfhacker/">RalfHacker</a>.</li>
+</ol>
+<p>Проходить какие-то курсы я бы не рекомендовал. Имея багаж знаний разработчика гораздо проще брать конкретные темы и раскапывать их до требуемого уровня, чем сидеть и слушать очередного лектора вливающего кучу &ldquo;обязательных&rdquo; знаний в вашу и без того загруженную голову. Поэтому действуем как обычно в разработке: вижу неведомую херню - гуглю что это и пытаюсь понять. Никакой магии.</p>
+<p>А вот дальше можно начать заниматься гораздо более сумрачными вещами вроде бинарного реверса и ковыряния железа. В этих областях тоже очень много интересных и сложных задач, которые способны заставить вас сидеть до 5 утра вглядываясь в столбики hex-чисел в попытках понять что это вообще такое =) Хотя, если душа просит хардкора и в крови есть достаточное количество мидихлорианов, то можно начать путь в инфобез и с этих областей.</p>
+<h1 id="но-есть-один-нюанс-">Но есть один нюанс&hellip; 😵‍💫</h1>
+<p>Куда же без нюансов. Основная проблема разработчиков приходящих в безопасность состоит в том, что они слишком сильно уверены, что авторы очередного творения не могли допустить таких глупых ошибок. Ну типа &ldquo;я же так не делаю&rdquo; или &ldquo;да ну, так же никто не пишет!&rdquo;. Такой образ мышления отстреливает сразу кучу потенциальных векторов атаки и может привести к тому, что баги вообще не будут находиться. С этим конечно же надо планомерно бороться и качать критическое восприятие всего, что попадается на глаза. Увидели, что поле прогоняется через regex для санитизации? Ок, разработчик подумал про безопасность. Но так ли он хорошо умеет в regex? Могут ли тут быть кейсы, которые он не предусмотрел? Встретили двухфакторную аутентификацию? Ок, опять разработчик подумал про безопасность. А есть ли рейт-лимиты? А можно ли их обойти если поставить заголовок <code>X-Forwarded-For: 127.0.0.1</code>? Ну и так далее. Все подвергаем сомнению. Если вы так никогда не писали и вообще кругом молодец, то это не значит, что очередной бедолага из недр очередного кровавого энтерпрайза не написал какую-нибудь херню.</p>
+<h1 id="послесловие">Послесловие</h1>
+<p>Всем этим великолепием конечно можно заниматься в одиночку, но гораздо веселее делать это в команде единомышленников. Да и развитие так пойдет быстрее. Где искать единомышленников я уже написал - конференции, митапы и прочие подобные ивенты. Также можно поиграть в <a href="https://ctfnews.ru/what-is-ctf/">CTF</a>, а то и вовсе сходить в подвал к безопасникам в своей конторе, принести им чаю (или водки&hellip;) и поговорить за жизнь. Они совсем не злые, и точно оценят ваше желание получше разобраться в вопросах инфобеза. А может быть нарекут вас <a href="https://habr.com/ru/companies/southbridge/articles/723944/">security champion</a>-ом, и кто знает куда вас в итоге приведет эта дорога&hellip;</p>
+<p>Всем безопасной разработки и профессионального роста!</p>
+          
+          
+
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fnot-only-programmers-way%2f&amp;text=%d0%9f%d1%83%d1%82%d1%8c%20%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%81%d1%82%d0%b0%3a%20%d0%b0%d0%bb%d1%8c%d1%82%d0%b5%d1%80%d0%bd%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b9%20%d1%81%d1%86%d0%b5%d0%bd%d0%b0%d1%80%d0%b8%d0%b9&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fnot-only-programmers-way%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fnot-only-programmers-way%2f&amp;title=%d0%9f%d1%83%d1%82%d1%8c%20%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%81%d1%82%d0%b0%3a%20%d0%b0%d0%bb%d1%8c%d1%82%d0%b5%d1%80%d0%bd%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b9%20%d1%81%d1%86%d0%b5%d0%bd%d0%b0%d1%80%d0%b8%d0%b9" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fnot-only-programmers-way%2f&amp;title=%d0%9f%d1%83%d1%82%d1%8c%20%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%81%d1%82%d0%b0%3a%20%d0%b0%d0%bb%d1%8c%d1%82%d0%b5%d1%80%d0%bd%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b9%20%d1%81%d1%86%d0%b5%d0%bd%d0%b0%d1%80%d0%b8%d0%b9" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fnot-only-programmers-way%2f&amp;title=%d0%9f%d1%83%d1%82%d1%8c%20%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%81%d1%82%d0%b0%3a%20%d0%b0%d0%bb%d1%8c%d1%82%d0%b5%d1%80%d0%bd%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b9%20%d1%81%d1%86%d0%b5%d0%bd%d0%b0%d1%80%d0%b8%d0%b9" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fnot-only-programmers-way%2f&amp;description=%d0%9f%d1%83%d1%82%d1%8c%20%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%81%d1%82%d0%b0%3a%20%d0%b0%d0%bb%d1%8c%d1%82%d0%b5%d1%80%d0%bd%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b9%20%d1%81%d1%86%d0%b5%d0%bd%d0%b0%d1%80%d0%b8%d0%b9" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fnot-only-programmers-way%2f&amp;subject=%d0%9f%d1%83%d1%82%d1%8c%20%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%81%d1%82%d0%b0%3a%20%d0%b0%d0%bb%d1%8c%d1%82%d0%b5%d1%80%d0%bd%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b9%20%d1%81%d1%86%d0%b5%d0%bd%d0%b0%d1%80%d0%b8%d0%b9" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/ru/posts/hard-times/" class="see-also-item">
+                  <span class="see-also-item-title">Школа выживания в природных условиях</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/masters-of-doom/" class="see-also-item">
+                  <span class="see-also-item-title">Повелители DOOM</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/programmers-way/" class="see-also-item">
+                  <span class="see-also-item-title">Путь программиста</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/choose-hardware-configuration/" class="see-also-item">
+                  <span class="see-also-item-title">Как выбрать сервер для web приложения</span>
+                  
+                </a>
+              
+            </div>
+          
+        
+      </article>
+
+      
+        
+          <a href="http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/" class="nav-side-arrow nav-side-prev" title="Эволюция уязвимостей в приложениях для Android" aria-label="Предыдущий: Эволюция уязвимостей в приложениях для Android">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/" class="nav-side-arrow nav-side-next" title="OWASP Mobile Top Ten 2023" aria-label="Следующий: OWASP Mobile Top Ten 2023">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/" data-bs-toggle="tooltip" data-bs-placement="top" title="Эволюция уязвимостей в приложениях для Android"><i class="fas fa-chevron-left"></i> Предыдущий</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next">
+              <a href="http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/" data-bs-toggle="tooltip" data-bs-placement="top" title="OWASP Mobile Top Ten 2023">Следующий <i class="fas fa-chevron-right"></i></a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+      
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/ru/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

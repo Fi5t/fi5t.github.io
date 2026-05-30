@@ -1,0 +1,917 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Святая корова SSL Pinning-а</title>
+
+  <meta name="description" content="Еще раз про MITM в Android">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/sslpinning-holy-cow/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "http://localhost:1313/ru/posts/sslpinning-holy-cow/#breadcrumb"
+  },
+  "name": "Святая корова SSL Pinning-а",
+  "url": "http://localhost:1313/ru/posts/sslpinning-holy-cow/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/sslpinning-holy-cow/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/sslpinning-holy-cow/",
+      "name": "Святая корова SSL Pinning-а",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/sslpinning-holy-cow/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "http://localhost:1313/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "http://localhost:1313/"
+  },
+  "dateCreated": "2024-01-31T00:00:00+00:00",
+  "dateModified": "2024-01-31T00:00:00+00:00",
+  "datePublished": "2024-01-31T00:00:00+00:00",
+  "description": "Долгое время я советовал всем разработчикам включать SSL Pinning в своих приложениях, чтобы защитить пользователей от MITM атак. И многие до сих пор делают это по инерции, даже не задумываясь о том так ли это необходимо, и от чего это вообще защищает. Пришло время разобраться и расставить все точки в вопросе про необходимость реализации этого подхода в ваших приложениях.\n– Стой и не шевелись! Я тебя породил, я тебя и убью!\n",
+  "headline": "Святая корова SSL Pinning-а",
+  "image": "http://localhost:1313/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "http://localhost:1313/ru/posts/sslpinning-holy-cow/"
+  },
+  "keywords": [
+    "android",
+    "mitm"
+  ],
+  "mainEntityOfPage": {
+    "@id": "http://localhost:1313/ru/posts/sslpinning-holy-cow/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "http://localhost:1313/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT7M",
+  "wordCount": 1341
+}
+</script>
+
+
+<meta property="og:url" content="http://localhost:1313/ru/posts/sslpinning-holy-cow/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Святая корова SSL Pinning-а">
+	<meta property="og:description" content="Долгое время я советовал всем разработчикам включать SSL Pinning в своих приложениях, чтобы защитить пользователей от MITM атак. И многие до сих пор делают это по инерции, даже не задумываясь о том так ли это необходимо, и от чего это вообще защищает. Пришло время разобраться и расставить все точки в вопросе про необходимость реализации этого подхода в ваших приложениях.
+– Стой и не шевелись! Я тебя породил, я тебя и убью!">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-01-31T00:00:00+00:00">
+		<meta property="article:modified_time" content="2024-01-31T00:00:00+00:00">
+		<meta property="article:tag" content="Android">
+		<meta property="article:tag" content="Mitm">
+
+<link rel="canonical" href="http://localhost:1313/ru/posts/sslpinning-holy-cow/" />
+  <meta name="twitter:title" content="Святая корова SSL Pinning-а" />
+  <meta name="twitter:description" content="Еще раз про MITM в Android">
+  <meta name="twitter:image" content="http://localhost:1313/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="http://localhost:1313/ru/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+        <span class="fas fa-list"></span>
+      </button>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/ru/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="http://localhost:1313/ru/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Святая корова SSL Pinning-а</h1>
+              
+              
+              
+              
+
+  
+    <h2 class="posts-subheading">Еще раз про MITM в Android</h2>
+  
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано января 31, 2024
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;7&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1341&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p>Долгое время я советовал всем разработчикам включать <a href="https://owasp.org/www-community/controls/Certificate_and_Public_Key_Pinning">SSL Pinning</a> в своих приложениях, чтобы защитить пользователей от MITM атак. И многие до сих пор делают это по инерции, даже не задумываясь о том так ли это необходимо, и от чего это вообще защищает. Пришло время разобраться и расставить все точки в вопросе про необходимость реализации этого подхода в ваших приложениях.</p>
+<blockquote>
+<p>– Стой и не шевелись! Я тебя породил, я тебя и убью!</p>
+</blockquote>
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/kdpv.png" alt="/img/sslpinning-holy-cow/kdpv.png"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/kdpv.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>&ldquo;Что, пиннинг больше не нужен? Что случилось то?!&rdquo;. Случился Android 7, в котором <a href="https://developer.android.com/about/versions/nougat/android-7.0#default_trusted_ca">поменялась</a> политика установки сертификатов.</p>
+<blockquote>
+<p>By default, apps that target Android 7.0 only trust system-provided certificates and no longer trust user-added Certificate Authorities (CA). Apps targeting Android 7.0 (API level 24) that wish to trust user-added CAs should use the Network security configuration to specify how user CAs should be trusted.</p>
+</blockquote>
+<p>Т.е. теперь, если приложение имеет <code>targetSdk</code> равным  <code>24</code> или выше, то оно по умолчанию не будет доверять никаким сертификатам кроме системных. Что в общем-то умножает на ноль всю дивную схему с обманом пользователя и попыткой подкинуть ему свой серт в публичном Wi-Fi чтобы перехватить трафик. Казалось бы, на этом можно и закончить. Ставь <code>targetSdk=24</code> и живи в безопасности. Но мне, как исследователю безопасности, было интересно убедиться, что все работает именно так как заявлено. А еще поискать сценарии в которых все идет не так как ожидалось. <strong>Спойлер:</strong> такие сценарии конечно же есть.</p>
+<h1 id="подготовка-лаборатории">Подготовка лаборатории</h1>
+<p>Чтобы тесты были честными, я взял самый всратый девайс, который нашел у себя: <strong>INOI 2 Lite 2021</strong>. Поскольку он никогда не рутовался (а значит имеет заблокированный загрузчик), не обновлялся, и даже не вводился в режим разработчика (!), то оказался идеальным кандидатом для тестов. А еще я сбросил его к заводским настройкам. Уж если на этой гадости удаться защитить пользователя, то на всем остальном и подавно. На самом аппарате установлен <strong>Android 10 Go (INOI_2_Lite_2021_v5.0_03052021)</strong>, а значит он должен успешно сопротивляться MITM-у, если Google нам не наврал.</p>
+<p>Приложение для тестов я буду использовать самописное чтобы не усложнять себе жизнь и контролировать все нужные мне аспекты тестирования. Приложение представляет из себя одну activity с кнопкой и, в зависимости от сценария, компонентом <code>TextView</code> или <code>WebView</code>.</p>
+<p>В качестве прокси будет выступать BurpSuite, потому что у меня бесконечная оперативная память и я могу его кормить сколько угодно 🙃</p>
+<h1 id="самый-базовый-тест">Самый базовый тест</h1>
+<p>Для начала я настроил прокси в настройках сети и попробовал зайти на <code>https://google.com</code> через обычный Chrome:</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/cert-err.png" alt="/img/sslpinning-holy-cow/cert-err.png"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/cert-err.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Ну уже неплохо, базовая защита от MITM у нас тут есть. Далее ставлю сертификат burp-а через браузер и пробую зайти на сайт еще раз и ввести какую-нибудь секретную информацию в поле запроса:</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/chrome-traffic.png" alt="/img/sslpinning-holy-cow/chrome-traffic.png"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/chrome-traffic.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Ага, тут то защита и рухнула. Никогда не ставьте левые сертификаты себе на устройство, а то может быть вот так 😉</p>
+<h1 id="тесты-с-собственным-приложением">Тесты с собственным приложением</h1>
+<h2 id="конфигурация-по-умолчанию">Конфигурация по умолчанию</h2>
+<p>В первом варианте я буду полностью полагаться на настройки системы по умолчанию и не буду ничего конфигурировать. Посмотрим что из этого выйдет. Сертификат естественно остается на девайсе, а прокси включенным.</p>
+<p>Код манифеста:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="cp">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34;?&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;manifest</span> <span class="na">xmlns:android=</span><span class="s">&#34;http://schemas.android.com/apk/res/android&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="na">xmlns:tools=</span><span class="s">&#34;http://schemas.android.com/tools&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;uses-permission</span> <span class="na">android:name=</span><span class="s">&#34;android.permission.INTERNET&#34;</span><span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;application</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:allowBackup=</span><span class="s">&#34;true&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:dataExtractionRules=</span><span class="s">&#34;@xml/data_extraction_rules&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:fullBackupContent=</span><span class="s">&#34;@xml/backup_rules&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:icon=</span><span class="s">&#34;@mipmap/ic_launcher&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:label=</span><span class="s">&#34;@string/app_name&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:roundIcon=</span><span class="s">&#34;@mipmap/ic_launcher_round&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:supportsRtl=</span><span class="s">&#34;true&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:theme=</span><span class="s">&#34;@style/Theme.SSLPinningMustDie&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">tools:targetApi=</span><span class="s">&#34;31&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;activity</span>
+</span></span><span class="line"><span class="cl">            <span class="na">android:name=</span><span class="s">&#34;.MainActivity&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="na">android:exported=</span><span class="s">&#34;true&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;intent-filter&gt;</span>
+</span></span><span class="line"><span class="cl">                <span class="nt">&lt;action</span> <span class="na">android:name=</span><span class="s">&#34;android.intent.action.MAIN&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">                <span class="nt">&lt;category</span> <span class="na">android:name=</span><span class="s">&#34;android.intent.category.LAUNCHER&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;/intent-filter&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/activity&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/application&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/manifest&gt;</span>
+</span></span></code></pre></div><p>Код <code>MainActivity</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">MainActivity</span> <span class="p">:</span> <span class="n">AppCompatActivity</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">val</span> <span class="py">client</span> <span class="p">=</span> <span class="n">OkHttpClient</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">val</span> <span class="py">request</span> <span class="p">=</span> <span class="nc">Request</span><span class="p">.</span><span class="n">Builder</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="n">url</span><span class="p">(</span><span class="s2">&#34;https://jsonplaceholder.typicode.com/users&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="n">build</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">override</span> <span class="k">fun</span> <span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">?)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">super</span><span class="p">.</span><span class="n">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">setContentView</span><span class="p">(</span><span class="nc">R</span><span class="p">.</span><span class="n">layout</span><span class="p">.</span><span class="n">activity_main</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="k">val</span> <span class="py">responseView</span> <span class="p">=</span> <span class="n">findViewById</span><span class="p">&lt;</span><span class="n">TextView</span><span class="p">&gt;(</span><span class="nc">R</span><span class="p">.</span><span class="n">id</span><span class="p">.</span><span class="n">response_text_view</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">movementMethod</span> <span class="p">=</span> <span class="n">ScrollingMovementMethod</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">findViewById</span><span class="p">&lt;</span><span class="n">Button</span><span class="p">&gt;(</span><span class="nc">R</span><span class="p">.</span><span class="n">id</span><span class="p">.</span><span class="n">request_button</span><span class="p">).</span><span class="n">setOnClickListener</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">lifecycleScope</span><span class="p">.</span><span class="n">launch</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">val</span> <span class="py">response</span> <span class="p">=</span> <span class="n">withContext</span><span class="p">(</span><span class="nc">Dispatchers</span><span class="p">.</span><span class="n">IO</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">client</span><span class="p">.</span><span class="n">newCall</span><span class="p">(</span><span class="n">request</span><span class="p">).</span><span class="n">execute</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">responseView</span><span class="p">.</span><span class="n">text</span> <span class="p">=</span> <span class="n">response</span><span class="p">.</span><span class="n">body</span><span class="o">?.</span><span class="n">string</span><span class="p">()</span> <span class="o">?:</span> <span class="s2">&#34;No reponse&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="n">e</span><span class="p">:</span> <span class="n">Exception</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">responseView</span><span class="p">.</span><span class="n">text</span> <span class="p">=</span> <span class="n">e</span><span class="p">.</span><span class="n">stackTraceToString</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Ошибка <code>SSLHandshakeException</code> показывает, что защита устояла. Трафика в burp-е естественно при этом не видно. Уже неплохо. И пиннинг не пригодился ;)</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/handshake-err.png" alt="/img/sslpinning-holy-cow/handshake-err.png"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/handshake-err.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<h2 id="включаем-доверие-пользовательским-сертификатам">Включаем доверие пользовательским сертификатам</h2>
+<p>Для этого понадобится добавить в приложение <a href="https://developer.android.com/training/articles/security-config">network security configuration файл</a> следующего содержания:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;network-security-config&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;base-config</span> <span class="na">cleartextTrafficPermitted=</span><span class="s">&#34;true&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;certificates</span> <span class="na">src=</span><span class="s">&#34;system&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;certificates</span> <span class="na">src=</span><span class="s">&#34;user&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/base-config&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/network-security-config&gt;</span>
+</span></span></code></pre></div><p>Студия при этом ругнется на небезопасность такой конфигурации:</p>
+<blockquote>
+<p>The Network Security Configuration allows the use of user certificates in the release version of your app</p>
+</blockquote>
+<p>А значит надо быть очень невнимательным разработчиком, чтобы это проигнорировать. И я буду моделировать именно такого разработчика. Собираю, устанавливаю, запускаю:</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/traffic-intercepted.png" alt="/img/sslpinning-holy-cow/traffic-intercepted.png"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/traffic-intercepted.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/user-certs-traffic.png" alt="/img/sslpinning-holy-cow/user-certs-traffic.png"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/user-certs-traffic.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Никаких сюрпризов. Что было настроено, то и было получено. И тут стоит сделать небольшое лирическое отступление. Кажется, что сделать такую тупость в реальной жизни невозможно. Но все, как обычно, несколько сложнее. NSC конфиг предполагает не только базовые значения, там есть и <a href="https://developer.android.com/privacy-and-security/security-config#FileFormat">другие секции</a>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="cp">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34;?&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;network-security-config&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;base-config&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;certificates</span> <span class="na">src=</span><span class="s">&#34;...&#34;</span><span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">            ...
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/base-config&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;domain-config&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;domain&gt;</span>android.com<span class="nt">&lt;/domain&gt;</span>
+</span></span><span class="line"><span class="cl">        ...
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;certificates</span> <span class="na">src=</span><span class="s">&#34;...&#34;</span><span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">            ...
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;pin-set&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;pin</span> <span class="na">digest=</span><span class="s">&#34;...&#34;</span><span class="nt">&gt;</span>...<span class="nt">&lt;/pin&gt;</span>
+</span></span><span class="line"><span class="cl">            ...
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/pin-set&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/domain-config&gt;</span>
+</span></span><span class="line"><span class="cl">    ...
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;debug-overrides&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;certificates</span> <span class="na">src=</span><span class="s">&#34;...&#34;</span><span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">            ...
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/debug-overrides&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/network-security-config&gt;</span>
+</span></span></code></pre></div><p>И в каждой из них можно счастливо накосячить с <code>&lt;trust-anchors&gt;</code>. Добавляем сюда разные build variants и получаем довольно неприятную комбинаторику, которая когда-нибудь может и стрельнуть. Поэтому будьте бдительны!</p>
+<h2 id="оставляем-доверие-только-системным-сертификатам">Оставляем доверие только системным сертификатам</h2>
+<p>Удаление пагубной строчки <code>&lt;certificates src=&quot;user&quot; /&gt;</code> опять вызывает ошибку хендшейка, и делает MITM атаку невозможной. А значит таким базовым конфигом можно вполне себе пользоваться:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;network-security-config&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;base-config</span> <span class="na">cleartextTrafficPermitted=</span><span class="s">&#34;true&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&lt;certificates</span> <span class="na">src=</span><span class="s">&#34;system&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&lt;/trust-anchors&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/base-config&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/network-security-config&gt;</span>
+</span></span></code></pre></div><h2 id="а-что-там-с-webview">А что там с WebView?</h2>
+<p>Действительно, а что если разработчики не успели запилить важную фичу нативно, и пришлось схитрить и затянуть ее в приложение через WebView? Как будет работать доверие сертификатам в этом случае?</p>
+<p>Хотя WebView и является <a href="https://play.google.com/store/apps/details?id=com.google.android.webview">отдельным компонентом</a>, оно все равно следует настройкам указанным в network security config. Для верификации этого поведения, я написал следующий код:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;WebView</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:id=</span><span class="s">&#34;@+id/response_web_view&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:layout_width=</span><span class="s">&#34;0dp&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:layout_height=</span><span class="s">&#34;0dp&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:layout_marginStart=</span><span class="s">&#34;8dp&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:layout_marginTop=</span><span class="s">&#34;8dp&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:layout_marginEnd=</span><span class="s">&#34;8dp&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:layout_marginBottom=</span><span class="s">&#34;8dp&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">app:layout_constraintBottom_toBottomOf=</span><span class="s">&#34;parent&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">app:layout_constraintEnd_toEndOf=</span><span class="s">&#34;parent&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">app:layout_constraintHorizontal_bias=</span><span class="s">&#34;1.0&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">app:layout_constraintStart_toStartOf=</span><span class="s">&#34;parent&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">app:layout_constraintTop_toBottomOf=</span><span class="s">&#34;@+id/request_button&#34;</span> <span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">...
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">val</span> <span class="py">responseWebView</span> <span class="p">=</span> <span class="n">findViewById</span><span class="p">&lt;</span><span class="n">WebView</span><span class="p">&gt;(</span><span class="nc">R</span><span class="p">.</span><span class="n">id</span><span class="p">.</span><span class="n">response_web_view</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">findViewById</span><span class="p">&lt;</span><span class="n">Button</span><span class="p">&gt;(</span><span class="nc">R</span><span class="p">.</span><span class="n">id</span><span class="p">.</span><span class="n">request_button</span><span class="p">).</span><span class="n">setOnClickListener</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">responseWebView</span><span class="p">.</span><span class="n">loadUrl</span><span class="p">(</span><span class="s2">&#34;https://jsonplaceholder.typicode.com/posts&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>При включенном доверии пользовательским сертификатам, трафик успешно поймался в bupr-е, а WebView отобразила содержимое ответа:</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/traffic-intercepted-wv.png" alt="/img/sslpinning-holy-cow/traffic-intercepted-wv.png"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/traffic-intercepted-wv.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Отключение этого доверия, ожидаемо приводит к пустой WebView и отсутствию трафика в прокси. И это отличная новость, потому что единый источник конфигурации разных компонентов сильно снижает шанс где-то ошибиться.</p>
+<h2 id="а-потом-пришли-chrome-custom-tabs">А потом пришли Chrome Custom Tabs</h2>
+<p>Еще одна <a href="https://developer.chrome.com/docs/android/custom-tabs/">благодатная технология</a> от Google, которая позволяет использовать всю мощь Chrome-а в контексте приложения. Т.е разработчик получает все плюсы и минусы Chrome-а попутно избавляясь от необходимости что-то верстать и настраивать, как в случае с WebView.</p>
+<p>Внимательный читатель уже догадался в чем тут подвох. Для менее внимательных я напомню самый первый тест, где после установки сертификата в <strong>недоверенное пользовательское хранилище</strong> Хром радостно показал весь трафик. Собственно CCT работают точно также. При этом проблема, в некоторых случаях, даже глубже. Потому что разрабочтик может написать <a href="https://developer.chrome.com/docs/android/custom-tabs/howto-custom-tab-request-headers">вот такой код</a>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">val</span> <span class="py">url</span> <span class="p">=</span> <span class="s2">&#34;https://jsonplaceholder.typicode.com/albums&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">val</span> <span class="py">customHeaders</span> <span class="p">=</span> <span class="n">Bundle</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">putString</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;Authorization&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJodHRwczovL3QubWUvYW5kcm9pZF9ndWFyZHNfdG9kYXkiLCJuYW1lIjoiT2cgZHUgZXIgbnlzZ2plcnJpZyA7KSJ9.R4xFhVuxUk3SZdriG7SM6wpsvGmAIXOP63j5QVZOs94&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">val</span> <span class="py">intent</span> <span class="p">=</span> <span class="nc">CustomTabsIntent</span><span class="p">.</span><span class="n">Builder</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="n">build</span><span class="p">().</span><span class="n">apply</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">intent</span><span class="p">.</span><span class="n">putExtra</span><span class="p">(</span><span class="nc">Browser</span><span class="p">.</span><span class="n">EXTRA_HEADERS</span><span class="p">,</span> <span class="n">customHeaders</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">intent</span><span class="p">.</span><span class="n">launchUrl</span><span class="p">(</span><span class="k">this</span><span class="nd">@MainActivity</span><span class="p">,</span> <span class="nc">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="n">url</span><span class="p">))</span>
+</span></span></code></pre></div><p>И будет вполне прав в своих желаниях, потому что ему нужно обеспечить пресловутый &ldquo;бесшовный пользовательский опыт&rdquo;, и перекидывание в вебчик не должно мешать пользователю потреблять контент. Финал немного предсказуем:</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/sslpinning-holy-cow/account-takeover.jpg" alt="/img/sslpinning-holy-cow/account-takeover.jpg"/>
+    </div>
+    <a href="/img/sslpinning-holy-cow/account-takeover.jpg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Трафик перехвачен, а аккаунт пользователя уходит <del>в зрительный зал</del> злоумышленнику.</p>
+<h1 id="итоги">Итоги</h1>
+<p>Отключение доверия пользовательским сертификатам в новых версиях Android действительно отстрелило некоторые сценарии, в которых требовалось закрепление сертификата. При этом, все еще остаются мисконфиги приложения и технологии, используя которые нужно думать о дополнительных мерах защиты.</p>
+<p>Фактически, реализуя сегодня пиннинг во всех приложениях подряд, вы получаете только головную боль и никакого профита. Реверсер все равно установит сертификат в доверенное хранилище, а базовую реализацию пиннинга открутит скриптом или руками. Поэтому нужно пару-тройку раз подумать, прежде чем затягивать эту технологию в свое приложение и взвесить все &ldquo;за&rdquo; и &ldquo;против&rdquo;. Если у вас дярывое API с &ldquo;секретными&rdquo; ручками или параметрами <code>dev=1</code>, то вам не поможет никакой пиннинг. Тут, как и в криптографии, отлично работает <a href="https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF_%D0%9A%D0%B5%D1%80%D0%BA%D0%B3%D0%BE%D1%84%D1%84%D1%81%D0%B0">Принцип Керкгоффса</a> - злоумышленник может знать все методы вашего API, но без знания конкретных параметров вроде ключа для подписи JWT токена он ничего не сможет с ним сделать. Однако, все это справедливо только если <code>targetSdk</code> вашего приложения равно <code>24</code> или выше. В противном случае, люди на старых устройствах будут подвержены MITM атакам.</p>
+<p>Так что, пиннинг совсем можно хоронить? Мой ответ: <strong>нет</strong>. Видя сколько проблем у людей вызывают кастомные, хорошо реализованные подходы к этой технологии, я могу сказать, что делать его нужно. Но только если вы собираетесь воевать с реверсерами-ботоводами. Тут можно применять все мыслимые и немыслимые способы, они правда работают и отпугивают большинство среднестатистических специалистов (не говоря уже о неспециалистах). Что конечно же не должно отменять применение принципов эшелонированной обороны во всех частях системы, а не только в мобильных приложениях.</p>
+          
+          
+
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            <a href="http://localhost:1313/ru/tags/android/">android</a>&nbsp;<a href="http://localhost:1313/ru/tags/mitm/">mitm</a>&nbsp;
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fsslpinning-holy-cow%2f&amp;text=%d0%a1%d0%b2%d1%8f%d1%82%d0%b0%d1%8f%20%d0%ba%d0%be%d1%80%d0%be%d0%b2%d0%b0%20SSL%20Pinning-%d0%b0&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fsslpinning-holy-cow%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fsslpinning-holy-cow%2f&amp;title=%d0%a1%d0%b2%d1%8f%d1%82%d0%b0%d1%8f%20%d0%ba%d0%be%d1%80%d0%be%d0%b2%d0%b0%20SSL%20Pinning-%d0%b0" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fsslpinning-holy-cow%2f&amp;title=%d0%a1%d0%b2%d1%8f%d1%82%d0%b0%d1%8f%20%d0%ba%d0%be%d1%80%d0%be%d0%b2%d0%b0%20SSL%20Pinning-%d0%b0" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fsslpinning-holy-cow%2f&amp;title=%d0%a1%d0%b2%d1%8f%d1%82%d0%b0%d1%8f%20%d0%ba%d0%be%d1%80%d0%be%d0%b2%d0%b0%20SSL%20Pinning-%d0%b0" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fsslpinning-holy-cow%2f&amp;description=%d0%a1%d0%b2%d1%8f%d1%82%d0%b0%d1%8f%20%d0%ba%d0%be%d1%80%d0%be%d0%b2%d0%b0%20SSL%20Pinning-%d0%b0" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fsslpinning-holy-cow%2f&amp;subject=%d0%a1%d0%b2%d1%8f%d1%82%d0%b0%d1%8f%20%d0%ba%d0%be%d1%80%d0%be%d0%b2%d0%b0%20SSL%20Pinning-%d0%b0" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/ru/posts/frida17-migration/" class="see-also-item">
+                  <span class="see-also-item-title">Миграция на Frida 17</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/pin-code-authentication-rfc/" class="see-also-item">
+                  <span class="see-also-item-title">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/jetpack-compose-navigation-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Android Jetpack Navigation: Go Even Deeper</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/three-random-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Три случайных уязвимости</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+            </div>
+          
+        
+      </article>
+
+      
+        
+          <a href="http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/" class="nav-side-arrow nav-side-prev" title="Как вкатиться в безопасность android приложений в 2024" aria-label="Предыдущий: Как вкатиться в безопасность android приложений в 2024">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="http://localhost:1313/ru/posts/cve-2023-40121/" class="nav-side-arrow nav-side-next" title="CVE-2023-40121" aria-label="Следующий: CVE-2023-40121">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/" data-bs-toggle="tooltip" data-bs-placement="top" title="Как вкатиться в безопасность android приложений в 2024"><i class="fas fa-chevron-left"></i> Предыдущий</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next">
+              <a href="http://localhost:1313/ru/posts/cve-2023-40121/" data-bs-toggle="tooltip" data-bs-placement="top" title="CVE-2023-40121">Следующий <i class="fas fa-chevron-right"></i></a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
+  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
+    </div>
+    <nav class="toc-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#конфигурация-по-умолчанию">Конфигурация по умолчанию</a></li>
+    <li><a href="#включаем-доверие-пользовательским-сертификатам">Включаем доверие пользовательским сертификатам</a></li>
+    <li><a href="#оставляем-доверие-только-системным-сертификатам">Оставляем доверие только системным сертификатам</a></li>
+    <li><a href="#а-что-там-с-webview">А что там с WebView?</a></li>
+    <li><a href="#а-потом-пришли-chrome-custom-tabs">А потом пришли Chrome Custom Tabs</a></li>
+  </ul>
+</nav></nav>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/ru/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Backend on (не)Уникальный опыт</title>
+		<link>http://localhost:1313/ru/tags/backend/</link>
+		<description>Recent content in Backend on (не)Уникальный опыт</description>
+		<generator>Hugo</generator>
+		<language>ru-ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 24 Nov 2024 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/ru/tags/backend/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Отлучаем сервисы от 443-го порта</title>
+				<link>http://localhost:1313/ru/posts/haproxyfying-them-all/</link>
+				<pubDate>Sun, 24 Nov 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/haproxyfying-them-all/</guid>
+				<description>&lt;p&gt;Все любят 443-й порт. А некоторые еще и 80-й. Короче таких любителей много, а порт один и повесить все сервисы на один порт невозможно. Ну вообще возможно все. Если захотеть. И использовать правильные инструменты.&lt;/p&gt;&#xA;&lt;p&gt;Есть у меня Raspberry Pi на котором крутились разные сервисы и до поры не мешали друг-другу. 80-й и 443-й порты занимал &lt;a href=&#34;https://github.com/zoffline/zwift-offline/&#34;&gt;zwift-offline&lt;/a&gt;. Я понимаю по какой причине они захардкодили эти порты, но не понимаю почему они не оставили возможности их изменения для работы через прокси. Но мы это починим и довольно скоро. Так вот, жил у меня весь этот зоопарк пока не появилась необходимость поднять еще один подобный сервис, который тоже хочет 443-й порт, да еще и со своим сертификатом. Ну в общем требования такие же как у &lt;code&gt;zwift-offline&lt;/code&gt;. Осталось придумать как все это засунуть в бедную Raspberry Pi и заставить работать.&lt;/p&gt;&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/haproxyfying-them-all/kdpv.png&#34; alt=&#34;/img/haproxyfying-them-all/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/haproxyfying-them-all/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>Создаем reverse proxy с mTLS на Ktor</title>
+				<link>http://localhost:1313/ru/posts/reverse-proxy-with-mtls-and-ktor/</link>
+				<pubDate>Sun, 01 Aug 2021 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/reverse-proxy-with-mtls-and-ktor/</guid>
+				<description>&lt;p&gt;Если вы любите интегрироваться с внешними системами, которые придерживаются высоких стандартов безопасности, то&#xA;наверняка сталкивались с такой штукой как &lt;a href=&#34;https://en.wikipedia.org/wiki/Mutual_authentication#mTLS&#34;&gt;Mutual TLS&lt;/a&gt; (aka&#xA;взаимная TLS аутентификация или mTLS). Ничего особенно сложного в такой интеграции нет. За исключением двух нюансов:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Интеграцию придется делать в каждом сервисе&lt;/li&gt;&#xA;&lt;li&gt;В каждый сервис нужно положить клиентские сертификаты для прохожения хэндшейка mTLS&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;И если с первым нюансом можно как-то жить и мириться, то второй уже вызывает гораздо больше проблем и приводит к&#xA;грустным лицам вашей команды инфобеза. Чтобы сделать их снова счастливыми, а заодно ликвидировать потребность писать&#xA;один и тот же код в каждом сервисе — можно сделать умный &lt;a href=&#34;https://en.wikipedia.org/wiki/Reverse_proxy&#34;&gt;reverse proxy&lt;/a&gt;, который возьмет на себя все тяготы и лишения&#xA;связанные с хэндшейком и возможно какой-то другой дополнительной логикой, которую накрутили авторы внешней системы.&#xA;Делать это хозяйство будем на &lt;a href=&#34;https://ktor.io/&#34;&gt;Ktor&lt;/a&gt;, потому что почему бы и нет ;)&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Kotlin ❤️ Backend</title>
+				<link>http://localhost:1313/ru/posts/ktor-on-backend/</link>
+				<pubDate>Thu, 15 Apr 2021 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/ktor-on-backend/</guid>
+				<description>&lt;p&gt;Какое-то время назад я проводил сравнение JVM фреймворков для разработки backend-сервисов. Задача оказалась довольно амбициозной и затратной по времени, поэтому я ее так и не доделал до конца. Но часть вещей все же удалось сравнить из описать. Я решил, что не пропадать же тексту зря и публикую здесь кусок который касается набирающего сейчас популярного фреймворка - &lt;a href=&#34;https://ktor.io/&#34;&gt;&lt;strong&gt;Ktor&lt;/strong&gt;&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Как выбрать сервер для web приложения</title>
+				<link>http://localhost:1313/ru/posts/choose-hardware-configuration/</link>
+				<pubDate>Sat, 09 May 2020 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/choose-hardware-configuration/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;Привет. Можешь помочь с требованиям к прод серверу ? Какой мощности нам хватит?&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Вот такое сообщение я получил от менеджера в конце рабочего дня. Стоит ли говорить, что приложение для которого нужно было подобрать сервер еще не существовало даже в виде требований. Следовательно, посчитать хоть какой-то примерный &lt;a href=&#34;https://en.wikipedia.org/wiki/Web_server#requests_per_second&#34;&gt;RPS&lt;/a&gt; не представлялось возможным.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

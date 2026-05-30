@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Android on (не)Уникальный опыт</title>
+		<link>http://localhost:1313/ru/tags/android/</link>
+		<description>Recent content in Android on (не)Уникальный опыт</description>
+		<generator>Hugo</generator>
+		<language>ru-ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 21 Sep 2025 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/ru/tags/android/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Миграция на Frida 17</title>
+				<link>http://localhost:1313/ru/posts/frida17-migration/</link>
+				<pubDate>Sun, 21 Sep 2025 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/frida17-migration/</guid>
+				<description>&lt;p&gt;Жили мы все спокойно, вяло сражались с мелкими проблемами, которые подкидывала нам тетя Frida и даже почти научились с ними быстро справляться. Когда в один прекрасный день, 17 мая 2025 года, мир изменился и никогда больше не будет прежним&amp;hellip;.&lt;/p&gt;&#xA;&#xA;  &#xA;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/frida17-migration/kdpv.png&#34; alt=&#34;/img/frida17-migration/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/frida17-migration/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</title>
+				<link>http://localhost:1313/ru/posts/pin-code-authentication-rfc/</link>
+				<pubDate>Thu, 07 Nov 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/pin-code-authentication-rfc/</guid>
+				<description>&lt;p&gt;Году эдак в 2021-м, мне по служебной необходимости понадобилось переосмыслить подход к аутентификации по пин-коду и сделать эту процедуру максимально безопасной настолько, насколько это вообще возможно для мобильных устройств. Получилось нечто вроде RFC. Я уже упоминал этот документ в видео &lt;a href=&#34;https://www.youtube.com/watch?v=Tpsau_jQK1U&#34;&gt;&amp;ldquo;Как взломать PIN-код | Теория, практика и векторы атаки&amp;rdquo;&lt;/a&gt;, но тогда его публиковать было нельзя. Теперь можно.&lt;/p&gt;&#xA;&lt;p&gt;Приятного чтения!&#xA;&#xA;  &#xA;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/pin-code-authentication/kdpv.png&#34; alt=&#34;/img/pin-code-authentication/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/pin-code-authentication/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Android Jetpack Navigation: Go Even Deeper</title>
+				<link>http://localhost:1313/ru/posts/jetpack-compose-navigation-bugs/</link>
+				<pubDate>Wed, 14 Aug 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/jetpack-compose-navigation-bugs/</guid>
+				<description>&lt;h1 id=&#34;предыдущее-исследование&#34;&gt;Предыдущее исследование&lt;/h1&gt;&#xA;&lt;p&gt;Некоторое время назад мой коллега &lt;a href=&#34;https://swarm.ptsecurity.com/android-jetpack-navigation-deep-links-handling-exploitation/&#34;&gt;нашел интересную уязвимость&lt;/a&gt; в библиотеке Jetpack Navigation, которая позволяет открывать любой экран приложения в обход существующих ограничений для компонентов не являющихся экспортированными, а следовательно недоступными для других приложений. Суть проблемы в наличии неявного механизма обработки depplink-ов, с которым может взаимодействовать любое приложение на устройстве.  Это исследование завершилось тем, что компания Google добавила в документацию к библиотеке следующее предупреждение:&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png&#34; alt=&#34;/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/jetpack-compose-navigation/afd2874f950766bd721944957a1f0a0d.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;/p&gt;&#xA;&lt;p&gt;Проблема этого предупреждения в том, что оно, исходя из контекста документации, касается только &lt;a href=&#34;https://developer.android.com/guide/navigation/design/deep-link#explicit&#34;&gt;API для создания явных deeplink-ов&lt;/a&gt;. Хотя на самом деле проблема гораздо глубже. Но давайте обо всем по порядку.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Три случайных уязвимости</title>
+				<link>http://localhost:1313/ru/posts/three-random-bugs/</link>
+				<pubDate>Mon, 01 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/three-random-bugs/</guid>
+				<description>&lt;p&gt;В рамках стажировки &lt;a href=&#34;https://pt-start.ptsecurity.com/&#34;&gt;PT Start&lt;/a&gt; от компании Positive Technologies поучаствовал в роли спикера на интенсиве по безопасности мобильных приложений. Всего, что там происходило в паблик не раскрою, но разбор трех уязвимостей, про которые рассказывал студентам, покажу. Две из них нашел я сам, а третья просто показалась мне очень интересной по ряду причин, которые станут понятны далее.&lt;/p&gt;&#xA;&#xA;  &#xA;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/three-random-bugs/kdpv.png&#34; alt=&#34;/img/three-random-bugs/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/three-random-bugs/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>CVE-2023-40121</title>
+				<link>http://localhost:1313/ru/posts/cve-2023-40121/</link>
+				<pubDate>Wed, 13 Mar 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/cve-2023-40121/</guid>
+				<description>&lt;p&gt;В одном из бюллетеней безопасности ребята из Google рассказали про &lt;a href=&#34;https://android.googlesource.com/platform/frameworks/base/&amp;#43;/3287ac2d2565dc96bf6177967f8e3aed33954253&#34;&gt;исправление&lt;/a&gt; интересной уязвимости в коде, отвечающем за работу с SQLite. Сам фикс довольно простой, да и сама уязвимость не то чтобы сильно страшная, но вот причины ее возникновения затрагивают очень глубокие и темные слои технологий кодирования информации. Поэтому давайте разберемся что же там под капотом и научимся эксплуатировать подобные уязвимости за границами android.&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/img/cve-2023-40121/kdpv.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Святая корова SSL Pinning-а</title>
+				<link>http://localhost:1313/ru/posts/sslpinning-holy-cow/</link>
+				<pubDate>Wed, 31 Jan 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/sslpinning-holy-cow/</guid>
+				<description>&lt;p&gt;Долгое время я советовал всем разработчикам включать &lt;a href=&#34;https://owasp.org/www-community/controls/Certificate_and_Public_Key_Pinning&#34;&gt;SSL Pinning&lt;/a&gt; в своих приложениях, чтобы защитить пользователей от MITM атак. И многие до сих пор делают это по инерции, даже не задумываясь о том так ли это необходимо, и от чего это вообще защищает. Пришло время разобраться и расставить все точки в вопросе про необходимость реализации этого подхода в ваших приложениях.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;– Стой и не шевелись! Я тебя породил, я тебя и убью!&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/sslpinning-holy-cow/kdpv.png&#34; alt=&#34;/img/sslpinning-holy-cow/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/sslpinning-holy-cow/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>Как вкатиться в безопасность android приложений в 2024</title>
+				<link>http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/</link>
+				<pubDate>Sat, 06 Jan 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/</guid>
+				<description>&lt;p&gt;С завидным постоянством получаю подобные вопросы лично или вижу их в &lt;a href=&#34;https://t.me/android_guards&#34;&gt;нашем уютном чате Android Guards&lt;/a&gt;. Поэтому решил систематизировать информацию чтобы упростить процедуру входа как для тех, кто только начинает свой путь в инфобезе, так и для тех, кто уже что-то умеет в соседних областях.&lt;/p&gt;&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/how-to-join-mobilesec-2024/kdpv.png&#34; alt=&#34;/img/how-to-join-mobilesec-2024/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/how-to-join-mobilesec-2024/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>OWASP Mobile Top Ten 2023</title>
+				<link>http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/</link>
+				<pubDate>Fri, 10 Nov 2023 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/</guid>
+				<description>&lt;p&gt;Как-то тихо и незаметно для меня релизнулась новая редакция OWASP для мобилок. После ознакомления с новой редакцией появилось несколько мыслей, которыми хотел поделиться. Ну и в целом попытался простыми словами передать суть пунктов чтобы инфобез-неофитам и разработчикам было проще понять суть происходящего.&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://owasp.org/www-project-mobile-top-10/2023-risks/assets/images/comparison-owasp-10.png&#34; alt=&#34;Comparison between 2016 and 2023&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Эволюция уязвимостей в приложениях для Android</title>
+				<link>http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/</link>
+				<pubDate>Wed, 24 May 2023 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/</guid>
+				<description>&lt;p&gt;История развития приложений для Android прошла несколько заметных этапов: небольшие приложения, работающие локально,&#xA;клиент-серверные приложения, экосистемы приложений и суперапы (super-app). Каждый из этих этапов повышал планку&#xA;сложности, порождал новые уязвимости и заставлял разработчиков все больше заботиться о безопасности как самих&#xA;приложений, так и данных, которыми они оперируют. Развивалась и сама операционная система, предоставляя разработчикам&#xA;больше возможностей и механизмов обеспечения безопасности. Но в этой системе уравнений всегда несколько больше&#xA;неизвестных, чем кажется на первый взгляд. Эта статья о том, как эволюционировали уязвимости мобильных приложений, что&#xA;на это влияло, какие уязвимости актуальны сейчас и какие ждут нас в будущем.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Безопасность мобильных приложений и устройств</title>
+				<link>http://localhost:1313/ru/posts/mobile-apps-security/</link>
+				<pubDate>Tue, 23 May 2023 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/mobile-apps-security/</guid>
+				<description>&lt;p&gt;За 2022 год наша команда обнаружила 216 уязвимостей в 25 парах исследованных приложений для платформ Android и iOS.&#xA;Наибольшая доля уязвимостей (14%) пришлась на хранение пользовательских данных в открытом виде. Несмотря на усилия со&#xA;стороны разработчиков операционных систем и сообществ по безопасной разработке приложений, этот класс уязвимостей&#xA;продолжает уверенно сохранять лидерство несколько лет подряд. Описанный тренд сохранит актуальность в 2023 году, хотя&#xA;использовать криптографию в мобильных приложениях сегодня очень просто: и вендорские, и опенсорсные решения облегчают&#xA;разработчикам работу с криптографическими примитивами. Второе место поделили между собой уязвимости, касающиеся проверки&#xA;целостности приложений и хранения конфиденциальной информации в коде (по 9%). Замыкает тройку лидеров класс уязвимостей,&#xA;связанных с проверками на недоверенное окружение (8%).&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Деобфускация в уме: Часть 1</title>
+				<link>http://localhost:1313/ru/posts/deobfuscation-in-the-mind/</link>
+				<pubDate>Thu, 16 Feb 2023 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/deobfuscation-in-the-mind/</guid>
+				<description>&lt;p&gt;Если вам на секунду показалось, что название статьи вам смутно знакомо, то вам не показалось.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Очень часто под рукой не оказывается ни отладчика, ни дизассемблера, ни даже компилятора, чтобы набросать хотя бы примитивный трассировщик. Разумеется, что говорить о взломе современных защитных механизмов в таких условиях просто смешно, но что делать если жизнь заставляет?&lt;/p&gt;&#xA;&lt;p&gt;Касперски Крис&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Я задумал этот цикл статей, как попытку составить некий справочник того, как в android приложениях написанных на &lt;strong&gt;Kotlin&lt;/strong&gt;, могут выглядеть разные куски кода обфусцированные с помощью &lt;strong&gt;Proguard&lt;/strong&gt;.&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/deobfuscation-in-the-mind/kdpv.png&#34; alt=&#34;/img/deobfuscation-in-the-mind/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/deobfuscation-in-the-mind/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Бассейн со строками</title>
+				<link>http://localhost:1313/ru/posts/string-pool/</link>
+				<pubDate>Sun, 25 Dec 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/string-pool/</guid>
+				<description>&lt;p&gt;&lt;em&gt;Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Речь пойдет об организации памяти в JVM и таком явлении как &lt;strong&gt;String pool&lt;/strong&gt;, а также почему нельзя так просто взять и удалить секретную информацию из памяти android приложения.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Внутри много картинок!&lt;/strong&gt;&#xA;&#xA;  &#xA;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/string-pool/kdpv.jpg&#34; alt=&#34;/img/string-pool/kdpv.jpg&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/string-pool/kdpv.jpg&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Как получить root права на OPPO A16</title>
+				<link>http://localhost:1313/ru/posts/oppo-a16-easy-root/</link>
+				<pubDate>Wed, 20 Jul 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/oppo-a16-easy-root/</guid>
+				<description>&lt;p&gt;Подозреваю, что есть больше одного способа получить root права на этом устройстве. В сети есть даже туториалы разной степени работоспособности. Часть из них требует каких-то сумрачных виндовых программ (в т.ч. платных), другая часть просто не работает или демонстрирует полное непонимание вопроса автором туториала. Поковырявшись с этим всем великолепием, я решил написать тот самый, &lt;strong&gt;правильный туториал©&lt;/strong&gt;, который хотел бы прочитать сам в начале пути.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Любое количество кирпичей, образовавшихся в результате описываемых ниже действий - на вашей совести.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
+			<item>
+				<title>Биометрическая недоаутентификация</title>
+				<link>http://localhost:1313/ru/posts/biometric-underauthentication/</link>
+				<pubDate>Mon, 16 May 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/biometric-underauthentication/</guid>
+				<description>&lt;p&gt;Много уже &lt;a href=&#34;https://habr.com/ru/company/redmadrobot/blog/475112/&#34;&gt;написано&lt;/a&gt; и &lt;a href=&#34;https://www.youtube.com/watch?v=2DLP2te7gYQ&#34;&gt;сказано&lt;/a&gt; про биометрическую аутентификацию в android приложениях. И это не прошло бесследно. Вижу много приложений где флоу аутентификации биометрия+пин-код сделан по всем канонам безопасности. Но дьявол кроется в деталях. И сегодня я покажу как всего один флаг способен умножить на 0 отлично выстроенную систему аутентификации. Речь пойдет об одном широко известном приложении 🤐&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/biometric-underauthentication/logo.gif&#34; alt=&#34;/img/biometric-underauthentication/logo.gif&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/biometric-underauthentication/logo.gif&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Ядовитая экосистема</title>
+				<link>http://localhost:1313/ru/posts/poisonous-ecosystem/</link>
+				<pubDate>Fri, 29 Apr 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/poisonous-ecosystem/</guid>
+				<description>&lt;p&gt;Несколько лет назад был тренд на постройку экосистем мобильных приложений. Это же так круто, когда приложения одной компании могут общаться друг с другом используя какие-то системные механизмы и дарить радость пользователю. Потом правда маятник качнулся в другую сторону и все начали делать суперапы, но о проблемах связанных с ними мы поговорим в другой раз. Сегодня разберем один интересный баг, который хорошо показывает почему доверие внутри экосистемы должно базироваться на чем-то более надежном чем просто имя пакета.&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/poisonous-ecosystem/logo.gif&#34; alt=&#34;/img/poisonous-ecosystem/logo.gif&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/poisonous-ecosystem/logo.gif&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>NeoQUEST 2022: Задание 7</title>
+				<link>http://localhost:1313/ru/posts/neoquest2022-writeup-task7/</link>
+				<pubDate>Tue, 29 Mar 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/neoquest2022-writeup-task7/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;Выкрасть телефон – было малым делом, а вот взломать его сложнее. Но тут в дело вступает Том, который умеет взламывать такие приложения, словно это орешки!&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Тома под рукой у меня не оказалось, поэтому как всегда пришлось делать все самому.&lt;/p&gt;&#xA;&lt;h1 id=&#34;tldr&#34;&gt;tl;dr&lt;/h1&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Вызвать метод AIDL интерфейса чтобы стригерить получение картинки из нативной библиотеки&lt;/li&gt;&#xA;&lt;li&gt;открыть activity &lt;code&gt;DraftPerArtistActivity_90vbsf45&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;посмотреть имя художника&lt;/li&gt;&#xA;&lt;li&gt;взять от него sha256 и отправить в качестве ключа.&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>Android 13 Developer Preview 1: Что там по безопасности?</title>
+				<link>http://localhost:1313/ru/posts/android-13-preview-security/</link>
+				<pubDate>Fri, 11 Feb 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/android-13-preview-security/</guid>
+				<description>&lt;p&gt;Вышла первая версия нового &lt;strong&gt;Android 13&lt;/strong&gt;, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.&lt;/p&gt;&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/android-13-preview-security/logo.png&#34; alt=&#34;/img/android-13-preview-security/logo.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/android-13-preview-security/logo.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>Перехват трафика в Android. Большой гайд.</title>
+				<link>http://localhost:1313/ru/posts/intercept-android-traffic/</link>
+				<pubDate>Tue, 25 Jan 2022 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/intercept-android-traffic/</guid>
+				<description>&lt;h2 id=&#34;зачем-еще-одна-статья&#34;&gt;Зачем еще одна статья?&lt;/h2&gt;&#xA;&lt;p&gt;Задача перехвата трафика android приложений довольно хорошо описана на куче языков и даже не нужно уметь гуглить чтобы найти информацию о том, как настроить прокси и посмотреть заветные запросы. Даже набившая уже всем оскомину тема &amp;ldquo;как отломать ssl pinning&amp;rdquo; была &lt;a href=&#34;https://www.youtube.com/watch?v=Xn6CSqJpf6I&#34;&gt;множество&lt;/a&gt; &lt;a href=&#34;https://www.youtube.com/watch?v=zeU2wlcj_Bw&amp;amp;t=189s&#34;&gt;раз&lt;/a&gt; &lt;a href=&#34;https://github.com/Android-Guards/faq#%D0%BF%D1%8B%D1%82%D0%B0%D1%8E%D1%81%D1%8C-%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%B2%D0%B0%D1%82%D0%B8%D1%82%D1%8C-%D1%82%D1%80%D0%B0%D1%84%D0%B8%D0%BA-%D1%82%D0%B0%D0%BA-%D0%BA%D0%B0%D0%BA-%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%BE-%D0%B2%D1%8B%D1%88%D0%B5-%D0%BD%D0%B8%D1%87%D0%B5%D0%B3%D0%BE-%D0%BD%D0%B5-%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%B8%D1%82-%D1%87%D1%82%D0%BE-%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C&#34;&gt;разжевана&lt;/a&gt; и надо быть по пояс странным чтобы в этом не разобраться.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&amp;hellip;когда ты слишком долго в пути, когда тебя обуревает жадность, приходит черный пес чтобы отобрать у тебя все.&lt;br&gt;&#xA;Черный пес (1998)&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Да&amp;hellip; потом появляется то самое приложение, которое вопреки всем настройкам не хочет работать через прокси. Или через прокси проходит только часть трафика. В такой ситуации лучше не начинать нажимать все подряд, чтобы не увеличивать энтропию происходящего, а подойти к вопросу системно и последовательно попробовать разные методы для решения этой проблемы.&lt;/p&gt;&#xA;&#xA;  &#xA;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/intercept-traffic-android/mitm-logo.gif&#34; alt=&#34;/img/intercept-traffic-android/mitm-logo.gif&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/intercept-traffic-android/mitm-logo.gif&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
+			<item>
+				<title>Drozer, эмулятор и эльфийские костыли</title>
+				<link>http://localhost:1313/ru/posts/drozer-emu-workarounds/</link>
+				<pubDate>Fri, 20 Aug 2021 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/drozer-emu-workarounds/</guid>
+				<description>&lt;p&gt;Вам когда-нибудь хотелось странного? Например запустить drozer в docker-контейнере и достучаться с него до эмулятора на том же хосте? Казалось бы задача предельно простая и понятная. Запускаем эмулятор, на нем &lt;code&gt;drozer-agent&lt;/code&gt;, пробрасываем порты, заводим контейнер говорим &lt;code&gt;drozer console connect —server &amp;lt;locahost ip&amp;gt;&lt;/code&gt; и&amp;hellip;. &lt;strong&gt;ничего не происходит&lt;/strong&gt;. При этом если попытаться таким образом подключиться на девайс, который висит на другом ip, то все будет хорошо. Давайте разбираться и чинить.&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;http://localhost:1313/img/drozer-emu-workaround/kdpv.png&#34; alt=&#34;/img/drozer-emu-workaround/kdpv.png&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;http://localhost:1313/img/drozer-emu-workaround/kdpv.png&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;&#xA;&#xA;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Старый Drozer MacOS не испортит</title>
+				<link>http://localhost:1313/ru/posts/drozer-on-mac/</link>
+				<pubDate>Tue, 04 Aug 2020 14:13:10 +0300</pubDate>
+				<guid>http://localhost:1313/ru/posts/drozer-on-mac/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;Drozer - The Leading Security Assessment Framework for Android.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Обычно я не использую &lt;strong&gt;Drozer&lt;/strong&gt;, а еще реже (никогда) я использую его на MacOS. Обычно это все уже есть в Kali Linux и устанавливать ничего не нужно. Но необходимость появилась, а вместе с ней пришлось знатно покувыркаться и поправить скрипты самого Drozer-а чтобы все заработало. После чего я все удалил, потому что в системе было знатно насрано после всех этих замечательных туторилов и issue на гитхабе. В итоге стало понятно, что есть два нормальных способа установки. &lt;a href=&#34;https://hub.docker.com/r/kengannonmwr/drozer_docker&#34;&gt;Через Docker&lt;/a&gt;, и так как показано ниже. Все остальное - зло, ад и слезы по бездарно потраченным часам жизни.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

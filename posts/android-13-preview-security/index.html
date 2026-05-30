@@ -2,110 +2,38 @@
 
 <!DOCTYPE html>
 <html lang="ru" itemscope itemtype="http://schema.org/WebPage">
-  <head>
-    
-<script type="text/javascript" >
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
- 
-    ym(64685116, "init", {
-         clickmap:true,
-         trackLinks:true,
-         accurateTrackBounce:true
-    });
- </script>
- <noscript><div><img src="https://mc.yandex.ru/watch/64685116" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
- 
+  <head><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 
-  <title>Android 13 Developer Preview 1: Что там по безопасности? - (не)Уникальный опыт</title>
+ 
+
+
+  <title>Android 13 Developer Preview 1: Что там по безопасности?</title>
+
   <meta name="description" content="Вышла первая версия нового Android 13, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.
 
-
-
   
-    
-      
-    
-    
-  
-"><script type="application/ld+json">
-{
-    "@context": "http://schema.org",
-    "@type": "WebSite",
-    "name": "(не)Уникальный опыт",
-    
-    "url": "https:\/\/fi5t.xyz\/"
-}
-</script><script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "Organization",
-  "name": "",
-  "url": "https:\/\/fi5t.xyz\/"
-  
-  
-  
-  
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@id": "https:\/\/fi5t.xyz\/",
-          "name": "home"
-        }
-    },{
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@id": "https:\/\/fi5t.xyz\/posts\/android-13-preview-security\/",
-          "name": "Android 13 developer preview 1 что там по безопасности?"
-        }
-    }]
-}
-</script><script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "Article",
-  "author": {
-    "name" : "Fi5t"
-  },
-  "headline": "Android 13 Developer Preview 1: Что там по безопасности?",
-  "description" : "Вышла первая версия нового Android 13, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.\n",
-  "inLanguage" : "ru",
-  "wordCount":  1064 ,
-  "datePublished" : "2022-02-11T00:00:00\u002b00:00",
-  "dateModified" : "2022-02-11T00:00:00\u002b00:00",
-  "image" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
-  "keywords" : [ "android, mobile, безопасность" ],
-  "mainEntityOfPage" : "https:\/\/fi5t.xyz\/posts\/android-13-preview-security\/",
-  "publisher" : {
-    "@type": "Organization",
-    "name" : "https:\/\/fi5t.xyz\/",
-    "logo" : {
-        "@type" : "ImageObject",
-        "url" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
-        "height" :  60 ,
-        "width" :  60
-    }
-  }
-}
-</script>
-
-
-<meta property="og:title" content="Android 13 Developer Preview 1: Что там по безопасности?" />
-<meta property="og:description" content="Вышла первая версия нового Android 13, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.
-
 
 
   
@@ -115,71 +43,210 @@
     
   
 ">
-<meta property="og:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
-<meta property="og:url" content="https://fi5t.xyz/posts/android-13-preview-security/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="(не)Уникальный опыт" />
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "https://fi5t.xyz/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "https://fi5t.xyz/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/android-13-preview-security/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "https://fi5t.xyz/posts/android-13-preview-security/#breadcrumb"
+  },
+  "name": "Android 13 Developer Preview 1: Что там по безопасности?",
+  "url": "https://fi5t.xyz/posts/android-13-preview-security/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/android-13-preview-security/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/posts/android-13-preview-security/",
+      "name": "Android 13 Developer Preview 1: Что там по безопасности?",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/android-13-preview-security/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "https://fi5t.xyz/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "https://fi5t.xyz/"
+  },
+  "dateCreated": "2022-02-11T00:00:00+00:00",
+  "dateModified": "2022-02-11T00:00:00+00:00",
+  "datePublished": "2022-02-11T00:00:00+00:00",
+  "description": "Вышла первая версия нового Android 13, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.\n",
+  "headline": "Android 13 Developer Preview 1: Что там по безопасности?",
+  "image": "https://fi5t.xyz/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "https://fi5t.xyz/posts/android-13-preview-security/"
+  },
+  "keywords": [
+    "android",
+    "mobile",
+    "безопасность"
+  ],
+  "mainEntityOfPage": {
+    "@id": "https://fi5t.xyz/posts/android-13-preview-security/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "https://fi5t.xyz/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "wordCount": 1064
+}
+</script>
 
+
+<meta property="og:url" content="https://fi5t.xyz/posts/android-13-preview-security/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Android 13 Developer Preview 1: Что там по безопасности?">
+	<meta property="og:description" content="Вышла первая версия нового Android 13, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-02-11T00:00:00+00:00">
+		<meta property="article:modified_time" content="2022-02-11T00:00:00+00:00">
+		<meta property="article:tag" content="Android">
+		<meta property="article:tag" content="Mobile">
+		<meta property="article:tag" content="Безопасность">
+
+<link rel="canonical" href="https://fi5t.xyz/posts/android-13-preview-security/" />
   <meta name="twitter:title" content="Android 13 Developer Preview 1: Что там по безопасности?" />
   <meta name="twitter:description" content="Вышла первая версия нового Android 13, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что …">
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.152.2">
-  <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
-  <link rel="stylesheet" href="https://fi5t.xyz/css/custom.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" /><link rel="stylesheet" href="https://fi5t.xyz/css/syntax.css" /><link rel="stylesheet" href="https://fi5t.xyz/css/codeblock.css" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.css" integrity="sha384-h/L2W9KefUClHWaty3SLE5F/qvc4djlyR4qY3NUV5HGQBBW7stbcfff1+I/vmsHh" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/default-skin/default-skin.min.css" integrity="sha384-iD0dNku6PYSIQLyfTOpB06F2KCZJAKLOThS5HRe8b3ibhdEQ6eKsFf/EeFxdOt5R" crossorigin="anonymous">
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
 
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
-    <nav class="navbar navbar-default navbar-fixed-top navbar-custom">
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-navbar">
-        <span class="sr-only">Навигация</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
+    <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
       </button>
-      <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
-      <ul class="nav navbar-nav navbar-right">
+      <ul class="navbar-nav ms-auto">
         
           
-            <li>
-              <a title="Tags" href="/tags">Tags</a>
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/tags">Tags</a>
             </li>
           
         
 
-        
           
-            <li>
-              
-            </li>
+            
+            
+            
+            
           
         
 
         
       </ul>
+      
+
     </div>
 
     
-      <div class="avatar-container">
-        <div class="avatar-img-border">
-          <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
-            <img class="avatar-img" src="https://fi5t.xyz/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
-           
-          </a>
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
         </div>
-      </div>
+      
     
 
   </div>
@@ -188,125 +255,108 @@
 
 
 
+
+
+
+
     
 
 
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
-
-<div class="pswp__bg"></div>
-
-<div class="pswp__scroll-wrap">
-    
-    <div class="pswp__container">
-      <div class="pswp__item"></div>
-      <div class="pswp__item"></div>
-      <div class="pswp__item"></div>
-    </div>
-    
-    <div class="pswp__ui pswp__ui--hidden">
-    <div class="pswp__top-bar">
-      
-      <div class="pswp__counter"></div>
-      <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
-      <button class="pswp__button pswp__button--share" title="Share"></button>
-      <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
-      <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
-      
-      
-      <div class="pswp__preloader">
-        <div class="pswp__preloader__icn">
-          <div class="pswp__preloader__cut">
-            <div class="pswp__preloader__donut"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-      <div class="pswp__share-tooltip"></div>
-    </div>
-    <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
-    </button>
-    <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
-    </button>
-    <div class="pswp__caption">
-      <div class="pswp__caption__center"></div>
-    </div>
-    </div>
-    </div>
-</div>
 
 
-
-
-
-
-
-
-
-
-
-
-
-<header class="header-section ">
   
-  <div class="intro-header no-img">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-          <div class="posts-heading">
-            
-            <h1>Android 13 Developer Preview 1: Что там по безопасности?</h1>
-            
-            
-            <hr class="small">
-            
-            
-            
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Android 13 Developer Preview 1: Что там по безопасности?</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано февраля 11, 2022
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;5&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1064&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</header>
+  
+    
+
+  </header>
+
 
     
-<div class="container" role="main">
-  <div class="row">
-    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-      <article role="main" class="blog-post">
-        <p>Вышла первая версия нового <strong>Android 13</strong>, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.</p>
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
 
-<link rel="stylesheet" href="https://fi5t.xyz/css/hugo-easy-gallery.css" />
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+          
+
+          <p>Вышла первая версия нового <strong>Android 13</strong>, и Google обещает, что этот билд продолжит делать нам всем хорошо в плане приватности, безопасности и вообще котики никогда не умрут. Давайте посмотрим, что нового там завезли и стоит ли оно внимания.</p>
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/android-13-preview-security/logo.png" alt="/img/android-13-preview-security/logo.png"/>
     </div>
-    <a href="/img/android-13-preview-security/logo.png" itemprop="contentUrl"></a>
+    <a href="/img/android-13-preview-security/logo.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 <h1 id="photo-picker">Photo picker</h1>
 <p>В Android уже давно есть системный пикер для файлов, который позволяет получать доступ к конкретным файлам без необходимости давать приложению какие-либо разрешения. В Android 11 это приложение <strong>Documents</strong> (<code>com.google.android.documentsui</code>). Для работы с ним нужно просто послать интент или использовать <a href="https://developer.android.com/training/basics/intents/result">Result API</a></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="c1">// Устаревший, не рекомендованный способ
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">val</span> <span class="py">documents</span> <span class="p">=</span> <span class="n">Intent</span><span class="p">(</span><span class="nc">Intent</span><span class="p">.</span><span class="n">ACTION_GET_CONTENT</span><span class="p">).</span><span class="n">apply</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">addCategory</span><span class="p">(</span><span class="nc">Intent</span><span class="p">.</span><span class="n">CATEGORY_OPENABLE</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="n">type</span> <span class="p">=</span> <span class="s2">&#34;*/*&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">startActivityForResult</span><span class="p">(</span><span class="n">documents</span><span class="p">,</span> <span class="m">1337</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">startActivityForResult</span><span class="p">(</span><span class="n">documents</span><span class="p">,</span> <span class="mi">1337</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="o">..</span><span class="p">.</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">override</span> <span class="k">fun</span> <span class="nf">onActivityResult</span><span class="p">(</span><span class="n">requestCode</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span> <span class="n">resultCode</span><span class="p">:</span> <span class="n">Int</span><span class="p">,</span> <span class="k">data</span><span class="p">:</span> <span class="n">Intent</span><span class="p">?)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">super</span><span class="p">.</span><span class="n">onActivityResult</span><span class="p">(</span><span class="n">requestCode</span><span class="p">,</span> <span class="n">resultCode</span><span class="p">,</span> <span class="k">data</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">requestCode</span> <span class="o">==</span> <span class="m">1337</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">requestCode</span> <span class="o">==</span> <span class="mi">1337</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// Упадет если нет URI в data ;)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">image</span><span class="p">.</span><span class="n">setImageURI</span><span class="p">(</span><span class="k">data</span><span class="o">!!</span><span class="p">.</span><span class="k">data</span><span class="p">)</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">image</span><span class="p">.</span><span class="n">setImageURI</span><span class="p">(</span><span class="k">data</span><span class="o">!!</span><span class="p">.</span><span class="k">data</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="c1">// Новый, блестящий способ. Всегда так делайте.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">val</span> <span class="py">getContent</span> <span class="p">=</span> <span class="n">registerForActivityResult</span><span class="p">(</span>
 </span></span><span class="line"><span class="cl">    <span class="nc">ActivityResultContracts</span><span class="p">.</span><span class="n">GetContent</span><span class="p">())</span> <span class="p">{</span> <span class="n">uri</span><span class="p">:</span> <span class="n">Uri</span><span class="p">?</span> <span class="o">-&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="n">uri</span><span class="o">?.</span><span class="n">let</span> <span class="p">{</span>
@@ -318,30 +368,34 @@
 </span></span></code></pre></div><p>Эта штука понимает MIME-типы и вместо <code>*/*</code> туда можно передать <code>image/png</code> и оно позволит выбирать только png картинки. Чувствуете, как ваше приложение становится &ldquo;privacy friendly&rdquo;? То-то же!</p>
 <p>Недостаток у этого пикера ровно один - он слишком &ldquo;общий&rdquo;. Т.е. даже с примененным фильтром по изображениям он будет выглядеть как-то вот так:</p>
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/android-13-preview-security/docsui.png" alt="/img/android-13-preview-security/docsui.png"/>
     </div>
-    <a href="/img/android-13-preview-security/docsui.png" itemprop="contentUrl"></a>
+    <a href="/img/android-13-preview-security/docsui.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 <p>И тут новый <strong>Photo Picker™</strong> спешит на помощь неся красоту, удобство и безопасность (о ней чуть позже). Он продолжает идею старого пикера в отношении пермишенов и дает новый UI и чуть больше контроля над параметрами выбора изображений и видео.</p>
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/android-13-preview-security/photo-picker-multiselect.gif" alt="/img/android-13-preview-security/photo-picker-multiselect.gif"/>
     </div>
-    <a href="/img/android-13-preview-security/photo-picker-multiselect.gif" itemprop="contentUrl"></a>
+    <a href="/img/android-13-preview-security/photo-picker-multiselect.gif" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
 
+
 <p>Google пока не показал как вызвать этот пикер через Result API, вероятно это вообще невозможно на данный момент, но старый добрый <code>startActivityForResult</code> все еще тут и будет радовать разработчиков долгие годы. Как <code>AsyncTask</code>&hellip;</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">val</span> <span class="py">maxNumPhotosAndVideos</span> <span class="p">=</span> <span class="m">10</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">val</span> <span class="py">maxNumPhotosAndVideos</span> <span class="p">=</span> <span class="mi">10</span>
 </span></span><span class="line"><span class="cl"><span class="k">val</span> <span class="py">intent</span> <span class="p">=</span> <span class="n">Intent</span><span class="p">(</span><span class="nc">MediaStore</span><span class="p">.</span><span class="n">ACTION_PICK_IMAGES</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">intent</span><span class="p">.</span><span class="n">putExtra</span><span class="p">(</span><span class="nc">MediaStore</span><span class="p">.</span><span class="n">EXTRA_PICK_IMAGES_MAX</span><span class="p">,</span> <span class="n">maxNumPhotosAndVideos</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">startActivityForResult</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="n">PHOTO_PICKER_MULTI_SELECT_REQUEST_CODE</span><span class="p">)</span>
@@ -352,23 +406,23 @@
 </span></span><span class="line"><span class="cl">    <span class="k">super</span><span class="p">.</span><span class="n">onActivityResult</span><span class="p">(</span><span class="n">requestCode</span><span class="p">,</span> <span class="n">resultCode</span><span class="p">,</span> <span class="k">data</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">resultCode</span> <span class="o">!=</span> <span class="nc">Activity</span><span class="p">.</span><span class="n">RESULT_OK</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// Обработать ошибку
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">return</span>
+</span></span></span><span class="line"><span class="cl">        <span class="k">return</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="k">when</span> <span class="p">(</span><span class="n">requestCode</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="n">REQUEST_PHOTO_PICKER_SINGLE_SELECT</span> <span class="o">-&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="c1">// Обработать выбор одной фотографии
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>            <span class="k">val</span> <span class="py">currentUri</span><span class="p">:</span> <span class="n">Uri</span> <span class="p">=</span> <span class="k">data</span><span class="p">.</span><span class="k">data</span>
+</span></span></span><span class="line"><span class="cl">            <span class="k">val</span> <span class="py">currentUri</span><span class="p">:</span> <span class="n">Uri</span> <span class="p">=</span> <span class="k">data</span><span class="p">.</span><span class="k">data</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">            <span class="c1">// Do stuff with the photo/video URI.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>            <span class="k">return</span>
+</span></span></span><span class="line"><span class="cl">            <span class="k">return</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        
 </span></span><span class="line"><span class="cl">        <span class="n">REQUEST_PHOTO_PICKER_MULTI_SELECT</span> <span class="o">-&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="c1">// Обработать выбор нескольких фотографий
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>            <span class="k">var</span> <span class="py">i</span> <span class="p">=</span> <span class="m">0</span>
+</span></span></span><span class="line"><span class="cl">            <span class="k">var</span> <span class="py">i</span> <span class="p">=</span> <span class="mi">0</span>
 </span></span><span class="line"><span class="cl">            <span class="k">while</span> <span class="p">(</span><span class="n">i</span> <span class="p">&lt;</span> <span class="k">data</span><span class="p">.</span><span class="n">clipData</span><span class="o">!!</span><span class="p">.</span><span class="n">itemCount</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                <span class="c1">// Отправить все, что смогли украсть на C&amp;C
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>            <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">            <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -380,18 +434,20 @@
 </span></span><span class="line"><span class="cl">    <span class="n">type</span> <span class="p">=</span> <span class="s2">&#34;*/*&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">startActivityForResult</span><span class="p">(</span><span class="n">documents</span><span class="p">,</span> <span class="m">1337</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">startActivityForResult</span><span class="p">(</span><span class="n">documents</span><span class="p">,</span> <span class="mi">1337</span><span class="p">)</span>
 </span></span></code></pre></div><p>Мы здесь видим неявный <strong>intent</strong>, а это значит, что можно создать вредоносное приложение, в <strong>activity</strong> которого будет <strong>intent-filter</strong> c таким же <strong>action</strong> и <strong>category</strong>. В этом случае, при старте такого неявного intent-а система пойдет искать все activity, которые могут его обработать и если их больше одной, то отобразится <strong>Intent chooser</strong>. Это дает нам примерно 50% шанс увести юзера в нашу вредоносную галлерею и все украсть, а то и чего похуже&hellip;</p>
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/android-13-preview-security/huy-tam-plaval_52853848_orig_.jpeg" alt="/img/android-13-preview-security/huy-tam-plaval_52853848_orig_.jpeg"/>
     </div>
-    <a href="/img/android-13-preview-security/huy-tam-plaval_52853848_orig_.jpeg" itemprop="contentUrl"></a>
+    <a href="/img/android-13-preview-security/huy-tam-plaval_52853848_orig_.jpeg" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 <p>как любил говаривать <a href="https://ru.wikipedia.org/wiki/%D0%A3%D1%8D%D1%81%D0%B8%D0%B1%D0%B0%2C_%D0%9C%D0%BE%D1%80%D0%B8%D1%85%D1%8D%D0%B9">Морихэй Уэсиба</a>.</p>
 <p>При выполнении этого кода будет запущено приложение <strong>Documents</strong>. Без вариантов. Даже на Android 6.0.1. Но как же так? Хитрость кроется в том, как определена целевая activity в этом приложении:</p>
@@ -409,10 +465,10 @@
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/activity&gt;</span>
 </span></span></code></pre></div><p>Ну приоритет это старая история. Сейчас поставим <code>999</code> и все будет хорошо. Но Морихэй Уэсиба и в этой ситуации дает нам правильный ответ ;) Давайте разбираться почему так происходит. Начнем с метода <a href="https://cs.android.com/android/platform/superproject/&#43;/master:frameworks/base/services/core/java/com/android/server/pm/ComponentResolver.java;l=929;drc=master">ComponentResolver#adjustPriority</a></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">packageName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity</span><span class="p">.</span><span class="na">getPackageName</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">AndroidPackage</span><span class="w"> </span><span class="n">pkg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sPackageManagerInternal</span><span class="p">.</span><span class="na">getPackage</span><span class="p">(</span><span class="n">packageName</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">final</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">privilegedApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pkg</span><span class="p">.</span><span class="na">isPrivileged</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity</span><span class="p">.</span><span class="na">getClassName</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">privilegedApp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">AndroidPackage</span><span class="w"> </span><span class="n">pkg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sPackageManagerInternal</span><span class="p">.</span><span class="na">getPackage</span><span class="p">(</span><span class="n">packageName</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">final</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">privilegedApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pkg</span><span class="p">.</span><span class="na">isPrivileged</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity</span><span class="p">.</span><span class="na">getClassName</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">privilegedApp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// non-privileged applications can never define a priority &gt;0</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DEBUG_FILTERS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Slog</span><span class="p">.</span><span class="na">i</span><span class="p">(</span><span class="n">TAG</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;Non-privileged app; cap priority to 0;&#34;</span><span class="w">
@@ -422,7 +478,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">intent</span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">0</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>Он и не дает нам перебить установленный в <code>com.android.documentsui.picker.PickActivity</code> приоритет. Согласно <a href="https://source.android.com/devices/tech/config/perms-allowlist">документации</a>, привелигерованные приложения живут в <code>/system/priv-app</code> и некоторых других директориях. Проверяем:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sunfish:/ $ ls -la /system/priv-app
 </span></span><span class="line"><span class="cl">total <span class="m">156</span>
@@ -494,15 +550,17 @@
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/manifest&gt;</span>
 </span></span></code></pre></div><p>Завершить пост хочу красивой картинкой, которая показывает как будет выглядеть новый воркфлоу</p>
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/android-13-preview-security/nearby-wifi-permission-flow-t.svg" alt="/img/android-13-preview-security/nearby-wifi-permission-flow-t.svg"/>
     </div>
-    <a href="/img/android-13-preview-security/nearby-wifi-permission-flow-t.svg" itemprop="contentUrl"></a>
+    <a href="/img/android-13-preview-security/nearby-wifi-permission-flow-t.svg" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 <p>Увидимся в следующих обновлениях.</p>
 <h1 id="ссылки">Ссылки</h1>
@@ -513,69 +571,79 @@
 <li><a href="https://android-developers.googleblog.com/2011/01/processing-ordered-broadcasts.html">Processing Ordered Broadcasts</a></li>
 <li><a href="https://commonsware.com/blog/2022/02/12/random-musings-android-13-dp1.html">Random Musings on the Android 13 Developer Preview 1</a></li>
 </ul>
+          
+          
+
 
         
+        
           <div class="blog-tags">
-            
-              
-              <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;
-            
-              
-              <a href="https://fi5t.xyz/tags/mobile/">mobile</a>&nbsp;
-            
-              
-              <a href="https://fi5t.xyz/tags/%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">безопасность</a>&nbsp;
-            
+            <span>Tags: </span>
+            <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;<a href="https://fi5t.xyz/tags/mobile/">mobile</a>&nbsp;
           </div>
         
 
         
             <hr/>
             <section id="social-share">
-              <div class="list-inline footer-links">
+              <div class="footer-links">
                 
 
-<div class="share-box" aria-hidden="true">
-    <ul class="share">
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
       
-      <li>
-        <a href="//twitter.com/share?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;text=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f&amp;via=" target="_blank" title="Share on Twitter">
-          <i class="fab fa-twitter"></i>
+      <li role="listitem">
+        <a href="//twitter.com/share?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;text=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f" target="_blank" title="Share on Facebook">
-          <i class="fab fa-facebook"></i>
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//reddit.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;title=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" title="Share on Reddit">
-          <i class="fab fa-reddit"></i>
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;title=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;title=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" title="Share on LinkedIn">
-          <i class="fab fa-linkedin"></i>
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;title=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.stumbleupon.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;title=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" title="Share on StumbleUpon">
-          <i class="fab fa-stumbleupon"></i>
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;title=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;description=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" title="Share on Pinterest">
-          <i class="fab fa-pinterest"></i>
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;description=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=https%3a%2f%2ffi5t.xyz%2fposts%2fandroid-13-preview-security%2f&amp;subject=Android%2013%20Developer%20Preview%201%3a%20%d0%a7%d1%82%d0%be%20%d1%82%d0%b0%d0%bc%20%d0%bf%d0%be%20%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d0%b8%3f" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
         </a>
       </li>
     </ul>
@@ -587,41 +655,63 @@
         
 
         
-          
-            
-          
-
-          
-                  <h4 class="see-also">Смотрите также</h4>
-                  <ul>
-                
-                
-                    <li><a href="/posts/frida17-migration/">Миграция на Frida 17</a></li>
-                
-                    <li><a href="/posts/pin-code-authentication-rfc/">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a></li>
-                
-                    <li><a href="/posts/jetpack-compose-navigation-bugs/">Android Jetpack Navigation: Go Even Deeper</a></li>
-                
-                    <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
-                
-                    <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
-                
-              </ul>
-
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/posts/frida17-migration/" class="see-also-item">
+                  <span class="see-also-item-title">Миграция на Frida 17</span>
+                  
+                </a>
+              
+                <a href="/posts/pin-code-authentication-rfc/" class="see-also-item">
+                  <span class="see-also-item-title">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</span>
+                  
+                </a>
+              
+                <a href="/posts/jetpack-compose-navigation-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Android Jetpack Navigation: Go Even Deeper</span>
+                  
+                </a>
+              
+                <a href="/posts/three-random-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Три случайных уязвимости</span>
+                  
+                </a>
+              
+                <a href="/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+            </div>
           
         
       </article>
 
       
-        <ul class="pager blog-pager">
+        
+          <a href="https://fi5t.xyz/posts/intercept-android-traffic/" class="nav-side-arrow nav-side-prev" title="Перехват трафика в Android. Большой гайд." aria-label="Предыдущий: Перехват трафика в Android. Большой гайд.">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="https://fi5t.xyz/posts/hard-times/" class="nav-side-arrow nav-side-next" title="Школа выживания в природных условиях" aria-label="Следующий: Школа выживания в природных условиях">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
           
-            <li class="previous">
-              <a href="https://fi5t.xyz/posts/intercept-android-traffic/" data-toggle="tooltip" data-placement="top" title="Перехват трафика в Android. Большой гайд.">&larr; Предыдущий</a>
+            <li class="pager-prev">
+              <a href="https://fi5t.xyz/posts/intercept-android-traffic/" data-bs-toggle="tooltip" data-bs-placement="top" title="Перехват трафика в Android. Большой гайд."><i class="fas fa-chevron-left"></i> Предыдущий</a>
             </li>
           
+          <li class="pager-center">
+            
+
+          </li>
           
-            <li class="next">
-              <a href="https://fi5t.xyz/posts/hard-times/" data-toggle="tooltip" data-placement="top" title="Школа выживания в природных условиях">Следующий &rarr;</a>
+            <li class="pager-next">
+              <a href="https://fi5t.xyz/posts/hard-times/" data-bs-toggle="tooltip" data-bs-placement="top" title="Школа выживания в природных условиях">Следующий <i class="fas fa-chevron-right"></i></a>
             </li>
           
         </ul>
@@ -630,38 +720,91 @@
 
       
 
+      
+
     </div>
   </div>
 </div>
 
-      <footer>
+    
+      
+<footer>
   <div class="container">
     
     <div class="row">
-      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+      <div class="col-md-10 offset-md-1">
         <ul class="list-inline text-center footer-links">
           
-              <li>
-		
-		  <a href="https://github.com/Fi5t" title="GitHub">
-		
-                  <span class="fa-stack fa-lg">
-                    <i class="fas fa-circle fa-stack-2x"></i>
-                    <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-                  </span>
-                </a>
-              </li>
-              <li>
-		
-		  <a href="https://www.youtube.com/c/AndroidGuards" title="Youtube">
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
 		
                   <span class="fa-stack fa-lg">
                     <i class="fas fa-circle fa-stack-2x"></i>
-                    <i class="fab fa-youtube fa-stack-1x fa-inverse"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
                   </span>
                 </a>
               </li>
           
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
           
           
         </ul>
@@ -670,33 +813,43 @@
             
               Fi5t
             
+            &nbsp;&bull;&nbsp;
           
-
-          &nbsp;&bull;&nbsp;&copy;
+          &copy;
           
-            2025
+            2026
           
 
           
             &nbsp;&bull;&nbsp;
+          
+          
             <a href="https://fi5t.xyz/">(не)Уникальный опыт</a>
           
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.152.2</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>
     </div>
   </div>
-</footer><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js" integrity="sha384-G0zcxDFp5LWZtDuRMnBkk3EphCK1lhEf4UEyEM693ka574TZGwo4IWwS6QLzM/2t" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha384-w5y/xIeYixWvfM+A1cEbmHPURnvyqmVg5eVENruEdDjcyRLUSNej7512JQGspFUr" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+</footer>
 
-<script src="https://fi5t.xyz/js/main.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.js" integrity="sha384-QELNnmcmU8IR9ZAykt67vGr9/rZJdHbiWi64V88fCPaOohUlHCqUD/unNN0BXSqy" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe-ui-default.min.js" integrity="sha384-m67o7SkQ1ALzKZIFh4CiTA8tmadaujiTa9Vu+nqPSwDOqHrDmxLezTdFln8077+q" crossorigin="anonymous"></script><script src="https://fi5t.xyz/js/load-photoswipe.js"></script>
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
 
 
 
@@ -710,4 +863,3 @@
     
   </body>
 </html>
-

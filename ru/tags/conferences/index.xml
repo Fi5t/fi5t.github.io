@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Conferences on (не)Уникальный опыт</title>
+		<link>http://localhost:1313/ru/tags/conferences/</link>
+		<description>Recent content in Conferences on (не)Уникальный опыт</description>
+		<generator>Hugo</generator>
+		<language>ru-ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 22 Oct 2020 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/ru/tags/conferences/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Что нового я узнал на конференциях от JUG.RU</title>
+				<link>http://localhost:1313/ru/posts/jug-conferences-review/</link>
+				<pubDate>Thu, 22 Oct 2020 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/jug-conferences-review/</guid>
+				<description>&lt;p&gt;По роду своей деятельности мне повезло получить FullPass на все конференции, которые организовывают ребята из JUG.RU и хочется написать несколько слов о докладах, которые я послушал, покритиковать их или наборот рассказать о полезности.&lt;/p&gt;&#xA;&lt;p&gt;Сразу скажу, что я не стремился посмотреть все доклады. Просто выбрал те, что мне показались наиболее интересными по названию/описанию, и посмотрел. Поэтому вся эта подборка лишь отражает круг моих интересов и может вам совершенно не пригодится. Если желание читать все еще осталось, то жмите &amp;ldquo;далее&amp;rdquo;.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

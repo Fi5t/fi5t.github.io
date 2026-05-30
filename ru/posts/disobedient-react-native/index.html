@@ -1,0 +1,809 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Непокорный ReactNative</title>
+
+  <meta name="description" content="По моему скромному мнению - ReactNative уже прошел свой пик популярности в разработке мобильных приложений и дальше будет постепенно покидать эту область. Зачем он нужен, если есть божественный Flutter? 🤪 Но такие приложения все еще встречаются и порой доставляют проблемы исследователям безопасности. Впрочем, когда нас это останавливало? 😎
+
+  
+
+
+  
+    
+      
+    
+    
+  
+">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/disobedient-react-native/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "http://localhost:1313/ru/posts/disobedient-react-native/#breadcrumb"
+  },
+  "name": "Непокорный ReactNative",
+  "url": "http://localhost:1313/ru/posts/disobedient-react-native/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/disobedient-react-native/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/disobedient-react-native/",
+      "name": "Непокорный ReactNative",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/disobedient-react-native/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "http://localhost:1313/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "http://localhost:1313/"
+  },
+  "dateCreated": "2022-11-16T00:00:00+00:00",
+  "dateModified": "2022-11-16T00:00:00+00:00",
+  "datePublished": "2022-11-16T00:00:00+00:00",
+  "description": "По моему скромному мнению - ReactNative уже прошел свой пик популярности в разработке мобильных приложений и дальше будет постепенно покидать эту область. Зачем он нужен, если есть божественный Flutter? 🤪 Но такие приложения все еще встречаются и порой доставляют проблемы исследователям безопасности. Впрочем, когда нас это останавливало? 😎\n",
+  "headline": "Непокорный ReactNative",
+  "image": "http://localhost:1313/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "http://localhost:1313/ru/posts/disobedient-react-native/"
+  },
+  "keywords": [
+    "mobile",
+    "reactnative",
+    "tutorial"
+  ],
+  "mainEntityOfPage": {
+    "@id": "http://localhost:1313/ru/posts/disobedient-react-native/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "http://localhost:1313/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT7M",
+  "wordCount": 1376
+}
+</script>
+
+
+<meta property="og:url" content="http://localhost:1313/ru/posts/disobedient-react-native/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Непокорный ReactNative">
+	<meta property="og:description" content="По моему скромному мнению - ReactNative уже прошел свой пик популярности в разработке мобильных приложений и дальше будет постепенно покидать эту область. Зачем он нужен, если есть божественный Flutter? 🤪 Но такие приложения все еще встречаются и порой доставляют проблемы исследователям безопасности. Впрочем, когда нас это останавливало? 😎">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-11-16T00:00:00+00:00">
+		<meta property="article:modified_time" content="2022-11-16T00:00:00+00:00">
+		<meta property="article:tag" content="Mobile">
+		<meta property="article:tag" content="Reactnative">
+		<meta property="article:tag" content="Tutorial">
+
+<link rel="canonical" href="http://localhost:1313/ru/posts/disobedient-react-native/" />
+  <meta name="twitter:title" content="Непокорный ReactNative" />
+  <meta name="twitter:description" content="По моему скромному мнению - ReactNative уже прошел свой пик популярности в разработке мобильных приложений и дальше будет постепенно покидать эту область. Зачем он нужен, если есть божественный …">
+  <meta name="twitter:image" content="http://localhost:1313/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="http://localhost:1313/ru/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+        <span class="fas fa-list"></span>
+      </button>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/ru/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="http://localhost:1313/ru/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Непокорный ReactNative</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано ноября 16, 2022
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;7&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1376&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p>По моему скромному мнению - ReactNative уже прошел свой пик популярности в разработке мобильных приложений и дальше будет постепенно покидать эту область. Зачем он нужен, если есть божественный Flutter? 🤪 Но такие приложения все еще встречаются и порой доставляют проблемы исследователям безопасности. Впрочем, когда нас это останавливало? 😎</p>
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/disobedient-react-native/rnkdpv.jpg" alt="/img/disobedient-react-native/rnkdpv.jpg"/>
+    </div>
+    <a href="/img/disobedient-react-native/rnkdpv.jpg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<h2 id="простой-случай">Простой случай</h2>
+<ul>
+<li>Android: <code>assets/index.android.bundle</code></li>
+<li>iOS: <code>Payload/appname.app/main.jsbundle</code></li>
+</ul>
+<p>Исходный код можно получить без использования каких-либо спец-средств. Он просто лежит в указанных выше файлах. Берем и анализируем. Такое все еще можно встретить на просторах сети, но разработчики давно поумнели (потому что читают <a href="https://t.me/android_guards_today">мой канал</a> 😆) и таких глупостей не делают. JS код в этих файлах может быть обфусцирован и там есть немного подводных граблей. Но об этом как-нибудь в другой раз. Код все еще вполне читаем и понять что происходит - можно. Небольшой пример:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">__d</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">g</span><span class="p">,</span> <span class="nx">r</span><span class="p">,</span> <span class="nx">i</span><span class="p">,</span> <span class="nx">a</span><span class="p">,</span> <span class="nx">m</span><span class="p">,</span> <span class="nx">e</span><span class="p">,</span> <span class="nx">d</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">Object</span><span class="p">.</span><span class="nx">defineProperty</span><span class="p">(</span><span class="nx">e</span><span class="p">,</span> <span class="s2">&#34;__esModule&#34;</span><span class="p">,</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">value</span><span class="o">:</span> <span class="o">!</span><span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}),</span> <span class="nx">e</span><span class="p">.</span><span class="k">default</span> <span class="o">=</span> <span class="k">void</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">var</span> <span class="nx">t</span> <span class="o">=</span> <span class="nx">r</span><span class="p">(</span><span class="nx">d</span><span class="p">[</span><span class="mi">0</span><span class="p">])(</span><span class="nx">r</span><span class="p">(</span><span class="nx">d</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">s</span> <span class="o">=</span> <span class="p">(</span><span class="nb">Boolean</span><span class="p">(</span><span class="nx">g</span><span class="p">.</span><span class="nx">origin</span><span class="p">),</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">PROD_URL</span><span class="o">:</span> <span class="s2">&#34;https://example.com/&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">logger</span><span class="o">:</span> <span class="o">!</span><span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">statusDescription</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="mi">200</span><span class="o">:</span> <span class="s2">&#34;OK&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="mi">401</span><span class="o">:</span> <span class="s2">&#34;Unauthorized&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="s2">&#34;content-type&#34;</span><span class="o">:</span> <span class="s2">&#34;application/json&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">successStatus</span><span class="o">:</span> <span class="p">[</span><span class="mi">200</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">request</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="nx">login</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="nx">url</span><span class="o">:</span> <span class="s2">&#34;login/&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="nx">method</span><span class="o">:</span> <span class="s2">&#34;post&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span>
+</span></span></code></pre></div><h2 id="как-бывает-на-самом-деле">Как бывает на самом деле</h2>
+<p>В реальности, вы открываете <code>index.android.bundle</code> и&hellip;
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/disobedient-react-native/hermes.png" alt="/img/disobedient-react-native/hermes.png"/>
+    </div>
+    <a href="/img/disobedient-react-native/hermes.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><h4>Это что еще за нахрен...</h4>
+      </figcaption>
+  </figure>
+</div>
+
+</p>
+<p>Добро пожаловать в реальный мир, Нео. Матрица поимела тебя и подкинула проект с <a href="https://reactnative.dev/docs/hermes">Hermes</a></p>
+<blockquote>
+<p>Hermes is an open-source JavaScript engine optimized for React Native. For many apps, using Hermes will result in improved start-up time, decreased memory usage, and smaller app size when compared to JavaScriptCore. Hermes is used by default by React Native and no additional configuration is required to enable it.</p>
+</blockquote>
+<p>Но отчаиваться пока рано. Да и вообще не стоит наверное. Для начала можно попробовать вот этот совет:
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/disobedient-react-native/tips.jpg" alt="/img/disobedient-react-native/tips.jpg"/>
+    </div>
+    <a href="/img/disobedient-react-native/tips.jpg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+</p>
+<p>Это срабатывает чаще, чем может показаться. Разгадка проста - поддержку формата Hermes для iOS, <a href="https://reactnative.dev/blog/2021/03/12/version-0.64">завезли</a> буквально в 2021м году, т.е. совсем недавно (относительно времени публикации статьи).</p>
+<p>Если получилось, то исследование приложения сразу становится на 30% приятнее (по данным независимых экспертов). А вот если нет&hellip;</p>
+<h2 id="добро-пожаловать-в-грецию">Добро пожаловать в Грецию</h2>
+<p>Сразу скажу - <strong>нормальных</strong> инструментов для декомпиляции/дизассемблирования формата Hermes на текущий момент <strong>не существует</strong>. То, что есть - это боль и унижение. Но выбора нет, поэтому работать будем с тем, что есть.</p>
+<blockquote>
+<p>Я пока не договорился с собой как правильно называть то, что будем делать дальше с Hermes - дизассемблирование или декомпиляция. Кажется, что в данном случае это вообще что-то среднее. Поэтому буду пользоваться терминологией автора утилиты, а пуристы пусть идут на филфак.</p>
+</blockquote>
+<p>Для дизассемблирования бинарного <code>index.android.bundle</code> будем использовать <a href="https://github.com/bongtrop/hbctool">hbctool</a>. Все подробности есть в репозитории, но краткий флоу работы с программой я покажу.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">pip install hbctool <span class="c1"># установить</span>
+</span></span><span class="line"><span class="cl">hbctool disasm index.android.bundle out <span class="c1"># дизассемблировать и сохранить результат out</span>
+</span></span></code></pre></div><p>На выходе получится 3 файла:</p>
+<ul>
+<li><code>insturctions.hasm</code> - байткод</li>
+<li><code>metadata.json</code> - метаданные байткода</li>
+<li><code>string.json</code> - все строки</li>
+</ul>
+<p>Ожидая увидеть что-то вразумительное в <code>.hasm</code> файле вы увидите вот это:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">LoadConstUndefined</span>  	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="nx">Call1</span>               	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">2</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="nx">GetGlobalObject</span>     	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="nx">PutById</span>             	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">0</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">UInt8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">UInt16</span><span class="o">:</span><span class="mi">24355</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="nx">Oper</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">:</span> <span class="nb">String</span><span class="p">(</span><span class="mi">24355</span><span class="p">)</span> <span class="s1">&#39;__BUNDLE_START_TIME__&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">LoadConstFalse</span>      	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="nx">PutById</span>             	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">0</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">UInt8</span><span class="o">:</span><span class="mi">2</span><span class="p">,</span> <span class="nx">UInt16</span><span class="o">:</span><span class="mi">21147</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="nx">Oper</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">:</span> <span class="nb">String</span><span class="p">(</span><span class="mi">21147</span><span class="p">)</span> <span class="s1">&#39;__DEV__&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">GetById</span>             	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">5</span><span class="p">,</span> <span class="nx">UInt8</span><span class="o">:</span><span class="mi">4</span><span class="p">,</span> <span class="nx">UInt16</span><span class="o">:</span><span class="mi">19169</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="nx">Oper</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">:</span> <span class="nb">String</span><span class="p">(</span><span class="mi">19169</span><span class="p">)</span> <span class="s1">&#39;process&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">JmpTrue</span>             	<span class="nx">Addr8</span><span class="o">:</span><span class="mi">5</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="nx">NewObject</span>           	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="nx">PutById</span>             	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">0</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">UInt8</span><span class="o">:</span><span class="mi">3</span><span class="p">,</span> <span class="nx">UInt16</span><span class="o">:</span><span class="mi">19169</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="nx">Oper</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">:</span> <span class="nb">String</span><span class="p">(</span><span class="mi">19169</span><span class="p">)</span> <span class="s1">&#39;process&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">LoadConstString</span>     	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">UInt16</span><span class="o">:</span><span class="mi">15211</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="nx">Oper</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">:</span> <span class="nb">String</span><span class="p">(</span><span class="mi">15211</span><span class="p">)</span> <span class="s1">&#39;&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">PutById</span>             	<span class="nx">Reg8</span><span class="o">:</span><span class="mi">0</span><span class="p">,</span> <span class="nx">Reg8</span><span class="o">:</span><span class="mi">1</span><span class="p">,</span> <span class="nx">UInt8</span><span class="o">:</span><span class="mi">4</span><span class="p">,</span> <span class="nx">UInt16</span><span class="o">:</span><span class="mi">24366</span>
+</span></span><span class="line"><span class="cl"><span class="p">;</span> <span class="nx">Oper</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">:</span> <span class="nb">String</span><span class="p">(</span><span class="mi">24366</span><span class="p">)</span> <span class="s1">&#39;__METRO_GLOBAL_PREFIX__&#39;</span>
+</span></span></code></pre></div><p>И это будет файл всего лишь на <strong>1918555 строк</strong>. Справедливости ради, скажу, что раскурив официальный мануал и помедитировав n-дцать часов над этим всем, можно начать понимать что происходит и даже построить некоторые связи, найти точку входа и худо-бедно разобрать логику. Но без специального инструмента, который сделает все рутинные операции за вас - это титанический труд. Это не jadx, не IDA Pro и даже не архивы спецслужб&hellip; Не стоит вскрывать эту тему 😁</p>
+<p>И все же польза от этой утилиты есть. Она дает нам строки, в которых можно найти что-то полезное. Адреса отладочных контуров, ключи для API, пароль администратора&hellip; Кто знает. Формат файла со строками, тоже не слишком приятный, но жить можно:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">4494</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;isUTF16&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;twenty_five_years&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">4495</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;isUTF16&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;https://developer.mozilla.org/docs/Web/CSS/-ms-scroll-limit-y-min&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">4496</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;isUTF16&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;minimal&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="err">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">]</span>
+</span></span></code></pre></div><p>Но этого мало и полноценное исследование безопасности на основании одного файла <code>string.json</code>, не построишь. Что-то можно накопать из <code>AndroidManifest.xml</code> и &ldquo;прилегающих территорий&rdquo;. Например зарепортить <code>android:allowBackup=&quot;true&quot;</code> или бездарно составленный <code>network_security_config.xml</code>, но опять же это все детский сад.</p>
+<p>Остается один вариант - тестирование методом черного ящика. Мысль очевидная, но не всем исследователям безопасности мобильных приложений этот подход привычен. Так-то декомпилировал код и сиди корявую джаву кури, а в случае с черным ящиком - нужно думать. Много. А еще понимать как работают те или иные механизмы внутри приложения.</p>
+<h2 id="вносите-черный-ящик">Вносите черный ящик</h2>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/r7IE6v7qHgE?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+
+<p>Начать исследование методом черного ящика лучше всего с анализа трафика. Это даст вам много информации о внутреннем устройстве моделей, методах их обработки, также может дать информацию о параметрах deeplink-ов и применяемых методах шифрования. Поэтому, трафик - наше все. Но не только трафик, а также его <strong>отсутствие</strong> дает полезную информацию. Например, если при установке пин-кода не улетает никаких запросов, значит этот механизм работает локально, а это вполне себе уязвимость, которую можно попробовать проэксплуатировать. Следствием из предыдущей уязвимости может быть отсутствие какого-либо шифрования токена для доступа к API. Если приложение делает запросы к серверу еще до перехода на главный экран, то есть вероятность, что токен хранится как попало (а точнее в базе данных RKStorage в директории приложения) и это тоже можно и нужно репортить. Определенную пользу может принести подмена ответов от сервера чтобы посмотреть как приложение реагирует на те или иные данные, что тоже может вскрыть какие-то аномалии приводящие к уязвимостям. Вариантов вагон, главное не унывать.</p>
+<p>Но не все любят черный ящик, и поэтому, если вас прямо тошнит от самой мысли о таком типе тестирования то <del>вон из профессии</del> могу предложить один вариант, как это ящик немного обелить. Следите за руками. Если есть приложение и есть API, то велика вероятность, что есть сайт. А сайт это JS, а JS это <del>жопа</del> возможность посмотреть на логику работы разных частей системы. Может статься так, что приложение писали те же самые фронтендеры, что красили кнопки на сайте. Но даже если это не так, то накопать полезного посмотрев код фронтенда все равно можно. И вот blackbox уже начинает выглядеть не таким страшным. Приведу пример. В API могут быть методы, до которых вы никогда не дойдете тыкая интерфейс мобильного приложения. Или никогда не увидите какие-то параметры методов, потому что они или не используются в мобильном приложении или используются, но только для учеток c определенной ролью. Которой у вас нет. Поэтому, найти полную реализацию API со всеми параметрами было бы неплохо. Как это сделать? Смотреть в браузере JS сейчас практически бесполезно. Чаще всего там будет обфусцированный бандл размером 50к строк, который не приведет в порядок даже js beautifier. И тут в дело вступает человеческий фактор.</p>
+<p>Разработчики не пишут код без ошибок (внезапно!) и ошибки это нужно отправлять в какой-то трекер, потом разбирать, а значит нужен какой-то map-файл, который бы помогал по обфусцированному коду получать нормальный. Вы наверняка знакомы с map-файлами Proguard-а. То же самое есть в мире фронтенда. Что еще есть в мире фронтенда? То, что эти файлы часто лежат рядом с JS бандлами и ждут, пока вы их скачаете и получите оригинальный код. Как ни странно, среди фронтенд-разработчиков есть целая каста людей, которые выступают за обязательное размещение map-файлов рядом с приложением. Спасибо им за это 🤣</p>
+<p>Естественно сумрачные гении давно придумали как автоматизировать выкачивание кода и есть несколько инструментов, которым достаточно скормить url, а они заботливо все скачают и положат в указанный каталог. И чаще всего это будет не JavaScript! А самый что ни на есть TypeScript. С оригинальными комментариями разрабочтиков, TODO-шками и прочими прелестями. Рекомендую. Порой такое смешное там пишут&hellip;
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/disobedient-react-native/comment.png" alt="/img/disobedient-react-native/comment.png"/>
+    </div>
+    <a href="/img/disobedient-react-native/comment.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+</p>
+<p>Софт для скачивания исходников с фронта:</p>
+<ul>
+<li><a href="https://github.com/rarecoil/unwebpack-sourcemap">unwebpack-sourcemap</a></li>
+<li><a href="https://github.com/alexkuz/restore-source-tree">restore-source-tree</a></li>
+</ul>
+<p>По ряду причин, я использую свою реализацию, но раньше пользовался каким-то из форков <code>unwebpack-sourcemap</code>. Впрочем, форк тоже пришлось запатчить, потому что он глючил на некоторых сайтах&hellip;</p>
+<h2 id="финальные-мысли">Финальные мысли</h2>
+<p>Как видите, на любого хитрого грека найдется свой Харон ;) Главное не унывать, пробовать зайти с разных сторон и думать, думать, думать.</p>
+<p>Эта статья не претендует на какую-то супер экспертность в вопросах разматывания приложений на ReactNative. Она написана, чтобы начать конструктивную дискуссию в русскоговорящем сообществе исследователей безопасности мобильных приложений, и я буду рад если вы поделитесь своим опытом исследования приложений написанных с помощью этой технологии.</p>
+<p>Удачи, и пусть вам никогда не попадется приложение на ReactNative 😅</p>
+<h1 id="ссылки">Ссылки</h1>
+<ul>
+<li><a href="https://suam.wtf/posts/react-native-application-static-analysis-en/">React Native Application Static Analysis</a></li>
+<li><a href="https://medium.com/@rarecoil/spa-source-code-recovery-by-un-webpacking-source-maps-ef830fc2351d">SPA source code recovery by un-Webpacking source maps</a></li>
+</ul>
+          
+          
+
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            <a href="http://localhost:1313/ru/tags/mobile/">mobile</a>&nbsp;<a href="http://localhost:1313/ru/tags/reactnative/">reactnative</a>&nbsp;<a href="http://localhost:1313/ru/tags/tutorial/">tutorial</a>&nbsp;
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fdisobedient-react-native%2f&amp;text=%d0%9d%d0%b5%d0%bf%d0%be%d0%ba%d0%be%d1%80%d0%bd%d1%8b%d0%b9%20ReactNative&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fdisobedient-react-native%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fdisobedient-react-native%2f&amp;title=%d0%9d%d0%b5%d0%bf%d0%be%d0%ba%d0%be%d1%80%d0%bd%d1%8b%d0%b9%20ReactNative" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fdisobedient-react-native%2f&amp;title=%d0%9d%d0%b5%d0%bf%d0%be%d0%ba%d0%be%d1%80%d0%bd%d1%8b%d0%b9%20ReactNative" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fdisobedient-react-native%2f&amp;title=%d0%9d%d0%b5%d0%bf%d0%be%d0%ba%d0%be%d1%80%d0%bd%d1%8b%d0%b9%20ReactNative" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fdisobedient-react-native%2f&amp;description=%d0%9d%d0%b5%d0%bf%d0%be%d0%ba%d0%be%d1%80%d0%bd%d1%8b%d0%b9%20ReactNative" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fdisobedient-react-native%2f&amp;subject=%d0%9d%d0%b5%d0%bf%d0%be%d0%ba%d0%be%d1%80%d0%bd%d1%8b%d0%b9%20ReactNative" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/ru/posts/frida17-migration/" class="see-also-item">
+                  <span class="see-also-item-title">Миграция на Frida 17</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/haproxyfying-them-all/" class="see-also-item">
+                  <span class="see-also-item-title">Отлучаем сервисы от 443-го порта</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/pin-code-authentication-rfc/" class="see-also-item">
+                  <span class="see-also-item-title">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/how-to-join-mobilesec-2024/" class="see-also-item">
+                  <span class="see-also-item-title">Как вкатиться в безопасность android приложений в 2024</span>
+                  
+                </a>
+              
+            </div>
+          
+        
+      </article>
+
+      
+        
+          <a href="http://localhost:1313/ru/posts/oppo-a16-easy-root/" class="nav-side-arrow nav-side-prev" title="Как получить root права на OPPO A16" aria-label="Предыдущий: Как получить root права на OPPO A16">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="http://localhost:1313/ru/posts/string-pool/" class="nav-side-arrow nav-side-next" title="Бассейн со строками" aria-label="Следующий: Бассейн со строками">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="http://localhost:1313/ru/posts/oppo-a16-easy-root/" data-bs-toggle="tooltip" data-bs-placement="top" title="Как получить root права на OPPO A16"><i class="fas fa-chevron-left"></i> Предыдущий</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next">
+              <a href="http://localhost:1313/ru/posts/string-pool/" data-bs-toggle="tooltip" data-bs-placement="top" title="Бассейн со строками">Следующий <i class="fas fa-chevron-right"></i></a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
+  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
+    </div>
+    <nav class="toc-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#простой-случай">Простой случай</a></li>
+    <li><a href="#как-бывает-на-самом-деле">Как бывает на самом деле</a></li>
+    <li><a href="#добро-пожаловать-в-грецию">Добро пожаловать в Грецию</a></li>
+    <li><a href="#вносите-черный-ящик">Вносите черный ящик</a></li>
+    <li><a href="#финальные-мысли">Финальные мысли</a></li>
+  </ul>
+</nav></nav>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/ru/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

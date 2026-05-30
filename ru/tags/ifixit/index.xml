@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Ifixit on (не)Уникальный опыт</title>
+		<link>http://localhost:1313/ru/tags/ifixit/</link>
+		<description>Recent content in Ifixit on (не)Уникальный опыт</description>
+		<generator>Hugo</generator>
+		<language>ru-ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 26 Oct 2024 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/ru/tags/ifixit/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Сломалась кнопка на наушниках zKissfashion</title>
+				<link>http://localhost:1313/ru/posts/zkissfashion-headphones-fix/</link>
+				<pubDate>Sat, 26 Oct 2024 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/ru/posts/zkissfashion-headphones-fix/</guid>
+				<description>&lt;p&gt;Попались мне на ремонт максимально китайские наушники &amp;ldquo;&lt;em&gt;zKissfashion Наушники беспроводные с микрофоном zKissfashion BE1201, Bluetooth, зеленый&lt;/em&gt;&amp;rdquo;, цена которым 500 рублей. Сломалась кнопка уменьшения громкости. Резонный вопрос: зачем их вообще чинить за такую цену? Не проще ли выкинуть и купить новые? Наверное. Но я решил, что смогу их починить просто потому что я могу. А заодно расскажу вам как они разбираются и покажу как там все устроено внутри (листингов из дизассемблера не будет, я обещаю).&#xA;&lt;img src=&#34;http://localhost:1313/img/zkissfashion-headphones-fix/kdpv.webp&#34; alt=&#34;&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Вздулся аккумулятор на IQAir AirVisual Pro</title>
+				<link>http://localhost:1313/ru/posts/airvisual-pro-acc/</link>
+				<pubDate>Sat, 26 Dec 2020 13:32:56 +0300</pubDate>
+				<guid>http://localhost:1313/ru/posts/airvisual-pro-acc/</guid>
+				<description>&lt;p&gt;Пару лет назад я загорелся идеей мониторинга качества воздуха и уровня углекислого газа. Решив, что у меня не так много свободного времени, я не стал как обычно колхозить свое ноу-хау и &lt;del&gt;по советам в интернете&lt;/del&gt; после тщательного изучения вариантов купил &lt;a href=&#34;https://www.iqair.com/air-quality-monitors/airvisual-pro&#34;&gt;AirVisual Pro&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/img/air-visual-acc/AVP_Per_6_041119.png&#34; alt=&#34;avp&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Выглядело все страшно красиво и имело такую же страшную цену. Гарантию на сей девайс мне дали - 2 года. Хотя за его цену, как мне кажется, они должны давать лет 10 гарантии и пожизненную улыбку.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

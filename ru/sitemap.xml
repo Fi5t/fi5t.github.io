@@ -1,86 +1,93 @@
+
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://fi5t.xyz/</loc>
-    <lastmod>2025-11-14T00:00:00+00:00</lastmod>
+    <lastmod>2026-05-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/"
+                />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
                 href="https://fi5t.xyz/en/"
                 />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/"
-                />
+  </url><url>
+    <loc>https://fi5t.xyz/posts/ai-for-mobile-offensive/</loc>
+    <lastmod>2026-05-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://fi5t.xyz/posts/</loc>
-    <lastmod>2025-11-14T00:00:00+00:00</lastmod>
+    <lastmod>2026-05-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/posts/"
+                />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
                 href="https://fi5t.xyz/en/posts/"
                 />
+  </url><url>
+    <loc>https://fi5t.xyz/tags/</loc>
+    <lastmod>2026-05-30T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/posts/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/"
+                />
+  </url><url>
+    <loc>https://fi5t.xyz/tags/%D1%84%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D0%B8%D1%8F/</loc>
+    <lastmod>2026-05-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://fi5t.xyz/posts/injection-for-an-athlete/</loc>
     <lastmod>2025-11-14T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/posts/injection-for-an-athlete/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/posts/injection-for-an-athlete/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/posts/injection-for-an-athlete/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/posts/injection-for-an-athlete/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/tags/android/</loc>
     <lastmod>2025-09-21T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/android/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/android/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/android/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/android/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/tags/python/</loc>
     <lastmod>2025-09-21T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://fi5t.xyz/tags/</loc>
-    <lastmod>2025-09-21T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/"
-                />
-  </url><url>
     <loc>https://fi5t.xyz/tags/tutorial/</loc>
     <lastmod>2025-09-21T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/tutorial/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/tutorial/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/tutorial/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/tutorial/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/frida17-migration/</loc>
@@ -96,13 +103,13 @@
     <lastmod>2024-11-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/backend/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/backend/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/backend/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/backend/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/haproxyfying-them-all/</loc>
@@ -112,13 +119,13 @@
     <lastmod>2024-11-07T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/mobile/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/mobile/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/mobile/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/mobile/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/tags/%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0/</loc>
@@ -143,13 +150,13 @@
     <lastmod>2024-08-14T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/security/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/security/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/security/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/security/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/three-random-bugs/</loc>
@@ -176,46 +183,43 @@
     <loc>https://fi5t.xyz/posts/not-only-programmers-way/</loc>
     <lastmod>2023-08-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://fi5t.xyz/tags/%D1%84%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D0%B8%D1%8F/</loc>
-    <lastmod>2023-08-30T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://fi5t.xyz/tags/research/</loc>
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/research/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/research/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/research/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/research/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/evolution-of-vulnerabilities-in-android-apps/</loc>
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/posts/evolution-of-vulnerabilities-in-android-apps/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/posts/evolution-of-vulnerabilities-in-android-apps/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/posts/evolution-of-vulnerabilities-in-android-apps/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/posts/evolution-of-vulnerabilities-in-android-apps/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/mobile-apps-security/</loc>
     <lastmod>2023-05-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/posts/mobile-apps-security/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/posts/mobile-apps-security/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/posts/mobile-apps-security/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/posts/mobile-apps-security/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/tags/sdr/</loc>
@@ -309,13 +313,13 @@
     <lastmod>2021-08-20T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/drozer/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/drozer/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/drozer/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/drozer/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/drozer-emu-workarounds/</loc>
@@ -331,39 +335,39 @@
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/kotlin/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/kotlin/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/kotlin/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/kotlin/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/tags/ktor/</loc>
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/tags/ktor/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/tags/ktor/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/tags/ktor/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/tags/ktor/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/reverse-proxy-with-mtls-and-ktor/</loc>
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/posts/reverse-proxy-with-mtls-and-ktor/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/posts/reverse-proxy-with-mtls-and-ktor/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/posts/reverse-proxy-with-mtls-and-ktor/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/posts/reverse-proxy-with-mtls-and-ktor/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/posts/ktor-on-backend/</loc>
@@ -385,13 +389,13 @@
     <lastmod>2020-08-04T14:13:10+03:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/posts/drozer-on-mac/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/posts/drozer-on-mac/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/posts/drozer-on-mac/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/posts/drozer-on-mac/"
                 />
   </url><url>
     <loc>https://fi5t.xyz/tags/tink/</loc>
@@ -418,13 +422,13 @@
     <loc>https://fi5t.xyz/categories/</loc>
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://fi5t.xyz/en/categories/"
+                hreflang="ru-ru"
+                href="https://fi5t.xyz/categories/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
-                href="https://fi5t.xyz/categories/"
+                hreflang="en"
+                href="https://fi5t.xyz/en/categories/"
                 />
   </url>
 </urlset>

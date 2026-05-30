@@ -1,0 +1,1002 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Overview of all pages with tags, ordered by tag</title>
+
+  <meta name="description" content="A full overview of all pages with tags, ordered by tag, such as: android, безопасность, mobile, tutorial, security, философия, backend, biometrics, python, rtfm, drozer, ifixit, …">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "http://localhost:1313/"
+}
+</script>
+
+<meta property="og:url" content="http://localhost:1313/ru/tags/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Tags">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="website">
+
+<link rel="canonical" href="http://localhost:1313/ru/tags/" />
+  <meta name="twitter:title" content="Tags" />
+  <meta name="twitter:image" content="http://localhost:1313/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="http://localhost:1313/ru/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/ru/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+              
+                <li class="nav-item" >
+                  <a class="nav-link" href="http://localhost:1313/en/tags/">en</a>
+                </li>
+              
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="http://localhost:1313/ru/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="tags-heading">
+              
+              
+                <h1>Tags</h1>
+              
+              
+              
+                <hr class="small">
+              
+              
+
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+
+
+
+
+<div class="container" role="main">
+  <div class="row">
+    <div class="col-md-10 offset-md-1">
+      
+      <div class="terms-list">
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/android/">
+                android
+              </a>
+              <span class="terms-item-count">20</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/frida17-migration/" class="terms-item-page">Миграция на Frida 17</a>
+              
+                <a href="http://localhost:1313/ru/posts/pin-code-authentication-rfc/" class="terms-item-page">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a>
+              
+                <a href="http://localhost:1313/ru/posts/jetpack-compose-navigation-bugs/" class="terms-item-page">Android Jetpack Navigation: Go Even Deeper</a>
+              
+                <a href="http://localhost:1313/ru/posts/three-random-bugs/" class="terms-item-page">Три случайных уязвимости</a>
+              
+                <a href="http://localhost:1313/ru/posts/cve-2023-40121/" class="terms-item-page">CVE-2023-40121</a>
+              
+                <a href="http://localhost:1313/ru/posts/sslpinning-holy-cow/" class="terms-item-page">Святая корова SSL Pinning-а</a>
+              
+                <a href="http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/" class="terms-item-page">Как вкатиться в безопасность android приложений в 2024</a>
+              
+                <a href="http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/" class="terms-item-page">OWASP Mobile Top Ten 2023</a>
+              
+                <a href="http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/" class="terms-item-page">Эволюция уязвимостей в приложениях для Android</a>
+              
+                <a href="http://localhost:1313/ru/posts/mobile-apps-security/" class="terms-item-page">Безопасность мобильных приложений и устройств</a>
+              
+                <a href="http://localhost:1313/ru/posts/deobfuscation-in-the-mind/" class="terms-item-page">Деобфускация в уме: Часть 1</a>
+              
+                <a href="http://localhost:1313/ru/posts/string-pool/" class="terms-item-page">Бассейн со строками</a>
+              
+                <a href="http://localhost:1313/ru/posts/oppo-a16-easy-root/" class="terms-item-page">Как получить root права на OPPO A16</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometric-underauthentication/" class="terms-item-page">Биометрическая недоаутентификация</a>
+              
+                <a href="http://localhost:1313/ru/posts/poisonous-ecosystem/" class="terms-item-page">Ядовитая экосистема</a>
+              
+                <a href="http://localhost:1313/ru/posts/neoquest2022-writeup-task7/" class="terms-item-page">NeoQUEST 2022: Задание 7</a>
+              
+                <a href="http://localhost:1313/ru/posts/android-13-preview-security/" class="terms-item-page">Android 13 Developer Preview 1: Что там по безопасности?</a>
+              
+                <a href="http://localhost:1313/ru/posts/intercept-android-traffic/" class="terms-item-page">Перехват трафика в Android. Большой гайд.</a>
+              
+                <a href="http://localhost:1313/ru/posts/drozer-emu-workarounds/" class="terms-item-page">Drozer, эмулятор и эльфийские костыли</a>
+              
+                <a href="http://localhost:1313/ru/posts/drozer-on-mac/" class="terms-item-page">Старый Drozer MacOS не испортит</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/backend/">
+                backend
+              </a>
+              <span class="terms-item-count">4</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/haproxyfying-them-all/" class="terms-item-page">Отлучаем сервисы от 443-го порта</a>
+              
+                <a href="http://localhost:1313/ru/posts/reverse-proxy-with-mtls-and-ktor/" class="terms-item-page">Создаем reverse proxy с mTLS на Ktor</a>
+              
+                <a href="http://localhost:1313/ru/posts/ktor-on-backend/" class="terms-item-page">Kotlin ❤️ Backend</a>
+              
+                <a href="http://localhost:1313/ru/posts/choose-hardware-configuration/" class="terms-item-page">Как выбрать сервер для web приложения</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/biometrics/">
+                biometrics
+              </a>
+              <span class="terms-item-count">4</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/biometric-underauthentication/" class="terms-item-page">Биометрическая недоаутентификация</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-attacks/" class="terms-item-page">Часть 3: Атаки на биометрические системы</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-in-android/" class="terms-item-page">Часть 2: Как устроена биометрия в Android</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-how-it-works/" class="terms-item-page">Часть 1: Как работают системы биометрической аутентификации</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/books/">
+                books
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/masters-of-doom/" class="terms-item-page">Повелители DOOM</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/conferences/">
+                conferences
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/jug-conferences-review/" class="terms-item-page">Что нового я узнал на конференциях от JUG.RU</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/ctf/">
+                ctf
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/neoquest2022-writeup-task7/" class="terms-item-page">NeoQUEST 2022: Задание 7</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/cve/">
+                cve
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/cve-2023-40121/" class="terms-item-page">CVE-2023-40121</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/drozer/">
+                drozer
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/drozer-emu-workarounds/" class="terms-item-page">Drozer, эмулятор и эльфийские костыли</a>
+              
+                <a href="http://localhost:1313/ru/posts/drozer-on-mac/" class="terms-item-page">Старый Drozer MacOS не испортит</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/firmware/">
+                firmware
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/oppo-a16-easy-root/" class="terms-item-page">Как получить root права на OPPO A16</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/frida/">
+                frida
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/neoquest2022-writeup-task7/" class="terms-item-page">NeoQUEST 2022: Задание 7</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/ifixit/">
+                ifixit
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/zkissfashion-headphones-fix/" class="terms-item-page">Сломалась кнопка на наушниках zKissfashion</a>
+              
+                <a href="http://localhost:1313/ru/posts/airvisual-pro-acc/" class="terms-item-page">Вздулся аккумулятор на IQAir AirVisual Pro</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/ios/">
+                ios
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/iphone-x-jailbreak/" class="terms-item-page">Как установить jailbreak на iPhone X</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/jailbreak/">
+                jailbreak
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/iphone-x-jailbreak/" class="terms-item-page">Как установить jailbreak на iPhone X</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/jvm/">
+                jvm
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/string-pool/" class="terms-item-page">Бассейн со строками</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/kotlin/">
+                kotlin
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/reverse-proxy-with-mtls-and-ktor/" class="terms-item-page">Создаем reverse proxy с mTLS на Ktor</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/ktor/">
+                ktor
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/reverse-proxy-with-mtls-and-ktor/" class="terms-item-page">Создаем reverse proxy с mTLS на Ktor</a>
+              
+                <a href="http://localhost:1313/ru/posts/ktor-on-backend/" class="terms-item-page">Kotlin ❤️ Backend</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/lifestyle/">
+                lifestyle
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/2024-year-in-review/" class="terms-item-page">Этот все, несите следующего</a>
+              
+                <a href="http://localhost:1313/ru/posts/retrospective/" class="terms-item-page">Ретроспектива 2020</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/mitm/">
+                mitm
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/sslpinning-holy-cow/" class="terms-item-page">Святая корова SSL Pinning-а</a>
+              
+                <a href="http://localhost:1313/ru/posts/intercept-android-traffic/" class="terms-item-page">Перехват трафика в Android. Большой гайд.</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/mobile/">
+                mobile
+              </a>
+              <span class="terms-item-count">12</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/pin-code-authentication-rfc/" class="terms-item-page">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a>
+              
+                <a href="http://localhost:1313/ru/posts/cve-2023-40121/" class="terms-item-page">CVE-2023-40121</a>
+              
+                <a href="http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/" class="terms-item-page">Как вкатиться в безопасность android приложений в 2024</a>
+              
+                <a href="http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/" class="terms-item-page">OWASP Mobile Top Ten 2023</a>
+              
+                <a href="http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/" class="terms-item-page">Эволюция уязвимостей в приложениях для Android</a>
+              
+                <a href="http://localhost:1313/ru/posts/mobile-apps-security/" class="terms-item-page">Безопасность мобильных приложений и устройств</a>
+              
+                <a href="http://localhost:1313/ru/posts/disobedient-react-native/" class="terms-item-page">Непокорный ReactNative</a>
+              
+                <a href="http://localhost:1313/ru/posts/android-13-preview-security/" class="terms-item-page">Android 13 Developer Preview 1: Что там по безопасности?</a>
+              
+                <a href="http://localhost:1313/ru/posts/intercept-android-traffic/" class="terms-item-page">Перехват трафика в Android. Большой гайд.</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-attacks/" class="terms-item-page">Часть 3: Атаки на биометрические системы</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-in-android/" class="terms-item-page">Часть 2: Как устроена биометрия в Android</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-how-it-works/" class="terms-item-page">Часть 1: Как работают системы биометрической аутентификации</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/openapi/">
+                openapi
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/secret-technologies/" class="terms-item-page">Секретные технологии документирования API</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/python/">
+                python
+              </a>
+              <span class="terms-item-count">4</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/frida17-migration/" class="terms-item-page">Миграция на Frida 17</a>
+              
+                <a href="http://localhost:1313/ru/posts/haproxyfying-them-all/" class="terms-item-page">Отлучаем сервисы от 443-го порта</a>
+              
+                <a href="http://localhost:1313/ru/posts/python-security-pitfalls/" class="terms-item-page">Проблемы с безопасностью в Python</a>
+              
+                <a href="http://localhost:1313/ru/posts/python-eats-tink/" class="terms-item-page">Шифрование данных в Python без херни</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/reactnative/">
+                reactnative
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/disobedient-react-native/" class="terms-item-page">Непокорный ReactNative</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/research/">
+                research
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/" class="terms-item-page">Эволюция уязвимостей в приложениях для Android</a>
+              
+                <a href="http://localhost:1313/ru/posts/mobile-apps-security/" class="terms-item-page">Безопасность мобильных приложений и устройств</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/reverse_engineering/">
+                reverse_engineering
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/deobfuscation-in-the-mind/" class="terms-item-page">Деобфускация в уме: Часть 1</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/root/">
+                root
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/iphone-x-jailbreak/" class="terms-item-page">Как установить jailbreak на iPhone X</a>
+              
+                <a href="http://localhost:1313/ru/posts/oppo-a16-easy-root/" class="terms-item-page">Как получить root права на OPPO A16</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/rtfm/">
+                rtfm
+              </a>
+              <span class="terms-item-count">3</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-attacks/" class="terms-item-page">Часть 3: Атаки на биометрические системы</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-in-android/" class="terms-item-page">Часть 2: Как устроена биометрия в Android</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometrics-how-it-works/" class="terms-item-page">Часть 1: Как работают системы биометрической аутентификации</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/sdr/">
+                sdr
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/usrp-b200-mini-i-macos-m1/" class="terms-item-page">Заводим USRP B200-mini-i под macOS на M1</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/security/">
+                security
+              </a>
+              <span class="terms-item-count">6</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/jetpack-compose-navigation-bugs/" class="terms-item-page">Android Jetpack Navigation: Go Even Deeper</a>
+              
+                <a href="http://localhost:1313/ru/posts/three-random-bugs/" class="terms-item-page">Три случайных уязвимости</a>
+              
+                <a href="http://localhost:1313/ru/posts/evolution-of-vulnerabilities-in-android-apps/" class="terms-item-page">Эволюция уязвимостей в приложениях для Android</a>
+              
+                <a href="http://localhost:1313/ru/posts/mobile-apps-security/" class="terms-item-page">Безопасность мобильных приложений и устройств</a>
+              
+                <a href="http://localhost:1313/ru/posts/deobfuscation-in-the-mind/" class="terms-item-page">Деобфускация в уме: Часть 1</a>
+              
+                <a href="http://localhost:1313/ru/posts/string-pool/" class="terms-item-page">Бассейн со строками</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/tink/">
+                tink
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/python-eats-tink/" class="terms-item-page">Шифрование данных в Python без херни</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/tutorial/">
+                tutorial
+              </a>
+              <span class="terms-item-count">7</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/frida17-migration/" class="terms-item-page">Миграция на Frida 17</a>
+              
+                <a href="http://localhost:1313/ru/posts/haproxyfying-them-all/" class="terms-item-page">Отлучаем сервисы от 443-го порта</a>
+              
+                <a href="http://localhost:1313/ru/posts/usrp-b200-mini-i-macos-m1/" class="terms-item-page">Заводим USRP B200-mini-i под macOS на M1</a>
+              
+                <a href="http://localhost:1313/ru/posts/iphone-x-jailbreak/" class="terms-item-page">Как установить jailbreak на iPhone X</a>
+              
+                <a href="http://localhost:1313/ru/posts/disobedient-react-native/" class="terms-item-page">Непокорный ReactNative</a>
+              
+                <a href="http://localhost:1313/ru/posts/oppo-a16-easy-root/" class="terms-item-page">Как получить root права на OPPO A16</a>
+              
+                <a href="http://localhost:1313/ru/posts/reverse-proxy-with-mtls-and-ktor/" class="terms-item-page">Создаем reverse proxy с mTLS на Ktor</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="http://localhost:1313/ru/tags/writeup/">
+                writeup
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/biometric-underauthentication/" class="terms-item-page">Биометрическая недоаутентификация</a>
+              
+                <a href="http://localhost:1313/ru/posts/poisonous-ecosystem/" class="terms-item-page">Ядовитая экосистема</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="">
+                архитектура
+              </a>
+              <span class="terms-item-count">2</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/pin-code-authentication-rfc/" class="terms-item-page">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a>
+              
+                <a href="http://localhost:1313/ru/posts/secret-technologies/" class="terms-item-page">Секретные технологии документирования API</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="">
+                безопасность
+              </a>
+              <span class="terms-item-count">13</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/pin-code-authentication-rfc/" class="terms-item-page">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a>
+              
+                <a href="http://localhost:1313/ru/posts/cve-2023-40121/" class="terms-item-page">CVE-2023-40121</a>
+              
+                <a href="http://localhost:1313/ru/posts/how-to-join-mobilesec-2024/" class="terms-item-page">Как вкатиться в безопасность android приложений в 2024</a>
+              
+                <a href="http://localhost:1313/ru/posts/owasp-mobile-top-ten-2023/" class="terms-item-page">OWASP Mobile Top Ten 2023</a>
+              
+                <a href="http://localhost:1313/ru/posts/biometric-underauthentication/" class="terms-item-page">Биометрическая недоаутентификация</a>
+              
+                <a href="http://localhost:1313/ru/posts/poisonous-ecosystem/" class="terms-item-page">Ядовитая экосистема</a>
+              
+                <a href="http://localhost:1313/ru/posts/neoquest2022-writeup-task7/" class="terms-item-page">NeoQUEST 2022: Задание 7</a>
+              
+                <a href="http://localhost:1313/ru/posts/python-security-pitfalls/" class="terms-item-page">Проблемы с безопасностью в Python</a>
+              
+                <a href="http://localhost:1313/ru/posts/android-13-preview-security/" class="terms-item-page">Android 13 Developer Preview 1: Что там по безопасности?</a>
+              
+                <a href="http://localhost:1313/ru/posts/intercept-android-traffic/" class="terms-item-page">Перехват трафика в Android. Большой гайд.</a>
+              
+                <a href="http://localhost:1313/ru/posts/drozer-emu-workarounds/" class="terms-item-page">Drozer, эмулятор и эльфийские костыли</a>
+              
+                <a href="http://localhost:1313/ru/posts/reverse-proxy-with-mtls-and-ktor/" class="terms-item-page">Создаем reverse proxy с mTLS на Ktor</a>
+              
+                <a href="http://localhost:1313/ru/posts/drozer-on-mac/" class="terms-item-page">Старый Drozer MacOS не испортит</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="">
+                криптография
+              </a>
+              <span class="terms-item-count">1</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/python-eats-tink/" class="terms-item-page">Шифрование данных в Python без херни</a>
+              
+            </div>
+          </div>
+        
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="">
+                философия
+              </a>
+              <span class="terms-item-count">5</span>
+            </div>
+            <div class="terms-item-pages">
+              
+                <a href="http://localhost:1313/ru/posts/not-only-programmers-way/" class="terms-item-page">Путь программиста: альтернативный сценарий</a>
+              
+                <a href="http://localhost:1313/ru/posts/hard-times/" class="terms-item-page">Школа выживания в природных условиях</a>
+              
+                <a href="http://localhost:1313/ru/posts/masters-of-doom/" class="terms-item-page">Повелители DOOM</a>
+              
+                <a href="http://localhost:1313/ru/posts/programmers-way/" class="terms-item-page">Путь программиста</a>
+              
+                <a href="http://localhost:1313/ru/posts/choose-hardware-configuration/" class="terms-item-page">Как выбрать сервер для web приложения</a>
+              
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/ru/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

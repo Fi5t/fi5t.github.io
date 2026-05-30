@@ -1,0 +1,1129 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</title>
+
+  <meta name="description" content="Году эдак в 2021-м, мне по служебной необходимости понадобилось переосмыслить подход к аутентификации по пин-коду и сделать эту процедуру максимально безопасной настолько, насколько это вообще возможно для мобильных устройств. Получилось нечто вроде RFC. Я уже упоминал этот документ в видео &ldquo;Как взломать PIN-код | Теория, практика и векторы атаки&rdquo;, но тогда его публиковать было нельзя. Теперь можно.
+Приятного чтения!
+
+  
+
+
+  
+    
+      
+    
+    
+  
+
+
+">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "http://localhost:1313/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/#breadcrumb"
+  },
+  "name": "Аутентификация по короткому коду с поддержкой биометрии. Почти RFC",
+  "url": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/",
+      "name": "Аутентификация по короткому коду с поддержкой биометрии. Почти RFC",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "http://localhost:1313/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "http://localhost:1313/"
+  },
+  "dateCreated": "2024-11-07T00:00:00+00:00",
+  "dateModified": "2024-11-07T00:00:00+00:00",
+  "datePublished": "2024-11-07T00:00:00+00:00",
+  "description": "Году эдак в 2021-м, мне по служебной необходимости понадобилось переосмыслить подход к аутентификации по пин-коду и сделать эту процедуру максимально безопасной настолько, насколько это вообще возможно для мобильных устройств. Получилось нечто вроде RFC. Я уже упоминал этот документ в видео “Как взломать PIN-код | Теория, практика и векторы атаки”, но тогда его публиковать было нельзя. Теперь можно.\nПриятного чтения! ",
+  "headline": "Аутентификация по короткому коду с поддержкой биометрии. Почти RFC",
+  "image": "http://localhost:1313/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/"
+  },
+  "keywords": [
+    "android",
+    "mobile",
+    "безопасность",
+    "архитектура"
+  ],
+  "mainEntityOfPage": {
+    "@id": "http://localhost:1313/ru/posts/pin-code-authentication-rfc/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "http://localhost:1313/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT8M",
+  "wordCount": 1587
+}
+</script>
+
+
+<meta property="og:url" content="http://localhost:1313/ru/posts/pin-code-authentication-rfc/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Аутентификация по короткому коду с поддержкой биометрии. Почти RFC">
+	<meta property="og:description" content="Году эдак в 2021-м, мне по служебной необходимости понадобилось переосмыслить подход к аутентификации по пин-коду и сделать эту процедуру максимально безопасной настолько, насколько это вообще возможно для мобильных устройств. Получилось нечто вроде RFC. Я уже упоминал этот документ в видео “Как взломать PIN-код | Теория, практика и векторы атаки”, но тогда его публиковать было нельзя. Теперь можно.
+Приятного чтения!">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-11-07T00:00:00+00:00">
+		<meta property="article:modified_time" content="2024-11-07T00:00:00+00:00">
+		<meta property="article:tag" content="Android">
+		<meta property="article:tag" content="Mobile">
+		<meta property="article:tag" content="Безопасность">
+		<meta property="article:tag" content="Архитектура">
+
+<link rel="canonical" href="http://localhost:1313/ru/posts/pin-code-authentication-rfc/" />
+  <meta name="twitter:title" content="Аутентификация по короткому коду с поддержкой биометрии. Почти RFC" />
+  <meta name="twitter:description" content="Году эдак в 2021-м, мне по служебной необходимости понадобилось переосмыслить подход к аутентификации по пин-коду и сделать эту процедуру максимально безопасной настолько, насколько это вообще …">
+  <meta name="twitter:image" content="http://localhost:1313/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="http://localhost:1313/ru/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+        <span class="fas fa-list"></span>
+      </button>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/ru/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="http://localhost:1313/ru/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано ноября 7, 2024
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;8&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1587&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p>Году эдак в 2021-м, мне по служебной необходимости понадобилось переосмыслить подход к аутентификации по пин-коду и сделать эту процедуру максимально безопасной настолько, насколько это вообще возможно для мобильных устройств. Получилось нечто вроде RFC. Я уже упоминал этот документ в видео <a href="https://www.youtube.com/watch?v=Tpsau_jQK1U">&ldquo;Как взломать PIN-код | Теория, практика и векторы атаки&rdquo;</a>, но тогда его публиковать было нельзя. Теперь можно.</p>
+<p>Приятного чтения!
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/kdpv.png" alt="/img/pin-code-authentication/kdpv.png"/>
+    </div>
+    <a href="/img/pin-code-authentication/kdpv.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+</p>
+<div>
+    <br>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#контекст">Контекст</a></li>
+    <li><a href="#особенности-платформ">Особенности платформ</a>
+      <ul>
+        <li><a href="#android">Android</a></li>
+        <li><a href="#ios">iOS</a></li>
+      </ul>
+    </li>
+    <li><a href="#решение">Решение</a>
+      <ul>
+        <li><a href="#изменения-в-процедуре-регистрации">Изменения в процедуре регистрации</a></li>
+        <li><a href="#создание-пин-кода">Создание пин-кода</a></li>
+        <li><a href="#аутентификация-по-пин-коду">Аутентификация по пин-коду</a></li>
+        <li><a href="#смена-пин-кода">Смена пин-кода</a></li>
+        <li><a href="#операции-для-работы-с-пин-кодом">Операции для работы с пин-кодом</a></li>
+        <li><a href="#биометрическая-аутентификация">Биометрическая аутентификация</a></li>
+        <li><a href="#последствия">Последствия</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    <br>
+</div>
+<h2 id="контекст">Контекст</h2>
+<p>В мобильных операционных системах есть два типа аутентификации, которые нас интересуют: короткий код (пин-код) и биометрические данные. Безопасность этих типов аутентификации обеспечивается операционной системой, что делает их надежными. По крайней мере до тех пор, пока работают механизмы безопасности ОС и устройства.</p>
+<p>В нашем случае, есть требование - реализовать аутентификацию по пин-коду <strong>внутри</strong> приложения, что полностью нивелирует системные механизмы безопасности и заставляет нас реализовывать свои.</p>
+<p>Рассмотрим модель продвинутого злоумышленника и доступные ему векторы атак от которых мы пытаемся защититься описанными выше методами аутентификации.</p>
+<blockquote>
+<p><strong>Алиса</strong> оставила свой разблокированный смартфон на столе, чем и воспользовался <strong>Чак</strong>. Он сразу открыл наше приложение и увидел, что оно закрыто биометрической аутентификацией. При этом все еще оставалась возможность входа по короткому коду, который был реализован внутри приложения и подразумевал локальную проверку ввода. Далее <strong>Чак</strong> подключил смартфон <strong>Алисы</strong> к своему компьютеру и каким-то образом получил возможность динамической инструментации кода. После чего был написан скрипт для подбора пин-кода, который еще и обнулял счетчик попыток. Спустя некоторое время, пин-код был подобран и Чак успешно попал в приложение, перевел все деньги Алисы в &ldquo;Фонд Озеленения Луны&rdquo; и вернул смартфон на место. Алиса в этот момент доедала круассан в соседнем кафе&hellip;</p>
+</blockquote>
+<p>Атака стала возможной потому что в отличие от биометрии, которая задействует системные механизмы безопасности, кастомная реализация пин-кода внутри приложения не может полагаться на системные механизмы безопасности, т.к. приложение полностью контролируется злоумышленником.</p>
+<h2 id="особенности-платформ">Особенности платформ</h2>
+<h3 id="android">Android</h3>
+<p>Хранить данные безопасно можно только в зашифрованном виде, при этом ключи шифрования должны изначально генерироваться и храниться в аппаратном хранилище - AndroidKeyStore. В случае аутентификации по системному пин-коду или биометрии есть возможность ограничить доступ приложения к этим ключам шифрования. Для осуществления криптографической операции потребуется ввод системного пин-кода или биометрических данных. В случае кастомного пин-кода эта модель безопасности перестает работать, т.к. несмотря на недоступностью ключевого материала самому приложению, оно все еще может выполнять криптографические операции с этими ключами без каких-либо ограничений со стороны системы.</p>
+<h3 id="ios">iOS</h3>
+<p>Здесь ситуация почти аналогичная. Keychain, является надежным хранилищем данных только тогда, когда доступ к этим данным ограничен системными механизмами аутентификации. Это задается с помощью атрибутов в роли которых могут выступать: TouchID/FaceID и системный пин- код. В нашем случае эти механизмы безопасности нивелируются кастомной реализацией пин-кода внутри приложения.</p>
+<h2 id="решение">Решение</h2>
+<p>Все операции по созданию, проверке и изменению пин-кода нужно перенести на сервер. Вариантом локальной аутентификации должна остаться только биометрическая.</p>
+<h3 id="изменения-в-процедуре-регистрации">Изменения в процедуре регистрации</h3>
+<p>
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/reg.svg" alt="/img/pin-code-authentication/reg.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/reg.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+После этапа с OTP, вместо выдачи пары токенов <strong>access_token</strong> &amp; <strong>refresh_token</strong>, добавляется этап установки пин-кода, для которого выдается отдельный <strong>pin_token</strong>, имеющий разрешение на вызов методов касающихся только создания и пин-кода и верификации.</p>
+<style>
+  #callout {
+    background: #2E3135;
+    padding: 1.5em 1.25em;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+  }
+  #callout-inner {
+    margin-left: 1em;
+  }
+  @media (max-width: 767px) {
+    #callout {
+    padding: 1.5em 0.75em 1.5em 0.6em;
+    }
+    #callout-inner {
+      margin-left: 0.5em;
+    }
+  }
+</style>
+<br>
+<div id="callout" style="">
+  <div>🙈</div>
+	<div id="callout-inner">
+    Зачем нужен еще один токен? На этапе создания пин-кода еще не применены все требуемые механизмы безопасности (пин-код и/или биометрия), поэтому выдавать на этом этапе токен дающий доступ ко всем данным - плохая идея.
+  </div>
+</div>
+<br>
+<p>Потенциально существует два варианта реализации &ldquo;серверного&rdquo; пин-кода:</p>
+<ul>
+<li>Один пин-код на все устройства</li>
+<li>Для каждого устройства свой пин-код</li>
+</ul>
+<h4 id="один-пин-код-на-все-устройства">Один пин-код на все устройства</h4>
+<p>В этом случае, пин-код создается один раз при регистрации пользователя и далее, при добавлении нового устройства, пользователю не потребуется создавать пин-код заново. После успешного прохождения этапа OTP, клиент получит флаг <strong>has_pin=true</strong> и переведет пользователя сразу на этап проверки пин-кода.</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/one_pin.svg" alt="/img/pin-code-authentication/one_pin.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/one_pin.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<h4 id="для-каждого-устройства-свой-пин-код">Для каждого устройства свой пин-код</h4>
+<p><style>
+  #callout {
+    background: #2E3135;
+    padding: 1.5em 1.25em;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+  }
+  #callout-inner {
+    margin-left: 1em;
+  }
+  @media (max-width: 767px) {
+    #callout {
+    padding: 1.5em 0.75em 1.5em 0.6em;
+    }
+    #callout-inner {
+      margin-left: 0.5em;
+    }
+  }
+</style>
+<br>
+<div id="callout" style="">
+  <div>🧨</div>
+	<div id="callout-inner">
+    Этот подход не рекомендуется к использованию, т.к. уязвим к вектору атаки, описанному в секции &#34;Создание пин-кода&#34;. Оставлен в качестве возможной альтернативы, которая потребует дополнительных доработок модели безопасности для снижения описанных рисков.
+  </div>
+</div>
+<br>
+Этот случай отличается от предыдущего тем, что нам на этапе отправки OTP нужно также передать информацию об устройстве пользователя, чтобы создать для него новый пин-код. Это должен быть какой-то стабильный <strong>device_id</strong> который мы четко сможем ассоциировать с конкретным устройством пользователя для дальнейших проверок пин-кода.</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/many_pins.svg" alt="/img/pin-code-authentication/many_pins.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/many_pins.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<h4 id="описание-сущности-pin_">Описание сущности <em>pin_token</em></h4>
+<p>Токен представляет из себя массив размером 32 байта, сгенерированный с помощью максимально безопасного из доступных на платформе ГСПЧ и закодированный с помощью Base64.</p>
+<p>Пример такого токена:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">zxgCGiNHeE4hHZ7tlJH5PAX6BYmB1XpdM86+rV0hfw4=
+</span></span></code></pre></div><p>Должен быть сохранен на стороне клиента для дальнейшей аутентификации по пин-коду. С этим токеном можно вызвать следующие методы:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-http" data-lang="http"><span class="line"><span class="cl"><span class="nf">POST</span> <span class="nn">/pin/create</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span></span><span class="line"><span class="cl"><span class="n">Host</span><span class="o">:</span> <span class="l">backend.com</span>
+</span></span><span class="line"><span class="cl"><span class="n">Authorization</span><span class="o">:</span> <span class="l">Bearer zxgCGiNHeE4hHZ7tlJH5PAX6BYmB1XpdM86+rV0hfw4=</span>
+</span></span><span class="line"><span class="cl"><span class="err">{</span>
+</span></span><span class="line"><span class="cl"><span class="g">    &#34;pin_hash&#34;: &#34;9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0...&#34; 
+</span></span></span><span class="line"><span class="cl"><span class="g">}
+</span></span></span><span class="line"><span class="cl"><span class="g">
+</span></span></span><span class="line"><span class="cl"><span class="g">---
+</span></span></span><span class="line"><span class="cl"><span class="g">
+</span></span></span><span class="line"><span class="cl"><span class="g">HTTP/1.1 200 OK
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-http" data-lang="http"><span class="line"><span class="cl"><span class="nf">POST</span> <span class="nn">/pin/verify</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span></span><span class="line"><span class="cl"><span class="n">Host</span><span class="o">:</span> <span class="l">backend.com</span>
+</span></span><span class="line"><span class="cl"><span class="n">Authorization</span><span class="o">:</span> <span class="l">Bearer zxgCGiNHeE4hHZ7tlJH5PAX6BYmB1XpdM86+rV0hfw4=</span>
+</span></span><span class="line"><span class="cl"><span class="err">{</span>
+</span></span><span class="line"><span class="cl"><span class="g">    &#34;pin_hash&#34;: &#34;9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0...&#34;
+</span></span></span><span class="line"><span class="cl"><span class="g">}
+</span></span></span><span class="line"><span class="cl"><span class="g">---
+</span></span></span><span class="line"><span class="cl"><span class="g">HTTP/1.1 200 OK
+</span></span></span><span class="line"><span class="cl"><span class="g">{
+</span></span></span><span class="line"><span class="cl"><span class="g">    &#34;access_token&#34;: &#34;...&#34;
+</span></span></span><span class="line"><span class="cl"><span class="g">    &#34;refresh_token&#34;: &#34;...&#34;
+</span></span></span><span class="line"><span class="cl"><span class="g">}
+</span></span></span></code></pre></div><p>Описание этих запросов можно найти в следующей секции.</p>
+<style>
+  #callout {
+    background: #362F2A;
+    padding: 1.5em 1.25em;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+  }
+  #callout-inner {
+    margin-left: 1em;
+  }
+  @media (max-width: 767px) {
+    #callout {
+    padding: 1.5em 0.75em 1.5em 0.6em;
+    }
+    #callout-inner {
+      margin-left: 0.5em;
+    }
+  }
+</style>
+<br>
+<div id="callout" style="">
+  <div>⚠️</div>
+	<div id="callout-inner">
+    В текущем варианте pin_token является вечным. Нужно покопаться в проблемах, которых это может создать и в случае нахождения таковых - заменить его на токен со сроком действия. При этом нужно продумать, что мы будем делать когда такой токен протухнет.
+  </div>
+</div>
+<br>
+<h3 id="создание-пин-кода">Создание пин-кода</h3>
+<p>
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/create_pin.svg" alt="/img/pin-code-authentication/create_pin.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/create_pin.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+Для повышения безопасности всего подхода, нужно предотвратить передачу оригинального пин-кода на сервер и его сохранение там в чистом виде. Чтобы этого добиться необходимо хэшировать пин-код пользователя вместе с солью, которая никогда не передается на сервер. Хэш пин-кода вычисляется с помощью KDF функции, где в качестве парольной фразы выступает сам пин-код пользователя, в а качестве соли - sha256 хэш от номера телефона пользователя. Это позволяет получить стабильный хэш для данного пользователя на всех его устройствах. Тип KDF функции и ее параметры необходимо выбирать опираясь на рекомендации по безопасности для конкретной платформы.
+<style>
+  #callout {
+    background: #2E3135;
+    padding: 1.5em 1.25em;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+  }
+  #callout-inner {
+    margin-left: 1em;
+  }
+  @media (max-width: 767px) {
+    #callout {
+    padding: 1.5em 0.75em 1.5em 0.6em;
+    }
+    #callout-inner {
+      margin-left: 0.5em;
+    }
+  }
+</style>
+<br>
+<div id="callout" style="">
+  <div>💡</div>
+	<div id="callout-inner">
+    
+Наиболее безопасной KDF на момент составления документа является <a href= "https://github.com/P-H-C/phc-winner-argon2">Argon2</a> с такими параметрами (для мобильных платформ):<br>
+<b>Mode:</b> Argon2i<br>
+<b>Time cost in iterations:</b> 5<br>
+<b>Memory cost in KBytes:</b> 65 536<br>
+<b>Parallelism:</b> 2<br>
+<b>Derived hash length:</b> 128bit
+
+  </div>
+</div>
+<br>
+Если пользователь отказался от установки биометрической аутентификации или она не поддерживается устройством, то сохранять токены <strong>access</strong> и <strong>refresh</strong> не нужно. Они остаются в памяти пока приложение активно и удаляются из нее когда оно сворачивается.
+<style>
+  #callout {
+    background: #362F2A;
+    padding: 1.5em 1.25em;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+  }
+  #callout-inner {
+    margin-left: 1em;
+  }
+  @media (max-width: 767px) {
+    #callout {
+    padding: 1.5em 0.75em 1.5em 0.6em;
+    }
+    #callout-inner {
+      margin-left: 0.5em;
+    }
+  }
+</style>
+<br>
+<div id="callout" style="">
+  <div>⚠️</div>
+	<div id="callout-inner">
+    Нужно понять сколько времени в неактивном состоянии мы позволяем находится приложению, прежде чем из памяти будут удалены токены
+  </div>
+</div>
+<br>
+После удаления токенов из памяти, пользователю потребуется пройти повторную аутентификацию по пин-коду, в ходе которой он получит пару токенов.
+<style>
+  #callout {
+    background: #362F2A;
+    padding: 1.5em 1.25em;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+  }
+  #callout-inner {
+    margin-left: 1em;
+  }
+  @media (max-width: 767px) {
+    #callout {
+    padding: 1.5em 0.75em 1.5em 0.6em;
+    }
+    #callout-inner {
+      margin-left: 0.5em;
+    }
+  }
+</style>
+<br>
+<div id="callout" style="">
+  <div>⚠️</div>
+	<div id="callout-inner">
+    Нужно решить возвращаем ли мы всегда новую пару токенов или возвращаем старую, а дальше запускаем стандартные процессы обновления токенов или повторной аутентификации по номеру телефона
+  </div>
+</div>
+<br>
+Флаг <strong>has_pin</strong> вводится исключительно для удобства и его модификация или насильная установка ничего не даст злоумышленнику, т.к. в случае сброса этого флага он попадет на повторную аутентификацию по номеру телефона. После успешного ввода OTP с сервера придет флаг <code>{&quot;has_pin&quot;: true}</code> и приложение перенаправит злоумышленника на экран входа по пин-коду, который он не знает. Имея полный контроль над приложением, злоумышленник может подменить ответ от сервера и убрать из него флаг <strong>has_pin</strong> заставив приложение перейти к процессу создания пин-кода. При этом сервер, получив запрос на создание нового когда при уже имеющемся может либо заблокировать пользователя, либо инициировать процесс замены пин-кода с обязательным вводом старого кода. Количество попыток замены должно быть ограничено. После исчерпания лимита пользователь блокируется. Разблокировка возможно только после звонка в техподдержку с подтверждением личности.
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/attack.svg" alt="/img/pin-code-authentication/attack.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/attack.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+</p>
+<p>Этот подход будет работать только в том случае, если мы не позволим каждому устройству пользователя иметь отдельный пин-код, а применим подход описанный в секции &ldquo;<strong>Один пин-код на все устройства</strong>&rdquo;. В противном случае, злоумышленник, контролирующий приложение может полностью эмулировать процесс создание пин-кода на новом устройстве путем подмены текущего <strong>device_id</strong> на другой. Что позволит ему в конечном итоге получить токен доступа к данным.</p>
+<p>Кроме этого, для реализации &ldquo;мягкого подхода&rdquo; потребуется разрешить делать запросы на смену пин-кода с <strong>pin_token</strong>-ом. Это не фатально, учитывая механизмы безопасности описанные выше, но лучше не давать этому токену дополнительных возможностей без острой необходимости.
+<style>
+  #callout {
+    background: #2E3135;
+    padding: 1.5em 1.25em;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+  }
+  #callout-inner {
+    margin-left: 1em;
+  }
+  @media (max-width: 767px) {
+    #callout {
+    padding: 1.5em 0.75em 1.5em 0.6em;
+    }
+    #callout-inner {
+      margin-left: 0.5em;
+    }
+  }
+</style>
+<br>
+<div id="callout" style="">
+  <div>‼️</div>
+	<div id="callout-inner">
+    
+При создании и изменении пин-кода неплохо бы предостеречь, а то и запретить пользователям создавать заведомо слабые пин-коды. Список слабых кодов можно взять например <a href="https://www.pocket-lint.com/phones/news/148224-these-are-the-20-most-common-phone-pins-is-your-device-vulnerable/">здесь</a>
+
+  </div>
+</div>
+<br></p>
+<h3 id="аутентификация-по-пин-коду">Аутентификация по пин-коду</h3>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/pin_auth.svg" alt="/img/pin-code-authentication/pin_auth.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/pin_auth.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<h3 id="смена-пин-кода">Смена пин-кода</h3>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/pin_change.svg" alt="/img/pin-code-authentication/pin_change.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/pin_change.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>При смене пин-кода нужно соблюсти два важных требования:</p>
+<ol>
+<li>Все запросы осуществляются только с access_token, т.е. из авторизованной зоны</li>
+<li>Передача старого пин-кода является строго обязательной</li>
+</ol>
+<p>Пример запроса на смену пин-кода</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-http" data-lang="http"><span class="line"><span class="cl"><span class="nf">POST</span> <span class="nn">/pin/change</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span></span><span class="line"><span class="cl"><span class="n">Host</span><span class="o">:</span> <span class="l">backend.com</span>
+</span></span><span class="line"><span class="cl"><span class="n">Authorization</span><span class="o">:</span> <span class="l">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</span>
+</span></span><span class="line"><span class="cl"><span class="err">{</span>
+</span></span><span class="line"><span class="cl"><span class="g">    &#34;old_pin_hash&#34;: &#34;03ac674216f3e15c761ee1a5e255f067953623c8b3...&#34;
+</span></span></span><span class="line"><span class="cl"><span class="g">    &#34;new_pin_hash&#34;: &#34;fe2592b42a727e977f055947385b709cc82b16b9a8...&#34;
+</span></span></span><span class="line"><span class="cl"><span class="g">}
+</span></span></span><span class="line"><span class="cl"><span class="g">---
+</span></span></span><span class="line"><span class="cl"><span class="g">HTTP/1.1 200 OK
+</span></span></span></code></pre></div><h3 id="операции-для-работы-с-пин-кодом">Операции для работы с пин-кодом</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Запрос</th>
+					<th>Токен доступа</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>POST /pin/create</td>
+					<td><code>pin_token</code></td>
+			</tr>
+			<tr>
+					<td>POST /pin/verify</td>
+					<td><code>pin_token</code></td>
+			</tr>
+			<tr>
+					<td>POST /pin/change</td>
+					<td><code>access_token</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>В рамках методов для работы с пин-кодом должно существовать четкое разделение с какими токенами какие методы можно вызывать. Это полезно в том числе для отслеживания нетипичного поведения, что может служить сигналом к включению усиленного логирования, жесткой блокировке пользователя или реализации концепции скрытого бана.</p>
+<h3 id="биометрическая-аутентификация">Биометрическая аутентификация</h3>
+<p>При использовании биометрии, у нас появляется фактор базирующийся на системных механизмах безопасности. Благодаря этому, можно сделать полноценную локальную аутентификацию с сохранением <strong>refresh_token</strong>-а.</p>
+
+  
+
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/pin-code-authentication/biometry.svg" alt="/img/pin-code-authentication/biometry.svg"/>
+    </div>
+    <a href="/img/pin-code-authentication/biometry.svg" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<p>Реализация на каждой платформе имеет свои особенности, но общий принцип остается одинаковым: сохранять и читать <strong>refresh_token</strong> можно только с применением биометрических данных. Такая реализация лишает злоумышленника возможности за разумное время получить доступ в приложение.</p>
+<h4 id="android-1">Android</h4>
+<p>Для сохранения токена его необходимо зашифровать. Ключи шифрования нужно сгенерировать в аппаратном хранилище <code>StrongBox</code> или по крайней мере в TEE при помощи <code>AndroidKeyStore</code> . Для применения биометрических ограничений, у ключа нужно установить параметр
+<code>setUserAuthenticationRequired(true)</code>. Все остальные необходимые параметры можно узнать в <a href="https://developer.android.com/identity/sign-in/biometric-auth#biometric-only">документации</a>.</p>
+<h4 id="ios-1">iOS</h4>
+<p>Токен может быть сохранен в <code>Keychain</code> c атрибутом на доступ только по биометрии. В качестве атрибута доступа нужно использовать флаг
+SecAccessControlCreateFlags.biometryCurrentSet . Подробности в <a href="https://developer.apple.com/documentation/security/restricting-keychain-item-accessibility">документации</a>.</p>
+<h3 id="последствия">Последствия</h3>
+<p>Если в будущем, мы захотим сделать в приложении полноценный оффлайн режим, то потребуется переосмысление этого подхода и введение дополнительных механизмов безопасности для защиты платежных транзакций и прочих &ldquo;опасных&rdquo; операций.
+Также, поскольку этот подход к аутентификации базируется на полном доверии серверу, потребуются дополнительные усилия для надежной реализации этого механизма с последующим тестированием.
+Для обеспечения хорошего UX потребуется адекватная реакция на ошибки сетевого взаимодействия, которые нужно будет обыгрывать на UI при вводе или создании пин-кода.</p>
+          
+          
+
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            <a href="http://localhost:1313/ru/tags/android/">android</a>&nbsp;<a href="http://localhost:1313/ru/tags/mobile/">mobile</a>&nbsp;
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fpin-code-authentication-rfc%2f&amp;text=%d0%90%d1%83%d1%82%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bf%d0%be%20%d0%ba%d0%be%d1%80%d0%be%d1%82%d0%ba%d0%be%d0%bc%d1%83%20%d0%ba%d0%be%d0%b4%d1%83%20%d1%81%20%d0%bf%d0%be%d0%b4%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%be%d0%b9%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d0%b8.%20%d0%9f%d0%be%d1%87%d1%82%d0%b8%20RFC&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fpin-code-authentication-rfc%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fpin-code-authentication-rfc%2f&amp;title=%d0%90%d1%83%d1%82%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bf%d0%be%20%d0%ba%d0%be%d1%80%d0%be%d1%82%d0%ba%d0%be%d0%bc%d1%83%20%d0%ba%d0%be%d0%b4%d1%83%20%d1%81%20%d0%bf%d0%be%d0%b4%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%be%d0%b9%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d0%b8.%20%d0%9f%d0%be%d1%87%d1%82%d0%b8%20RFC" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fpin-code-authentication-rfc%2f&amp;title=%d0%90%d1%83%d1%82%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bf%d0%be%20%d0%ba%d0%be%d1%80%d0%be%d1%82%d0%ba%d0%be%d0%bc%d1%83%20%d0%ba%d0%be%d0%b4%d1%83%20%d1%81%20%d0%bf%d0%be%d0%b4%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%be%d0%b9%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d0%b8.%20%d0%9f%d0%be%d1%87%d1%82%d0%b8%20RFC" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fpin-code-authentication-rfc%2f&amp;title=%d0%90%d1%83%d1%82%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bf%d0%be%20%d0%ba%d0%be%d1%80%d0%be%d1%82%d0%ba%d0%be%d0%bc%d1%83%20%d0%ba%d0%be%d0%b4%d1%83%20%d1%81%20%d0%bf%d0%be%d0%b4%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%be%d0%b9%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d0%b8.%20%d0%9f%d0%be%d1%87%d1%82%d0%b8%20RFC" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fpin-code-authentication-rfc%2f&amp;description=%d0%90%d1%83%d1%82%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bf%d0%be%20%d0%ba%d0%be%d1%80%d0%be%d1%82%d0%ba%d0%be%d0%bc%d1%83%20%d0%ba%d0%be%d0%b4%d1%83%20%d1%81%20%d0%bf%d0%be%d0%b4%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%be%d0%b9%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d0%b8.%20%d0%9f%d0%be%d1%87%d1%82%d0%b8%20RFC" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=http%3a%2f%2flocalhost%3a1313%2fru%2fposts%2fpin-code-authentication-rfc%2f&amp;subject=%d0%90%d1%83%d1%82%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f%20%d0%bf%d0%be%20%d0%ba%d0%be%d1%80%d0%be%d1%82%d0%ba%d0%be%d0%bc%d1%83%20%d0%ba%d0%be%d0%b4%d1%83%20%d1%81%20%d0%bf%d0%be%d0%b4%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%be%d0%b9%20%d0%b1%d0%b8%d0%be%d0%bc%d0%b5%d1%82%d1%80%d0%b8%d0%b8.%20%d0%9f%d0%be%d1%87%d1%82%d0%b8%20RFC" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/ru/posts/frida17-migration/" class="see-also-item">
+                  <span class="see-also-item-title">Миграция на Frida 17</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/jetpack-compose-navigation-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Android Jetpack Navigation: Go Even Deeper</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/three-random-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Три случайных уязвимости</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+                <a href="/ru/posts/sslpinning-holy-cow/" class="see-also-item">
+                  <span class="see-also-item-title">Святая корова SSL Pinning-а</span>
+                  <span class="see-also-item-subtitle">Еще раз про MITM в Android</span>
+                </a>
+              
+            </div>
+          
+        
+      </article>
+
+      
+        
+          <a href="http://localhost:1313/ru/posts/zkissfashion-headphones-fix/" class="nav-side-arrow nav-side-prev" title="Сломалась кнопка на наушниках zKissfashion" aria-label="Предыдущий: Сломалась кнопка на наушниках zKissfashion">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="http://localhost:1313/ru/posts/haproxyfying-them-all/" class="nav-side-arrow nav-side-next" title="Отлучаем сервисы от 443-го порта" aria-label="Следующий: Отлучаем сервисы от 443-го порта">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="http://localhost:1313/ru/posts/zkissfashion-headphones-fix/" data-bs-toggle="tooltip" data-bs-placement="top" title="Сломалась кнопка на наушниках zKissfashion"><i class="fas fa-chevron-left"></i> Предыдущий</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next">
+              <a href="http://localhost:1313/ru/posts/haproxyfying-them-all/" data-bs-toggle="tooltip" data-bs-placement="top" title="Отлучаем сервисы от 443-го порта">Следующий <i class="fas fa-chevron-right"></i></a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
+  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
+    </div>
+    <nav class="toc-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#контекст">Контекст</a></li>
+    <li><a href="#особенности-платформ">Особенности платформ</a>
+      <ul>
+        <li><a href="#android">Android</a></li>
+        <li><a href="#ios">iOS</a></li>
+      </ul>
+    </li>
+    <li><a href="#решение">Решение</a>
+      <ul>
+        <li><a href="#изменения-в-процедуре-регистрации">Изменения в процедуре регистрации</a></li>
+        <li><a href="#создание-пин-кода">Создание пин-кода</a></li>
+        <li><a href="#аутентификация-по-пин-коду">Аутентификация по пин-коду</a></li>
+        <li><a href="#смена-пин-кода">Смена пин-кода</a></li>
+        <li><a href="#операции-для-работы-с-пин-кодом">Операции для работы с пин-кодом</a></li>
+        <li><a href="#биометрическая-аутентификация">Биометрическая аутентификация</a></li>
+        <li><a href="#последствия">Последствия</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></nav>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/ru/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2025
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="http://localhost:1313/ru/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

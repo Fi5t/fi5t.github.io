@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -6,7 +7,7 @@
     <lastmod>2025-11-14T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/"
                 />
     <xhtml:link
@@ -19,7 +20,7 @@
     <lastmod>2025-11-14T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/posts/"
                 />
     <xhtml:link
@@ -32,7 +33,7 @@
     <lastmod>2025-11-14T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/posts/injection-for-an-athlete/"
                 />
     <xhtml:link
@@ -45,7 +46,7 @@
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/android/"
                 />
     <xhtml:link
@@ -58,7 +59,7 @@
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/posts/evolution-of-vulnerabilities-in-android-apps/"
                 />
     <xhtml:link
@@ -71,7 +72,7 @@
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/mobile/"
                 />
     <xhtml:link
@@ -84,7 +85,7 @@
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/research/"
                 />
     <xhtml:link
@@ -97,7 +98,7 @@
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/security/"
                 />
     <xhtml:link
@@ -110,7 +111,7 @@
     <lastmod>2023-05-24T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/"
                 />
     <xhtml:link
@@ -123,7 +124,7 @@
     <lastmod>2023-05-23T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/posts/mobile-apps-security/"
                 />
     <xhtml:link
@@ -136,7 +137,7 @@
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/backend/"
                 />
     <xhtml:link
@@ -149,7 +150,7 @@
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/posts/reverse-proxy-with-mtls-and-ktor/"
                 />
     <xhtml:link
@@ -162,7 +163,7 @@
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/kotlin/"
                 />
     <xhtml:link
@@ -175,7 +176,7 @@
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/ktor/"
                 />
     <xhtml:link
@@ -188,7 +189,7 @@
     <lastmod>2021-08-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/tutorial/"
                 />
     <xhtml:link
@@ -201,7 +202,7 @@
     <lastmod>2020-08-05T12:17:39+03:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/tags/drozer/"
                 />
     <xhtml:link
@@ -214,7 +215,7 @@
     <lastmod>2020-08-05T12:17:39+03:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/posts/drozer-on-mac/"
                 />
     <xhtml:link
@@ -235,7 +236,7 @@
     <loc>https://fi5t.xyz/en/categories/</loc>
     <xhtml:link
                 rel="alternate"
-                hreflang="ru"
+                hreflang="ru-ru"
                 href="https://fi5t.xyz/categories/"
                 />
     <xhtml:link

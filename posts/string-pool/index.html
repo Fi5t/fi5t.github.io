@@ -2,31 +2,40 @@
 
 <!DOCTYPE html>
 <html lang="ru" itemscope itemtype="http://schema.org/WebPage">
-  <head>
-    
-<script type="text/javascript" >
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
- 
-    ym(64685116, "init", {
-         clickmap:true,
-         trackLinks:true,
-         accurateTrackBounce:true
-    });
- </script>
- <noscript><div><img src="https://mc.yandex.ru/watch/64685116" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
- 
+  <head><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 
-  <title>Бассейн со строками - (не)Уникальный опыт</title>
+ 
+
+
+  <title>Бассейн со строками</title>
+
   <meta name="description" content="Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.
 Речь пойдет об организации памяти в JVM и таком явлении как String pool, а также почему нельзя так просто взять и удалить секретную информацию из памяти android приложения.
 Внутри много картинок!
 
+  
 
 
   
@@ -36,156 +45,219 @@
     
   
 
-"><script type="application/ld+json">
+
+">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
 {
-    "@context": "http://schema.org",
-    "@type": "WebSite",
-    "name": "(не)Уникальный опыт",
-    
-    "url": "https:\/\/fi5t.xyz\/"
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "https://fi5t.xyz/"
 }
-</script><script type="application/ld+json">
-{
-  "@context": "http://schema.org",
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/#organization",
   "@type": "Organization",
-  "name": "",
-  "url": "https:\/\/fi5t.xyz\/"
-  
-  
-  
-  
+  "name": "Fi5t",
+  "url": "https://fi5t.xyz/"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "http://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@id": "https:\/\/fi5t.xyz\/",
-          "name": "home"
-        }
-    },{
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@id": "https:\/\/fi5t.xyz\/posts\/string-pool\/",
-          "name": "Бассейн со строками"
-        }
-    }]
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/string-pool/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "https://fi5t.xyz/posts/string-pool/#breadcrumb"
+  },
+  "name": "Бассейн со строками",
+  "url": "https://fi5t.xyz/posts/string-pool/"
 }
-</script><script type="application/ld+json">
+</script>
+<script type="application/ld+json">
 {
-  "@context": "http://schema.org",
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/string-pool/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/posts/string-pool/",
+      "name": "Бассейн со строками",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/string-pool/#article",
   "@type": "Article",
   "author": {
-    "name" : "Fi5t"
+    "@id": "https://fi5t.xyz/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "https://fi5t.xyz/"
   },
+  "dateCreated": "2022-12-25T00:00:00+00:00",
+  "dateModified": "2022-12-25T00:00:00+00:00",
+  "datePublished": "2022-12-25T00:00:00+00:00",
+  "description": "Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.\nРечь пойдет об организации памяти в JVM и таком явлении как String pool, а также почему нельзя так просто взять и удалить секретную информацию из памяти android приложения.\nВнутри много картинок! ",
   "headline": "Бассейн со строками",
-  "description" : "Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.\nРечь пойдет об организации памяти в JVM и таком явлении как String pool, а также почему нельзя так просто взять и удалить секретную информацию из памяти android приложения.\nВнутри много картинок! ",
-  "inLanguage" : "ru",
-  "wordCount":  2212 ,
-  "datePublished" : "2022-12-25T00:00:00\u002b00:00",
-  "dateModified" : "2022-12-25T00:00:00\u002b00:00",
-  "image" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
-  "keywords" : [ "android, jvm, security" ],
-  "mainEntityOfPage" : "https:\/\/fi5t.xyz\/posts\/string-pool\/",
-  "publisher" : {
+  "image": "https://fi5t.xyz/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "https://fi5t.xyz/posts/string-pool/"
+  },
+  "keywords": [
+    "android",
+    "jvm",
+    "security"
+  ],
+  "mainEntityOfPage": {
+    "@id": "https://fi5t.xyz/posts/string-pool/"
+  },
+  "publisher": {
     "@type": "Organization",
-    "name" : "https:\/\/fi5t.xyz\/",
-    "logo" : {
-        "@type" : "ImageObject",
-        "url" : "https:\/\/fi5t.xyz\/img\/avatar-icon.jpg",
-        "height" :  60 ,
-        "width" :  60
-    }
-  }
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "https://fi5t.xyz/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT11M",
+  "wordCount": 2212
 }
 </script>
 
 
-<meta property="og:title" content="Бассейн со строками" />
-<meta property="og:description" content="Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.
+<meta property="og:url" content="https://fi5t.xyz/posts/string-pool/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Бассейн со строками">
+	<meta property="og:description" content="Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.
 Речь пойдет об организации памяти в JVM и таком явлении как String pool, а также почему нельзя так просто взять и удалить секретную информацию из памяти android приложения.
-Внутри много картинок!
+Внутри много картинок!">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-12-25T00:00:00+00:00">
+		<meta property="article:modified_time" content="2022-12-25T00:00:00+00:00">
+		<meta property="article:tag" content="Android">
+		<meta property="article:tag" content="Jvm">
+		<meta property="article:tag" content="Security">
 
-
-
-  
-    
-      
-    
-    
-  
-
-">
-<meta property="og:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
-<meta property="og:url" content="https://fi5t.xyz/posts/string-pool/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="(не)Уникальный опыт" />
-
+<link rel="canonical" href="https://fi5t.xyz/posts/string-pool/" />
   <meta name="twitter:title" content="Бассейн со строками" />
   <meta name="twitter:description" content="Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы …">
   <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link href='https://fi5t.xyz/img/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.152.2">
-  <link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"><link rel="stylesheet" href="https://fi5t.xyz/css/main.css" />
-  <link rel="stylesheet" href="https://fi5t.xyz/css/custom.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" /><link rel="stylesheet" href="https://fi5t.xyz/css/syntax.css" /><link rel="stylesheet" href="https://fi5t.xyz/css/codeblock.css" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.css" integrity="sha384-h/L2W9KefUClHWaty3SLE5F/qvc4djlyR4qY3NUV5HGQBBW7stbcfff1+I/vmsHh" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/default-skin/default-skin.min.css" integrity="sha384-iD0dNku6PYSIQLyfTOpB06F2KCZJAKLOThS5HRe8b3ibhdEQ6eKsFf/EeFxdOt5R" crossorigin="anonymous">
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
 
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
 
   </head>
   <body>
-    <nav class="navbar navbar-default navbar-fixed-top navbar-custom">
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
   <div class="container-fluid">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-navbar">
-        <span class="sr-only">Навигация</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
+    <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+        <span class="fas fa-list"></span>
       </button>
-      <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
     </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
-      <ul class="nav navbar-nav navbar-right">
+      <ul class="navbar-nav ms-auto">
         
           
-            <li>
-              <a title="Tags" href="/tags">Tags</a>
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/tags">Tags</a>
             </li>
           
         
 
-        
           
-            <li>
-              
-            </li>
+            
+            
+            
+            
           
         
 
         
       </ul>
+      
+
     </div>
 
     
-      <div class="avatar-container">
-        <div class="avatar-img-border">
-          <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
-            <img class="avatar-img" src="https://fi5t.xyz/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
-           
-          </a>
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
         </div>
-      </div>
+      
     
 
   </div>
@@ -194,105 +266,88 @@
 
 
 
+
+
+
+
     
 
 
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
-
-<div class="pswp__bg"></div>
-
-<div class="pswp__scroll-wrap">
-    
-    <div class="pswp__container">
-      <div class="pswp__item"></div>
-      <div class="pswp__item"></div>
-      <div class="pswp__item"></div>
-    </div>
-    
-    <div class="pswp__ui pswp__ui--hidden">
-    <div class="pswp__top-bar">
-      
-      <div class="pswp__counter"></div>
-      <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
-      <button class="pswp__button pswp__button--share" title="Share"></button>
-      <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
-      <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
-      
-      
-      <div class="pswp__preloader">
-        <div class="pswp__preloader__icn">
-          <div class="pswp__preloader__cut">
-            <div class="pswp__preloader__donut"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-      <div class="pswp__share-tooltip"></div>
-    </div>
-    <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
-    </button>
-    <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
-    </button>
-    <div class="pswp__caption">
-      <div class="pswp__caption__center"></div>
-    </div>
-    </div>
-    </div>
-</div>
 
 
-
-
-
-
-
-
-
-
-
-
-
-<header class="header-section ">
   
-  <div class="intro-header no-img">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-          <div class="posts-heading">
-            
-            <h1>Бассейн со строками</h1>
-            
-            
-            <hr class="small">
-            
-            
-            
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Бассейн со строками</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано декабря 25, 2022
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;11&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;2212&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</header>
+  
+    
+
+  </header>
+
 
     
-<div class="container" role="main">
-  <div class="row">
-    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-      <article role="main" class="blog-post">
-        <p><em>Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.</em></p>
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p><em>Бывает так, что долго-долго собираюсь написать про какую-то тему и не нахожу на это время, а потом приходит человек и задает на эту тему вопрос (спасибо тебе, человек!), после которого находятся силы и время сделать разбор интересной темы.</em></p>
 <p>Речь пойдет об организации памяти в JVM и таком явлении как <strong>String pool</strong>, а также почему нельзя так просто взять и удалить секретную информацию из памяти android приложения.</p>
 <p><strong>Внутри много картинок!</strong>
 
-<link rel="stylesheet" href="https://fi5t.xyz/css/hugo-easy-gallery.css" />
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/kdpv.jpg" alt="/img/string-pool/kdpv.jpg"/>
     </div>
-    <a href="/img/string-pool/kdpv.jpg" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/kdpv.jpg" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 </p>
 <div>
     <br>
@@ -316,15 +371,17 @@
 <h2 id="очень-поверхностный-ликбез">Очень поверхностный ликбез</h2>
 <p>Все строки в JVM являются <strong>неизменяемыми</strong> и создаются в области памяти, которая называется &ldquo;куча&rdquo; (heap). Внутри кучи есть еще одна область памяти, которая называется string pool. В эту область памяти, строки попадают автоматически, если создаются с помощью двойных кавычек. Строки могут быть также помещены в эту область памяти вручную при вызове метода <code>intern()</code>, а сам процесс помещения строк в пул называется интернированием.</p>
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/String-Pool-Java1.png" alt="/img/string-pool/String-Pool-Java1.png"/>
     </div>
-    <a href="/img/string-pool/String-Pool-Java1.png" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/String-Pool-Java1.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 <p>Зачем это нужно? Ради оптимизации! Вместо того чтобы создавать в куче много одинаковых строк, можно создать одну строку в пуле и далее ссылаться на нее. Это здорово экономит память.</p>
 <p>Казалось бы, все хорошо, но есть пара нюансов, о которых следует помнить:</p>
@@ -335,15 +392,17 @@
 <p>Эти оба два нюанса приводят к очень неприятным последствиям с точки зрения безопасности - <strong>невозможности гарантированно удалить строки из памяти приложения</strong>. А значит все токены, пароли и прочая конфиденциальная информация будет находиться в памяти приложения непредсказуемое количество времени. Почитать про пул строк более подробно можно по ссылке в конце статьи, а сейчас разберем на практических примерах как работает вся эта кухня и рассмотрим возможные решения этой проблемы.</p>
 <h2 id="погружение-в-проблему">Погружение в проблему</h2>
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/ads-triathlon-060722.jpg" alt="/img/string-pool/ads-triathlon-060722.jpg"/>
     </div>
-    <a href="/img/string-pool/ads-triathlon-060722.jpg" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/ads-triathlon-060722.jpg" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 <p>Чтобы наше путешествие в глубины JVM было удачным, нужно подготовить инструменты для создания дампов и последующего анализа памяти. Для создания дампов я использую самописный скрипт на bash:</p>
 <div class="highlight"><div class="chroma">
@@ -384,7 +443,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="cp">#!/bin/bash
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="o">[</span> -z <span class="nv">$1</span> <span class="o">]</span>
 </span></span><span class="line"><span class="cl"><span class="k">then</span>
 </span></span><span class="line"><span class="cl">    <span class="nb">echo</span> <span class="s2">&#34;Usage: ./dumper &lt;apk-package&gt;&#34;</span>
@@ -437,27 +496,31 @@
 </span></span><span class="line"><span class="cl"><span class="nc">Log</span><span class="p">.</span><span class="n">d</span><span class="p">(</span><span class="s2">&#34;Debug&#34;</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
 </span></span></code></pre></div><p>Результат работы этого кода довольно предсказуем:
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/p1.png" alt="/img/string-pool/p1.png"/>
     </div>
-    <a href="/img/string-pool/p1.png" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/p1.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 </p>
 <p>Был токен и не стало. Но, не все так однозначно. Давайте сделаем дамп памяти запущенного приложения и поищем в ней этот токен.
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d1.png" alt="/img/string-pool/d1.png"/>
     </div>
-    <a href="/img/string-pool/d1.png" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/d1.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 Строковый литерал предсказуемо оказался в пуле строк и даже принудительная сборка мусора не смогла его оттуда удалить. Используя знания полученные о том, что строки созданные с помощью конструктора в пул автоматически не попадают, попробуем сделать так чтобы наш секретный токен не оседал в памяти. Собирать строку будем через <code>CharArray</code>, чтобы вообще отказаться от строковых литералов.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">var</span> <span class="py">token</span> <span class="p">=</span> <span class="n">String</span><span class="p">(</span>
@@ -491,15 +554,17 @@
 </span></span><span class="line"><span class="cl"><span class="nc">System</span><span class="p">.</span><span class="n">gc</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl"><span class="nc">Log</span><span class="p">.</span><span class="n">d</span><span class="p">(</span><span class="s2">&#34;Debug&#34;</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
 </span></span></code></pre></div><p>
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d2.png" alt="/img/string-pool/d2.png"/>
     </div>
-    <a href="/img/string-pool/d2.png" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/d2.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 Гипотеза сработала! <code>CharArray</code> всех спас! На этом можно было бы закончить статью фразой &ldquo;Используйте <code>CharArray</code> и да пребудет с вами безопасность&rdquo;. Но давайте не будем торопиться с выводами. Немного модифицируем код и поменяем содержимое токена для наглядности:</p>
 <div class="highlight"><div class="chroma">
@@ -576,59 +641,65 @@
 </div>
 </div><p>Запускаем приложением, нажимаем на <code>TextView</code> и&hellip;
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d3.png" alt="/img/string-pool/d3.png"/>
     </div>
-    <a href="/img/string-pool/d3.png" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/d3.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 
 Упс&hellip; А вот и магия Хогвартса перестала работать =( Почему так произошло? Давайте разберемся. Для этого нужно загрузить дамп в профилировщик Android Studio и найти ту самую строку чтобы посмотреть ссылки на нее.
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d4.png" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/d4.png" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/d4.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 
 А вот и причина - строка утекла через поле <code>mText</code> класса <code>Toast</code>. Но как так вышло?! Опытные android разработчики и прочие java-джедаи уже знают ответ. Для всех остальных, я открою страшный секрет: <strong>параметры в Java всегда передаются по значению</strong>. Другими словами - методы работают с <strong>копией</strong> данных, а не с оригиналом.</p>
 <h3 id="более-жизненный-пример">Более жизненный пример</h3>
 <p>До этого строки создавались &ldquo;руками&rdquo;, и у вас могли появиться сомнения в адекватности проводимых исследований. Все верно. Всегда нужно сомневаться в том, что читаешь в интернете! Поэтому все дальнейшие исследования будем проводить на классическом, клиент-серверном приложении, которое получает токены от сервера по https и сохраняет их в зашифрованном виде. Приложение забирайте <a href="https://github.com/Fi5t/robust-app">тут</a>.
 
+  
 
-<div class="box" style="max-width:70%">
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" style="max-width:70%">
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/appscreen.png" alt="/img/string-pool/appscreen.png"/>
     </div>
-    <a href="/img/string-pool/appscreen.png" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/appscreen.png" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 </p>
 <p>Основной флоу работы приложения выглядит следующим образом:
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/appflow.png" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/appflow.png" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/appflow.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 </p>
 <p>В ответ на запрос приходит модель описывающая залогиненного юзера и среди прочих данных возвращает токен для доступа к API:</p>
 <div class="highlight"><div class="chroma">
@@ -659,18 +730,19 @@
 </div>
 </div><p>Пройдем этот сценарий как есть, потом сделаем дамп и посмотрим где в памяти оседает токен.
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d5.jpg" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/d5.jpg" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/d5.jpg" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 </p>
 <p>Из скрина видно, что токен ссылается несколько объектов из показанной выше цепочки вызовов. Попробуем теперь &ldquo;очистить память&rdquo; после сохранения токена в защищенное хранилище и посмотреть, что в итоге попадет в дамп. Сначала нужно доработать метод <code>setLoggedInUser()</code> убрав из памяти ненужный токен:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">private</span> <span class="k">fun</span> <span class="nf">setLoggedInUser</span><span class="p">(</span><span class="n">loggedInUser</span><span class="p">:</span> <span class="n">LoggedInUser</span><span class="p">)</span> <span class="p">{</span>
@@ -678,40 +750,42 @@
 </span></span><span class="line"><span class="cl">    <span class="n">preferences</span><span class="p">.</span><span class="n">edit</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">putString</span><span class="p">(</span><span class="s2">&#34;accessToken&#34;</span><span class="p">,</span> <span class="n">user</span><span class="o">?.</span><span class="n">token</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}.</span><span class="n">also</span> <span class="p">{</span> <span class="c1">// &lt;- вся магия здесь
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">user</span><span class="o">?.</span><span class="n">token</span> <span class="p">=</span> <span class="s2">&#34;&#34;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">user</span><span class="o">?.</span><span class="n">token</span> <span class="p">=</span> <span class="s2">&#34;&#34;</span>
 </span></span><span class="line"><span class="cl">        <span class="nc">System</span><span class="p">.</span><span class="n">gc</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><p>Запуск, дамп, и&hellip;
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d6.png" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/d6.png" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/d6.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 
 На привычном месте, среди длинных строк, токена больше нет. Только его зашифрованный вариант, который сохранился в преференсы. Неужели получилось? Спойлер: <strong>нет</strong> 🤪</p>
 <p>В профилировщике студии нет поиска по строкам (или я не нашел), поэтому пройдемся по дампу утилитой <code>strings</code> и погрепаем jwt токены:
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d7.png" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/d7.png" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/d7.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 
 Все на месте. Пришло время погрузится в нюансы формата HPROF и выяснить в какой области памяти оказался вроде бы надежно удаленный токен.</p>
 <h3 id="покопаемся-в-куче">Покопаемся в куче</h3>
@@ -808,23 +882,24 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>Запуск парсера выдает интересные результаты. Совпадения нашлись, но их значительно меньше чем было при проходе утилитой <code>strings</code>. Всего два результата.
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d8.png" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/d8.png" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/d8.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 </p>
 <p>На этом месте нужно остановиться и немного подумать. Взглянув на возможные типы элементов, можно предположить, что строки также могут быть представлены как массивы байтов, а не символов. Модифицируем немного код парсера чтобы проверить эту гипотезу:</p>
 <div class="highlight"><div class="chroma">
@@ -884,22 +959,23 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">strings</span><span class="p">.</span><span class="nf">Contains</span><span class="p">(</span><span class="nx">content</span><span class="p">,</span><span class="w"> </span><span class="nx">needle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Printf</span><span class="p">(</span><span class="s">&#34;\033[32m[*] Elements type:\033[0m %s; \033[32mContent:\033[0m %s\n&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">elementsType</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div>
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d9.png" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/d9.png" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/d9.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 
 <p>Отлично! Помимо уже имеющихся массивов символов появились байтовые массивы, которые содержат много интересных данных. Уже сейчас видно, что токен, несмотря на все наши усилия попал сразу в несколько кусков памяти, которые мы никак не контролируем.</p>
 <h2 id="и-что-теперь-делать">И что теперь делать?</h2>
@@ -1010,30 +1086,33 @@
 </div><p>Тут мы тоже без строк не обойдемся, к сожалению. <code>SharedPreferences.Editor</code> просто не умеет сохранять данные в виде массива байт. Но может нам повезет и это использование строк тоже никто не заметит? Тем более строка создается через конструктор, в пул строк попасть не должна, а значит мы все еще в безопасности!</p>
 <p>Запускаем приложение, получаем токен с сервера, делаем дамп и смотрим на результат
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/d10.png" alt="*кликабельно"/>
     </div>
-    <a href="/img/string-pool/d10.png" itemprop="contentUrl"></a>
-      <figcaption>
-          <p>*кликабельно</p>
+    <a href="/img/string-pool/d10.png" itemprop="contentUrl" target="_blank"></a>
+      <figcaption><p>*кликабельно</p>
       </figcaption>
   </figure>
 </div>
+
 </p>
 <p>В голову сразу приходит вот эта картинка
 
+  
 
-<div class="box" >
-  <figure  itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
     <div class="img">
       <img itemprop="thumbnail" src="/img/string-pool/frogsnake.jpeg" alt="/img/string-pool/frogsnake.jpeg"/>
     </div>
-    <a href="/img/string-pool/frogsnake.jpeg" itemprop="contentUrl"></a>
+    <a href="/img/string-pool/frogsnake.jpeg" itemprop="contentUrl" target="_blank"></a>
   </figure>
 </div>
+
 </p>
 <p>Да, результат стал еще хуже чем был. И это еще не все данные, остальные не уместились на скриншоте. Что тут сказать&hellip; Не прокатило 🤪</p>
 <p>Показанный выше способ с байтовыми буферами - вполне рабочий. Проблема не в нем. Она в том, что мы не контролируем большую часть того, что происходит с данными в приложении. Как с ними обращаются библиотеки, которые мы используем. Куда и как они их копируют и во что конвертируют. Чтобы избавиться от этой проблемы - нужно контролировать вообще все. В том числе сетевые библиотеки, сериализаторы, сохранять данные на диск в собственном формате. Все это должно быть самописным и не использовать JVM строки. Никто в здравом уме не будет этим заниматься.</p>
@@ -1046,69 +1125,79 @@
 <li><a href="https://www.digitalocean.com/community/tutorials/java-is-pass-by-value-and-not-pass-by-reference">Java is Pass by Value and Not Pass by Reference</a></li>
 <li><a href="https://www.baeldung.com/java-bytebuffer">Guide to ByteBuffer</a></li>
 </ul>
+          
+          
+
 
         
+        
           <div class="blog-tags">
-            
-              
-              <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;
-            
-              
-              <a href="https://fi5t.xyz/tags/jvm/">jvm</a>&nbsp;
-            
-              
-              <a href="https://fi5t.xyz/tags/security/">security</a>&nbsp;
-            
+            <span>Tags: </span>
+            <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;<a href="https://fi5t.xyz/tags/jvm/">jvm</a>&nbsp;<a href="https://fi5t.xyz/tags/security/">security</a>&nbsp;
           </div>
         
 
         
             <hr/>
             <section id="social-share">
-              <div class="list-inline footer-links">
+              <div class="footer-links">
                 
 
-<div class="share-box" aria-hidden="true">
-    <ul class="share">
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
       
-      <li>
-        <a href="//twitter.com/share?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;text=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8&amp;via=" target="_blank" title="Share on Twitter">
-          <i class="fab fa-twitter"></i>
+      <li role="listitem">
+        <a href="//twitter.com/share?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;text=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f" target="_blank" title="Share on Facebook">
-          <i class="fab fa-facebook"></i>
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//reddit.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;title=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" title="Share on Reddit">
-          <i class="fab fa-reddit"></i>
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;title=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;title=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" title="Share on LinkedIn">
-          <i class="fab fa-linkedin"></i>
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;title=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.stumbleupon.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;title=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" title="Share on StumbleUpon">
-          <i class="fab fa-stumbleupon"></i>
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;title=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
         </a>
       </li>
-  
+
       
-      <li>
-        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;description=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" title="Share on Pinterest">
-          <i class="fab fa-pinterest"></i>
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;description=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=https%3a%2f%2ffi5t.xyz%2fposts%2fstring-pool%2f&amp;subject=%d0%91%d0%b0%d1%81%d1%81%d0%b5%d0%b9%d0%bd%20%d1%81%d0%be%20%d1%81%d1%82%d1%80%d0%be%d0%ba%d0%b0%d0%bc%d0%b8" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
         </a>
       </li>
     </ul>
@@ -1120,41 +1209,63 @@
         
 
         
-          
-            
-          
-
-          
-                  <h4 class="see-also">Смотрите также</h4>
-                  <ul>
-                
-                
-                    <li><a href="/posts/frida17-migration/">Миграция на Frida 17</a></li>
-                
-                    <li><a href="/posts/pin-code-authentication-rfc/">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</a></li>
-                
-                    <li><a href="/posts/jetpack-compose-navigation-bugs/">Android Jetpack Navigation: Go Even Deeper</a></li>
-                
-                    <li><a href="/posts/three-random-bugs/">Три случайных уязвимости</a></li>
-                
-                    <li><a href="/posts/cve-2023-40121/">CVE-2023-40121</a></li>
-                
-              </ul>
-
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/posts/frida17-migration/" class="see-also-item">
+                  <span class="see-also-item-title">Миграция на Frida 17</span>
+                  
+                </a>
+              
+                <a href="/posts/pin-code-authentication-rfc/" class="see-also-item">
+                  <span class="see-also-item-title">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</span>
+                  
+                </a>
+              
+                <a href="/posts/jetpack-compose-navigation-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Android Jetpack Navigation: Go Even Deeper</span>
+                  
+                </a>
+              
+                <a href="/posts/three-random-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Три случайных уязвимости</span>
+                  
+                </a>
+              
+                <a href="/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+            </div>
           
         
       </article>
 
       
-        <ul class="pager blog-pager">
+        
+          <a href="https://fi5t.xyz/posts/disobedient-react-native/" class="nav-side-arrow nav-side-prev" title="Непокорный ReactNative" aria-label="Предыдущий: Непокорный ReactNative">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+          <a href="https://fi5t.xyz/posts/deobfuscation-in-the-mind/" class="nav-side-arrow nav-side-next" title="Деобфускация в уме: Часть 1" aria-label="Следующий: Деобфускация в уме: Часть 1">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        
+        <ul class="post-pager blog-post-pager">
           
-            <li class="previous">
-              <a href="https://fi5t.xyz/posts/disobedient-react-native/" data-toggle="tooltip" data-placement="top" title="Непокорный ReactNative">&larr; Предыдущий</a>
+            <li class="pager-prev">
+              <a href="https://fi5t.xyz/posts/disobedient-react-native/" data-bs-toggle="tooltip" data-bs-placement="top" title="Непокорный ReactNative"><i class="fas fa-chevron-left"></i> Предыдущий</a>
             </li>
           
+          <li class="pager-center">
+            
+
+          </li>
           
-            <li class="next">
-              <a href="https://fi5t.xyz/posts/deobfuscation-in-the-mind/" data-toggle="tooltip" data-placement="top" title="Деобфускация в уме: Часть 1">Следующий &rarr;</a>
+            <li class="pager-next">
+              <a href="https://fi5t.xyz/posts/deobfuscation-in-the-mind/" data-bs-toggle="tooltip" data-bs-placement="top" title="Деобфускация в уме: Часть 1">Следующий <i class="fas fa-chevron-right"></i></a>
             </li>
           
         </ul>
@@ -1163,38 +1274,114 @@
 
       
 
+      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
+  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
+    </div>
+    <nav class="toc-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#очень-поверхностный-ликбез">Очень поверхностный ликбез</a></li>
+    <li><a href="#погружение-в-проблему">Погружение в проблему</a>
+      <ul>
+        <li><a href="#простой-надуманный-пример">Простой, надуманный пример</a></li>
+        <li><a href="#более-жизненный-пример">Более жизненный пример</a></li>
+        <li><a href="#покопаемся-в-куче">Покопаемся в куче</a></li>
+      </ul>
+    </li>
+    <li><a href="#и-что-теперь-делать">И что теперь делать?</a></li>
+    <li><a href="#заключение">Заключение</a></li>
+    <li><a href="#ссылки">Ссылки</a></li>
+  </ul>
+</nav></nav>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+</div>
+
     </div>
   </div>
 </div>
 
-      <footer>
+    
+      
+<footer>
   <div class="container">
     
     <div class="row">
-      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+      <div class="col-md-10 offset-md-1">
         <ul class="list-inline text-center footer-links">
           
-              <li>
-		
-		  <a href="https://github.com/Fi5t" title="GitHub">
-		
-                  <span class="fa-stack fa-lg">
-                    <i class="fas fa-circle fa-stack-2x"></i>
-                    <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-                  </span>
-                </a>
-              </li>
-              <li>
-		
-		  <a href="https://www.youtube.com/c/AndroidGuards" title="Youtube">
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
 		
                   <span class="fa-stack fa-lg">
                     <i class="fas fa-circle fa-stack-2x"></i>
-                    <i class="fab fa-youtube fa-stack-1x fa-inverse"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
                   </span>
                 </a>
               </li>
           
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
           
           
         </ul>
@@ -1203,33 +1390,43 @@
             
               Fi5t
             
+            &nbsp;&bull;&nbsp;
           
-
-          &nbsp;&bull;&nbsp;&copy;
+          &copy;
           
-            2025
+            2026
           
 
           
             &nbsp;&bull;&nbsp;
+          
+          
             <a href="https://fi5t.xyz/">(не)Уникальный опыт</a>
           
         </p>
         
         <p class="credits theme-by text-muted">
-          На базе <a href="https://gohugo.io">Hugo v0.152.2</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>
     </div>
   </div>
-</footer><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js" integrity="sha384-G0zcxDFp5LWZtDuRMnBkk3EphCK1lhEf4UEyEM693ka574TZGwo4IWwS6QLzM/2t" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
-<script src="https://code.jquery.com/jquery-3.7.0.slim.min.js" integrity="sha384-w5y/xIeYixWvfM+A1cEbmHPURnvyqmVg5eVENruEdDjcyRLUSNej7512JQGspFUr" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+</footer>
 
-<script src="https://fi5t.xyz/js/main.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe.min.js" integrity="sha384-QELNnmcmU8IR9ZAykt67vGr9/rZJdHbiWi64V88fCPaOohUlHCqUD/unNN0BXSqy" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.2/photoswipe-ui-default.min.js" integrity="sha384-m67o7SkQ1ALzKZIFh4CiTA8tmadaujiTa9Vu+nqPSwDOqHrDmxLezTdFln8077+q" crossorigin="anonymous"></script><script src="https://fi5t.xyz/js/load-photoswipe.js"></script>
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
 
 
 
@@ -1243,4 +1440,3 @@
     
   </body>
 </html>
-
