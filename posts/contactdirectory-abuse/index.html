@@ -1,0 +1,788 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" itemscope itemtype="http://schema.org/WebPage">
+  <head><script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var dark = false;
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          dark = true;
+        }
+        var hljsDark = document.getElementById('hljs-dark');
+        if (hljsDark) {
+          hljsDark.disabled = !dark;
+        }
+      })();
+    </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+  <title>Злоупотребление возможностями ContactDirectory</title>
+
+  <meta name="description" content="Android большой. Настолько большой, что в нем можно найти весьма неочевидные функции, которые в неправильных руках могут привести к печальным последствиям. Одной из таких функций является механизм предоставления дополнительных контактов для отображения в результатах поиска через приложения «Контакты» или «Телефон».
+История эта не новая: я узнал о ней пару лет назад. Тогда я понял, как это работает, и принял к сведению, что так тоже можно делать. Но поскольку я не пишу вредоносное ПО (а техника была описана именно в этом контексте), то сам подход мне был вроде бы без надобности. Но давайте по порядку.
+
+  
+
+
+  
+    
+      
+    
+    
+  
+">
+  <meta name="author" content="Fi5t"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/#website",
+  "@type": "WebSite",
+  "name": "(не)Уникальный опыт",
+  "url": "https://fi5t.xyz/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/#organization",
+  "@type": "Organization",
+  "name": "Fi5t",
+  "url": "https://fi5t.xyz/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/contactdirectory-abuse/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "https://fi5t.xyz/posts/contactdirectory-abuse/#breadcrumb"
+  },
+  "name": "Злоупотребление возможностями ContactDirectory",
+  "url": "https://fi5t.xyz/posts/contactdirectory-abuse/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/contactdirectory-abuse/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/posts/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://fi5t.xyz/posts/contactdirectory-abuse/",
+      "name": "Злоупотребление возможностями ContactDirectory",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://fi5t.xyz/posts/contactdirectory-abuse/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "https://fi5t.xyz/#author",
+    "@type": "Person",
+    "name": "Fi5t",
+    "url": "https://fi5t.xyz/"
+  },
+  "dateCreated": "2026-07-29T00:00:00+00:00",
+  "dateModified": "2026-07-29T00:00:00+00:00",
+  "datePublished": "2026-07-29T00:00:00+00:00",
+  "description": "Android большой. Настолько большой, что в нем можно найти весьма неочевидные функции, которые в неправильных руках могут привести к печальным последствиям. Одной из таких функций является механизм предоставления дополнительных контактов для отображения в результатах поиска через приложения «Контакты» или «Телефон».\nИстория эта не новая: я узнал о ней пару лет назад. Тогда я понял, как это работает, и принял к сведению, что так тоже можно делать. Но поскольку я не пишу вредоносное ПО (а техника была описана именно в этом контексте), то сам подход мне был вроде бы без надобности. Но давайте по порядку.\n",
+  "headline": "Злоупотребление возможностями ContactDirectory",
+  "image": "https://fi5t.xyz/img/avatar-icon.jpg",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "https://fi5t.xyz/posts/contactdirectory-abuse/"
+  },
+  "keywords": [
+    "android",
+    "security"
+  ],
+  "mainEntityOfPage": {
+    "@id": "https://fi5t.xyz/posts/contactdirectory-abuse/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "https://fi5t.xyz/img/avatar-icon.jpg",
+      "width": 60
+    },
+    "name": "(не)Уникальный опыт"
+  },
+  "timeRequired": "PT6M",
+  "wordCount": 1069
+}
+</script>
+
+
+<meta property="og:url" content="https://fi5t.xyz/posts/contactdirectory-abuse/">
+	<meta property="og:site_name" content="(не)Уникальный опыт">
+	<meta property="og:title" content="Злоупотребление возможностями ContactDirectory">
+	<meta property="og:description" content="Android большой. Настолько большой, что в нем можно найти весьма неочевидные функции, которые в неправильных руках могут привести к печальным последствиям. Одной из таких функций является механизм предоставления дополнительных контактов для отображения в результатах поиска через приложения «Контакты» или «Телефон».
+История эта не новая: я узнал о ней пару лет назад. Тогда я понял, как это работает, и принял к сведению, что так тоже можно делать. Но поскольку я не пишу вредоносное ПО (а техника была описана именно в этом контексте), то сам подход мне был вроде бы без надобности. Но давайте по порядку.">
+	<meta property="og:locale" content="ru_ru">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-07-29T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-07-29T00:00:00+00:00">
+		<meta property="article:tag" content="Android">
+		<meta property="article:tag" content="Security">
+
+<link rel="canonical" href="https://fi5t.xyz/posts/contactdirectory-abuse/" />
+  <meta name="twitter:title" content="Злоупотребление возможностями ContactDirectory" />
+  <meta name="twitter:description" content="Android большой. Настолько большой, что в нем можно найти весьма неочевидные функции, которые в неправильных руках могут привести к печальным последствиям. Одной из таких функций является механизм …">
+  <meta name="twitter:image" content="https://fi5t.xyz/img/avatar-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='/img/favicon.ico' rel='icon' type='image/x-icon'/>
+<meta name="generator" content="Hugo 0.162.1">
+<link rel="alternate" href="https://fi5t.xyz/index.xml" type="application/rss+xml" title="(не)Уникальный опыт">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/print.css" media="print" /><link rel="stylesheet" href="/css/dark.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="/css/syntax.css" /><link id="hljs-dark" rel="stylesheet" href="/css/syntax-dark.css" /><link rel="stylesheet" href="/css/codeblock.css" /><link rel="stylesheet" href="/css/toc.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+    <div class="d-flex align-items-center">
+      
+      
+      
+      
+      
+      
+      <button class="theme-toggle" id="toc-toggle" aria-label="Table of contents" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Table of contents">
+        <span class="fas fa-list"></span>
+      </button>
+      
+      
+      
+      <button class="theme-toggle" id="theme-toggle" aria-label="Тема" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="Авто (по системе)" data-tooltip-light="Светлый режим" data-tooltip-dark="Тёмный режим" title="Авто (по системе)">
+        <span class="fas fa-adjust" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Навигация">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+          
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="Tags" href="/tags">Tags</a>
+            </li>
+          
+        
+
+          
+            
+            
+            
+            
+          
+        
+
+        
+      </ul>
+      
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="(не)Уникальный опыт" href="https://fi5t.xyz/">
+              <img class="avatar-img" src="/img/avatar-icon.jpg" alt="(не)Уникальный опыт" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="posts-heading">
+              
+              
+                <h1>Злоупотребление возможностями ContactDirectory</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано июля 29, 2026
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;6&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1069&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+          <p>Android большой. Настолько большой, что в нем можно найти весьма неочевидные функции, которые в неправильных руках могут привести к печальным последствиям. Одной из таких функций является механизм предоставления дополнительных контактов для отображения в результатах поиска через приложения «Контакты» или «Телефон».</p>
+<p>История эта не новая: я узнал о ней пару лет назад. Тогда я понял, как это работает, и принял к сведению, что так тоже можно делать. Но поскольку я не пишу вредоносное ПО (а техника была описана именно в этом контексте), то сам подход мне был вроде бы без надобности. Но давайте по порядку.</p>
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/contactdirectory-abuse/kdpv.png" alt="/img/contactdirectory-abuse/kdpv.png"/>
+    </div>
+    <a href="/img/contactdirectory-abuse/kdpv.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+
+
+<h2 id="механизм-работы-contactdirectory">Механизм работы ContactDirectory</h2>
+<p>Сценарий, когда нужно предоставить дополнительные контакты для общего пула поиска в ОС, не является чем-то редким. Такая возможность есть, например, в email-клиенте <a href="https://play.google.com/store/apps/details?id=com.samsung.android.email.provider&amp;hl=en-US">Samsung Email</a>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;provider</span>
+</span></span><span class="line"><span class="cl">    <span class="na">android:name=</span><span class="s">&#34;com.samsung.android.email.sync.ldap.LdapDirectoryProvider&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="na">android:permission=</span><span class="s">&#34;com.samsung.android.email.permission.ACCESS_PROVIDER&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="na">android:exported=</span><span class="s">&#34;true&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="na">android:authorities=</span><span class="s">&#34;com.samsung.android.email.directory.provider&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;meta-data</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:name=</span><span class="s">&#34;android.content.ContactDirectory&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="na">android:value=</span><span class="s">&#34;true&#34;</span><span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/provider&gt;</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LdapDirectoryProvider</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ContentProvider</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">AUTHORITY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;com.samsung.android.email.directory.provider&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">ACCOUNT_TYPE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;com.samsung.android.email.ldap&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">DIRECTORIES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">,</span><span class="w"> </span><span class="n">FILTER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">1</span><span class="p">,</span><span class="w"> </span><span class="n">ENTITIES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">2</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">UriMatcher</span><span class="w"> </span><span class="n">MATCHER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UriMatcher</span><span class="p">(</span><span class="n">UriMatcher</span><span class="p">.</span><span class="na">NO_MATCH</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">MATCHER</span><span class="p">.</span><span class="na">addURI</span><span class="p">(</span><span class="n">AUTHORITY</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;directories&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">DIRECTORIES</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">MATCHER</span><span class="p">.</span><span class="na">addURI</span><span class="p">(</span><span class="n">AUTHORITY</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;contacts/filter/*&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">FILTER</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">MATCHER</span><span class="p">.</span><span class="na">addURI</span><span class="p">(</span><span class="n">AUTHORITY</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;contacts/lookup/*/entities&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">ENTITIES</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Cursor</span><span class="w"> </span><span class="nf">query</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">MATCHER</span><span class="p">.</span><span class="na">match</span><span class="p">(</span><span class="n">uri</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">DIRECTORIES</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">directories</span><span class="p">(</span><span class="n">proj</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">FILTER</span><span class="p">:</span><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">filter</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">proj</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">ENTITIES</span><span class="p">:</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">entities</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">proj</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">default</span><span class="p">:</span><span class="w">          </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Cursor</span><span class="w"> </span><span class="nf">directories</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">proj</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">MatrixCursor</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MatrixCursor</span><span class="p">(</span><span class="n">proj</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccountManager</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">getContext</span><span class="p">()).</span><span class="na">getAccountsByType</span><span class="p">(</span><span class="n">ACCOUNT_TYPE</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="o">[</span><span class="n">proj</span><span class="p">.</span><span class="na">length</span><span class="o">]</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="na">ACCOUNT_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="p">.</span><span class="na">name</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="na">ACCOUNT_TYPE</span><span class="p">,</span><span class="w"> </span><span class="n">ACCOUNT_TYPE</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="na">DISPLAY_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="p">.</span><span class="na">name</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="na">EXPORT_SUPPORT</span><span class="p">,</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="na">EXPORT_SUPPORT_ANY_ACCOUNT</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="na">SHORTCUT_SUPPORT</span><span class="p">,</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="na">SHORTCUT_SUPPORT_NONE</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">c</span><span class="p">.</span><span class="na">addRow</span><span class="p">(</span><span class="n">row</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Cursor</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">proj</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uri</span><span class="p">.</span><span class="na">getLastPathSegment</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">MatrixCursor</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MatrixCursor</span><span class="p">(</span><span class="n">proj</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">1</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Entry</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">search</span><span class="p">(</span><span class="n">uri</span><span class="p">.</span><span class="na">getQueryParameter</span><span class="p">(</span><span class="s">&#34;account_name&#34;</span><span class="p">),</span><span class="w"> </span><span class="n">q</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="o">[</span><span class="n">proj</span><span class="p">.</span><span class="na">length</span><span class="o">]</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Contacts</span><span class="p">.</span><span class="na">_ID</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="o">++</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Contacts</span><span class="p">.</span><span class="na">DISPLAY_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">name</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Contacts</span><span class="p">.</span><span class="na">LOOKUP_KEY</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">pack</span><span class="p">());</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">c</span><span class="p">.</span><span class="na">addRow</span><span class="p">(</span><span class="n">row</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Cursor</span><span class="w"> </span><span class="nf">entities</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">proj</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">PackedString</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PackedString</span><span class="p">(</span><span class="n">uri</span><span class="p">.</span><span class="na">getPathSegments</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="n">2</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">MatrixCursor</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MatrixCursor</span><span class="p">(</span><span class="n">proj</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="o">[</span><span class="n">proj</span><span class="p">.</span><span class="na">length</span><span class="o">]</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">.</span><span class="na">CONTACT_ID</span><span class="p">,</span><span class="w"> </span><span class="n">1L</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">.</span><span class="na">RAW_CONTACT_ID</span><span class="p">,</span><span class="w"> </span><span class="n">1L</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">.</span><span class="na">MIMETYPE</span><span class="p">,</span><span class="w"> </span><span class="n">Email</span><span class="p">.</span><span class="na">CONTENT_ITEM_TYPE</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Email</span><span class="p">.</span><span class="na">ADDRESS</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&#34;emailAddress&#34;</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Email</span><span class="p">.</span><span class="na">TYPE</span><span class="p">,</span><span class="w"> </span><span class="n">Email</span><span class="p">.</span><span class="na">TYPE_WORK</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">.</span><span class="na">IS_READ_ONLY</span><span class="p">,</span><span class="w"> </span><span class="n">1</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">addRow</span><span class="p">(</span><span class="n">row</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">col</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">val</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">proj</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">proj</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">col</span><span class="p">))</span><span class="w"> </span><span class="n">row</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getType</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">u</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="n">Uri</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">ContentValues</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UnsupportedOperationException</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">ContentValues</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UnsupportedOperationException</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UnsupportedOperationException</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>При установке приложения с таким провайдером ОС получает информацию о дополнительных контактах и показывает ее в результатах поиска. Вроде бы все хорошо, но тут есть одна архитектурная проблема: для получения этой информации нужно создать экземпляр <code>ContentProvider</code>, заявляющего, что он предоставляет данные для <code>ContactDirectory</code>.</p>
+<p>На самом деле все даже хуже. При установке любого приложения (а вернее, сразу после получения бродкаста <code>PACKAGE_ADDED</code> / <code>PACKAGE_REPLACED</code>) операционная система делает запрос на URI <code>content://&lt;authority&gt;/directories</code>, что в свою очередь неизбежно приводит к выполнению кода внутри <code>ContentProvider</code>. Т. е. <strong>до фактического запуска</strong> приложения. Этой возможностью и злоупотреблял троян MoqHao, описанный в статье <a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/moqhao-evolution-new-variants-start-automatically-right-after-installation/">MoqHao evolution: New variants start automatically right after installation</a>.</p>
+<p>При установке приложения с таким провайдером происходит буквально следующее:</p>
+<ol>
+<li>Пользователь устанавливает приложение</li>
+<li><code>PackageInstaller</code> кидает бродкаст <code>PACKAGE_ADDED</code></li>
+<li><code>ContactDirectoryManager</code> получает бродкаст и запускает сканирование нового пакета в поисках метаданных. Если находит <code>ContactDirectory</code>, то считает, что это приложение может предоставлять дополнительные контакты</li>
+<li><code>ContactDirectoryManager</code> делает запрос на <code>content://&lt;authority&gt;/directories</code></li>
+<li>Чтобы выполнить этот запрос, операционная система должна создать экземпляр <code>ContentProvider</code>, который в свою очередь может быть создан только внутри процесса приложения. Поэтому операционная система запускает процесс приложения как обычно, через форк Zygote</li>
+<li>Срабатывает <code>Application.onCreate() -&gt; ContentProvider.onCreate() -&gt; ContentProvider.query()</code></li>
+</ol>
+<p>Следовательно, есть целых три места, где можно выполнить код с <strong>правами приложения</strong> сразу после установки и до его фактического запуска.</p>
+<h2 id="исправление">Исправление</h2>
+<p>Исправление было сделано в <a href="https://android.googlesource.com/platform/packages/providers/ContactsProvider/&#43;/2e2ccb63df8dc600bbd266db46f1a50f4af66983%5E%21/">этом</a> коммите. Важно понимать, что это не security fix, поэтому в бюллетень безопасности он не попал. Версия Android, с которой злоупотребление этим механизмом больше не работает: <code>android-14.0.0_r29</code>.</p>
+<p>Суть исправления состояла в том, чтобы предотвратить поиск метаданных <code>ContactDirectory</code>, если приложение не запущено:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-diff" data-lang="diff"><span class="line"><span class="cl"><span class="gu">@@ -418,7 +421,8 @@
+</span></span></span><span class="line"><span class="cl">      * Scans the specified package for content directories and updates the {@link Directory}
+</span></span><span class="line"><span class="cl">      * table accordingly.
+</span></span><span class="line"><span class="cl">      */
+</span></span><span class="line"><span class="cl"><span class="gd">-    private List&lt;DirectoryInfo&gt; updateDirectoriesForPackage(
+</span></span></span><span class="line"><span class="cl"><span class="gi">+    @VisibleForTesting
+</span></span></span><span class="line"><span class="cl"><span class="gi">+    List&lt;DirectoryInfo&gt; updateDirectoriesForPackage(
+</span></span></span><span class="line"><span class="cl">             PackageInfo packageInfo, boolean initialScan) {
+</span></span><span class="line"><span class="cl">         if (DEBUG) {
+</span></span><span class="line"><span class="cl">             Log.d(TAG, &#34;updateDirectoriesForPackage  packageName=&#34; + packageInfo.packageName
+</span></span><span class="line"><span class="cl"><span class="gu">@@ -427,6 +431,15 @@
+</span></span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl">         ArrayList&lt;DirectoryInfo&gt; directories = Lists.newArrayList();
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="gi">+        if (Flags.stayStopped()
+</span></span></span><span class="line"><span class="cl"><span class="gi">+                &amp;&amp; (packageInfo.applicationInfo != null
+</span></span></span><span class="line"><span class="cl"><span class="gi">+                 &amp;&amp; ((packageInfo.applicationInfo.flags &amp; ApplicationInfo.FLAG_STOPPED) != 0))) {
+</span></span></span><span class="line"><span class="cl"><span class="gi">+            if (DEBUG) {
+</span></span></span><span class="line"><span class="cl"><span class="gi">+                Log.d(TAG, &#34;Package &#34; + packageInfo.packageName + &#34; is in stopped state&#34;);
+</span></span></span><span class="line"><span class="cl"><span class="gi">+            }
+</span></span></span><span class="line"><span class="cl"><span class="gi">+            return null;
+</span></span></span><span class="line"><span class="cl"><span class="gi">+        }
+</span></span></span><span class="line"><span class="cl"><span class="gi">+
+</span></span></span><span class="line"><span class="cl">         ProviderInfo[] providers = packageInfo.providers;
+</span></span><span class="line"><span class="cl">         if (providers != null) {
+</span></span><span class="line"><span class="cl">             for (ProviderInfo provider : providers) {
+</span></span></code></pre></div><p>До выполнения цикла, в котором делаются запросы <code>ContentResolver.query</code> к <code>content://&lt;authority&gt;/directories</code>, был добавлен код, проверяющий, запущено приложение или нет. Если не запущено, то метод <code>updateDirectoriesForPackage</code> возвращает <code>null</code>, что приводит к важному побочному эффекту: пакет не попадает в список сохраняемых элементов (<code>keep-list</code>) объекта <a href="https://android.googlesource.com/platform/packages/providers/ContactsProvider/&#43;/37f0bdbb0a99b12abcc319f49a2caa5ab648add0/src/com/android/providers/contacts/ContactDirectoryManager.java#200"><code>deleteWhereBuilder</code></a>. В результате устаревшие записи о директориях этого пакета удаляются в ходе операции удаления, выполняемой в конце метода <code>scanAllPackages</code>. Что в свою очередь приводит к удалению записей о contact directories остановленного приложения. И они там не появятся, пока приложение не будет запущено снова.</p>
+<h2 id="выводы">Выводы</h2>
+<p>На первый взгляд может показаться, что злоупотребление этим механизмом применимо только в области написания вредоносного ПО. Но если подумать об этом чуть шире, то можно представить себе сценарий, в котором на устройстве работает некая система защиты (MTD, EDR), проверяющая все установленные приложения по белому списку и препятствующая их запуску, если пакет не доверенный. Описанная техника может помочь обойти такую проверку благодаря архитектурным особенностям операционной системы. Дело в том, что бродкаст <code>PACKAGE_ADDED</code> отправляется асинхронно. А значит, есть окно между запуском кода из злонамеренного провайдера и возможностью системы защиты среагировать на происходящее после получения бродкаста.</p>
+<p>Бороться с этим на уровне систем защиты можно, но это уже требует модификации системных компонентов (как минимум <a href="https://developer.android.com/reference/android/content/pm/PackageInstaller">PackageInstaller</a>), а это возможно далеко не всегда.</p>
+<p>Зачем вообще обходить подобные системы защиты? Мой вариант ответа такой: это полезно в рамках работ по анализу защищенности конкретных устройств и конкретных реализаций защит.</p>
+<hr>
+<h2 id="ссылки">Ссылки</h2>
+<ul>
+<li><a href="https://developer.android.com/reference/android/provider/ContactsContract.Directory">Документация к ContactsContract.Directory</a></li>
+<li><a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/new-hiddenads-malware-that-runs-automatically-and-hides-on-google-play-1m-users-affected/">New HiddenAds malware affects 1M+ users and hides on the Google Play Store</a></li>
+<li><a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/moqhao-evolution-new-variants-start-automatically-right-after-installation/">MoqHao evolution: New variants start automatically right after installation</a></li>
+</ul>
+          
+          
+
+
+        
+        
+          <div class="blog-tags">
+            <span>Tags: </span>
+            <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;<a href="https://fi5t.xyz/tags/security/">security</a>&nbsp;
+          </div>
+        
+
+        
+            <hr/>
+            <section id="social-share">
+              <div class="footer-links">
+                
+
+<div class="share-box" role="region">
+    <ul class="share" aria-label="Social sharing" role="list">
+      
+      <li role="listitem">
+        <a href="//twitter.com/share?url=https%3a%2f%2ffi5t.xyz%2fposts%2fcontactdirectory-abuse%2f&amp;text=%d0%97%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5%20%d0%b2%d0%be%d0%b7%d0%bc%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8f%d0%bc%d0%b8%20ContactDirectory&amp;via=" target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+          <i class="fab fa-twitter" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Twitter</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffi5t.xyz%2fposts%2fcontactdirectory-abuse%2f" target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+          <i class="fab fa-facebook" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Facebook</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//reddit.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fcontactdirectory-abuse%2f&amp;title=%d0%97%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5%20%d0%b2%d0%be%d0%b7%d0%bc%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8f%d0%bc%d0%b8%20ContactDirectory" target="_blank" rel="noopener noreferrer" title="Share on Reddit">
+          <i class="fab fa-reddit" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Reddit</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2ffi5t.xyz%2fposts%2fcontactdirectory-abuse%2f&amp;title=%d0%97%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5%20%d0%b2%d0%be%d0%b7%d0%bc%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8f%d0%bc%d0%b8%20ContactDirectory" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on LinkedIn</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.stumbleupon.com/submit?url=https%3a%2f%2ffi5t.xyz%2fposts%2fcontactdirectory-abuse%2f&amp;title=%d0%97%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5%20%d0%b2%d0%be%d0%b7%d0%bc%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8f%d0%bc%d0%b8%20ContactDirectory" target="_blank" rel="noopener noreferrer" title="Share on StumbleUpon">
+          <i class="fab fa-stumbleupon" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on StumbleUpon</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="//www.pinterest.com/pin/create/button/?url=https%3a%2f%2ffi5t.xyz%2fposts%2fcontactdirectory-abuse%2f&amp;description=%d0%97%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5%20%d0%b2%d0%be%d0%b7%d0%bc%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8f%d0%bc%d0%b8%20ContactDirectory" target="_blank" rel="noopener noreferrer" title="Share on Pinterest">
+          <i class="fab fa-pinterest" aria-hidden="true"></i>
+          <span class="visually-hidden">Share on Pinterest</span>
+        </a>
+      </li>
+
+      
+      <li role="listitem">
+        <a href="mailto:?body=https%3a%2f%2ffi5t.xyz%2fposts%2fcontactdirectory-abuse%2f&amp;subject=%d0%97%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5%20%d0%b2%d0%be%d0%b7%d0%bc%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8f%d0%bc%d0%b8%20ContactDirectory" title="Share via email">
+          <i class="fab fa-at" aria-hidden="true"></i>
+          <span class="visually-hidden">Share via email</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+
+              </div>
+            </section>
+        
+
+        
+            <h4 class="see-also">Смотрите также</h4>
+            <div class="see-also-list">
+              
+                <a href="/posts/frida17-migration/" class="see-also-item">
+                  <span class="see-also-item-title">Миграция на Frida 17</span>
+                  
+                </a>
+              
+                <a href="/posts/pin-code-authentication-rfc/" class="see-also-item">
+                  <span class="see-also-item-title">Аутентификация по короткому коду с поддержкой биометрии. Почти RFC</span>
+                  
+                </a>
+              
+                <a href="/posts/jetpack-compose-navigation-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Android Jetpack Navigation: Go Even Deeper</span>
+                  
+                </a>
+              
+                <a href="/posts/three-random-bugs/" class="see-also-item">
+                  <span class="see-also-item-title">Три случайных уязвимости</span>
+                  
+                </a>
+              
+                <a href="/posts/cve-2023-40121/" class="see-also-item">
+                  <span class="see-also-item-title">CVE-2023-40121</span>
+                  
+                </a>
+              
+            </div>
+          
+        
+      </article>
+
+      
+        
+          <a href="https://fi5t.xyz/posts/ai-for-mobile-offensive/" class="nav-side-arrow nav-side-prev" title="AI для мобильного хакинга" aria-label="Предыдущий: AI для мобильного хакинга">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        
+        
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="https://fi5t.xyz/posts/ai-for-mobile-offensive/" data-bs-toggle="tooltip" data-bs-placement="top" title="AI для мобильного хакинга"><i class="fas fa-chevron-left"></i> Предыдущий</a>
+            </li>
+          
+          <li class="pager-center">
+            
+
+          </li>
+          
+            <li class="pager-next"></li>
+          
+        </ul>
+      
+
+
+      
+
+      <div class="toc-wrapper" id="toc-wrapper" data-toc-mode="headings">
+  <div class="toc-panel" id="toc-panel" role="dialog" aria-label="Table of contents">
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <button class="toc-close" id="toc-close" aria-label="Close table of contents">&times;</button>
+    </div>
+    <nav class="toc-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#механизм-работы-contactdirectory">Механизм работы ContactDirectory</a></li>
+    <li><a href="#исправление">Исправление</a></li>
+    <li><a href="#выводы">Выводы</a></li>
+    <li><a href="#ссылки">Ссылки</a></li>
+  </ul>
+</nav></nav>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://github.com/Fi5t" title="GitHub" aria-label="GitHub">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="https://www.youtube.com/c/AndroidGuards" title="Youtube" aria-label="Youtube">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-youtube fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Fi5t
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2026
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="https://fi5t.xyz/">(не)Уникальный опыт</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          На базе <a href="https://gohugo.io">Hugo v0.162.1</a> &nbsp;&bull;&nbsp; Тема <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> на базе <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="/js/main.js"></script><script src="/js/toc.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

@@ -31,7 +31,7 @@
 
   <title>Overview of all pages with the tag #Android</title>
 
-  <meta name="description" content="Overview of all pages with the tag #Android, such as: Миграция на Frida 17">
+  <meta name="description" content="Overview of all pages with the tag #Android, such as: Злоупотребление возможностями ContactDirectory">
   <meta name="author" content="Fi5t"/><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -208,6 +208,65 @@
       <div class="col-md-10 offset-md-1">
         
         <div class="posts-list">
+          
+            <article class="post-preview">
+    <a href="https://fi5t.xyz/posts/contactdirectory-abuse/">
+        <h2 class="post-title">Злоупотребление возможностями ContactDirectory</h2>
+        
+        
+        
+    </a>
+
+    <p class="post-meta">
+        <span class="post-meta">
+  
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Опубликовано июля 29, 2026
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;6&nbsp;минут
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;1069&nbsp;слова
+  
+  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
+  
+</span>
+
+    </p>
+    <div class="post-entry">
+        
+        <p>Android большой. Настолько большой, что в нем можно найти весьма неочевидные функции, которые в неправильных руках могут привести к печальным последствиям. Одной из таких функций является механизм предоставления дополнительных контактов для отображения в результатах поиска через приложения «Контакты» или «Телефон».</p>
+<p>История эта не новая: я узнал о ней пару лет назад. Тогда я понял, как это работает, и принял к сведению, что так тоже можно делать. Но поскольку я не пишу вредоносное ПО (а техника была описана именно в этом контексте), то сам подход мне был вроде бы без надобности. Но давайте по порядку.</p>
+
+  
+<link rel="stylesheet" href="/css/hugo-easy-gallery.css" />
+<div class="box fancy-figure caption-position-bottom" >
+  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
+    <div class="img">
+      <img itemprop="thumbnail" src="/img/contactdirectory-abuse/kdpv.png" alt="/img/contactdirectory-abuse/kdpv.png"/>
+    </div>
+    <a href="/img/contactdirectory-abuse/kdpv.png" itemprop="contentUrl" target="_blank"></a>
+  </figure>
+</div>
+        <a href="https://fi5t.xyz/posts/contactdirectory-abuse/" class="post-read-more">[Далее]</a>
+        
+    </div>
+
+    
+    <div class="blog-tags">
+        
+        
+        <span class="blog-tags-label">Tags: </span>
+        <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;<a href="https://fi5t.xyz/tags/security/">security</a>&nbsp;
+        
+    </div>
+    
+
+</article>
+
           
             <article class="post-preview">
     <a href="https://fi5t.xyz/posts/frida17-migration/">
@@ -704,60 +763,6 @@
 неизвестных, чем кажется на первый взгляд. Эта статья о том, как эволюционировали уязвимости мобильных приложений, что
 на это влияло, какие уязвимости актуальны сейчас и какие ждут нас в будущем.</p>
         <a href="https://fi5t.xyz/posts/evolution-of-vulnerabilities-in-android-apps/" class="post-read-more">[Далее]</a>
-        
-    </div>
-
-    
-    <div class="blog-tags">
-        
-        
-        <span class="blog-tags-label">Tags: </span>
-        <a href="https://fi5t.xyz/tags/android/">android</a>&nbsp;<a href="https://fi5t.xyz/tags/mobile/">mobile</a>&nbsp;<a href="https://fi5t.xyz/tags/security/">security</a>&nbsp;<a href="https://fi5t.xyz/tags/research/">research</a>&nbsp;
-        
-    </div>
-    
-
-</article>
-
-          
-            <article class="post-preview">
-    <a href="https://fi5t.xyz/posts/mobile-apps-security/">
-        <h2 class="post-title">Безопасность мобильных приложений и устройств</h2>
-        
-        
-        
-    </a>
-
-    <p class="post-meta">
-        <span class="post-meta">
-  
-  
-  
-  
-  <i class="fas fa-calendar"></i>&nbsp;Опубликовано мая 23, 2023
-  
-  
-    &nbsp;|&nbsp;<i class="fas fa-clock"></i>&nbsp;5&nbsp;минут
-  
-  
-    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;989&nbsp;слова
-  
-  &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Fi5t
-  &nbsp;&bull;&nbsp;Другие языки: <a href="https://fi5t.xyz/en/posts/mobile-apps-security/" lang="en">en</a>
-</span>
-
-    </p>
-    <div class="post-entry">
-        
-        <p>За 2022 год наша команда обнаружила 216 уязвимостей в 25 парах исследованных приложений для платформ Android и iOS.
-Наибольшая доля уязвимостей (14%) пришлась на хранение пользовательских данных в открытом виде. Несмотря на усилия со
-стороны разработчиков операционных систем и сообществ по безопасной разработке приложений, этот класс уязвимостей
-продолжает уверенно сохранять лидерство несколько лет подряд. Описанный тренд сохранит актуальность в 2023 году, хотя
-использовать криптографию в мобильных приложениях сегодня очень просто: и вендорские, и опенсорсные решения облегчают
-разработчикам работу с криптографическими примитивами. Второе место поделили между собой уязвимости, касающиеся проверки
-целостности приложений и хранения конфиденциальной информации в коде (по 9%). Замыкает тройку лидеров класс уязвимостей,
-связанных с проверками на недоверенное окружение (8%).</p>
-        <a href="https://fi5t.xyz/posts/mobile-apps-security/" class="post-read-more">[Далее]</a>
         
     </div>
 
