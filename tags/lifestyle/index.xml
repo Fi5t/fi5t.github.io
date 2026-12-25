@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 31 Dec 2024 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://fi5t.xyz/tags/lifestyle/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Итоги года написанные человеком</title>
+				<link>https://fi5t.xyz/posts/2026-year-in-review/</link>
+				<pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://fi5t.xyz/posts/2026-year-in-review/</guid>
+				<description>&lt;p&gt;Это будут еще одни итоги года, которые я почему-то решил опять подвести. Может год вышел непростым, а может просто захотелось немного пографоманить в блог. Ведь это то немногое, человеческое, что у нас еще осталось&amp;hellip; ☃️&lt;/p&gt;&#xA;&#xA;  &#xA;&lt;link rel=&#34;stylesheet&#34; href=&#34;https://fi5t.xyz/css/hugo-easy-gallery.css&#34; /&gt;&#xA;&lt;div class=&#34;box fancy-figure caption-position-bottom&#34; &gt;&#xA;  &lt;figure itemprop=&#34;associatedMedia&#34; itemscope itemtype=&#34;http://schema.org/ImageObject&#34;&gt;&#xA;    &lt;div class=&#34;img&#34;&gt;&#xA;      &lt;img itemprop=&#34;thumbnail&#34; src=&#34;https://fi5t.xyz/posts/2026-year-in-review/cover.jpg&#34; alt=&#34;/posts/2026-year-in-review/cover.jpg&#34;/&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;a href=&#34;https://fi5t.xyz/posts/2026-year-in-review/cover.jpg&#34; itemprop=&#34;contentUrl&#34; target=&#34;_blank&#34;&gt;&lt;/a&gt;&#xA;  &lt;/figure&gt;&#xA;&lt;/div&gt;</description>
+			</item>
 			<item>
 				<title>Этот все, несите следующего</title>
 				<link>https://fi5t.xyz/posts/2024-year-in-review/</link>
